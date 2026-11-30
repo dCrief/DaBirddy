@@ -32,6 +32,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { XMLParser } from 'npm:fast-xml-parser@4.5.0';
+import { p256 } from 'npm:@noble/curves@1.4.0/p256';
 import { db, loadSettings } from '../_shared/cards.ts';
 import { money, notifyLedger } from '../_shared/push.ts';
 
@@ -1044,13 +1045,15 @@ async function oauthCallback(url: URL) {
   }
 }
 
-// eBay signs each deletion notice (X-EBAY-SIGNATURE: base64 JSON { kid, signature }, ECDSA over the
-// raw body with SHA-1). Without this check anyone could post a fake notice and wipe a buyer's
-// ship-to address off an unshipped order.
-const ebayKeys = new Map<string, CryptoKey>();
+// eBay signs each deletion notice (X-EBAY-SIGNATURE: base64 JSON { kid, signature }, ECDSA P-256 over
+// the raw body with SHA-1). Without this check anyone could post a fake notice and wipe a buyer's
+// ship-to address off an unshipped order. Deno's WebCrypto has no ECDSA with SHA-1, so the SHA-1
+// digest is made with WebCrypto and the signature checked with @noble/curves.
+const ebayKeys = new Map<string, Uint8Array>();
 let appToken: { token: string; until: number } | null = null;
 
-async function ebayPublicKey(kid: string): Promise<CryptoKey> {
+/** eBay's public key for this kid, as the raw uncompressed P-256 point (the end of the SPKI). */
+async function ebayPublicKey(kid: string): Promise<Uint8Array> {
   const hit = ebayKeys.get(kid);
   if (hit) return hit;
   if (!appToken || appToken.until < Date.now() + 60_000) {
@@ -1064,30 +1067,10 @@ async function ebayPublicKey(kid: string): Promise<CryptoKey> {
   const { key: pem } = await r.json();
   const b64 = String(pem).replace(/-----(BEGIN|END) PUBLIC KEY-----/g, '').replace(/\s+/g, '');
   const der = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
-  const key = await crypto.subtle.importKey('spki', der, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
-  ebayKeys.set(kid, key);
-  return key;
-}
-
-/** DER ECDSA signature (SEQUENCE { INTEGER r, INTEGER s }) to the raw r||s WebCrypto wants. */
-function derToRaw(der: Uint8Array, size = 32): Uint8Array {
-  let i = 2;
-  if (der[1] & 0x80) i = 2 + (der[1] & 0x7f);
-  const part = () => {
-    if (der[i++] !== 0x02) throw new Error('bad signature');
-    const len = der[i++];
-    let v = der.slice(i, i + len);
-    i += len;
-    while (v.length > size && v[0] === 0) v = v.slice(1);
-    const out = new Uint8Array(size);
-    out.set(v, size - v.length);
-    return out;
-  };
-  const r = part(), s = part();
-  const raw = new Uint8Array(size * 2);
-  raw.set(r, 0);
-  raw.set(s, size);
-  return raw;
+  const point = der.slice(der.length - 65);
+  if (point[0] !== 4) throw new Error('unexpected public key format');
+  ebayKeys.set(kid, point);
+  return point;
 }
 
 async function ebaySigned(header: string | null, raw: string, parsed: unknown): Promise<boolean> {
@@ -1096,12 +1079,14 @@ async function ebaySigned(header: string | null, raw: string, parsed: unknown): 
     const h = JSON.parse(atob(header));
     if (!h?.kid || !h?.signature) return false;
     const key = await ebayPublicKey(String(h.kid));
-    const sig = derToRaw(Uint8Array.from(atob(String(h.signature)), (c) => c.charCodeAt(0)));
-    const alg = { name: 'ECDSA', hash: 'SHA-1' };
-    const enc = new TextEncoder();
-    if (await crypto.subtle.verify(alg, key, sig, enc.encode(raw))) return true;
+    const sig = Uint8Array.from(atob(String(h.signature)), (c) => c.charCodeAt(0)); // DER
+    const check = async (text: string) => {
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(text)));
+      return p256.verify(sig, digest, key, { prehash: false, lowS: false });
+    };
+    if (await check(raw)) return true;
     // eBay's own SDKs check the re-serialized JSON, so accept that form too.
-    return await crypto.subtle.verify(alg, key, sig, enc.encode(JSON.stringify(parsed)));
+    return await check(JSON.stringify(parsed));
   } catch (err) {
     console.error('ebay signature', (err as Error).message);
     return false;
