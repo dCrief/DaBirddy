@@ -23,7 +23,7 @@
  *   Signed-in partner (ledger):          { action: 'status' | 'connect' | 'settings' | 'list_all' | 'sync' | 'disconnect', ... }
  *   eBay, GET ?code=&state=              OAuth consent came back (the RuName's "auth accepted" URL)
  *   eBay, GET ?challenge_code=           marketplace account deletion endpoint check
- *   eBay, POST (no auth)                 marketplace account deletion notice
+ *   eBay, POST (X-EBAY-SIGNATURE)        marketplace account deletion notice (signature checked)
  *
  * Secrets: EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, EBAY_RUNAME, EBAY_VERIFICATION_TOKEN (32-80 chars,
  * also typed into eBay's deletion notification settings), optional EBAY_ENV=sandbox.
@@ -1044,6 +1044,70 @@ async function oauthCallback(url: URL) {
   }
 }
 
+// eBay signs each deletion notice (X-EBAY-SIGNATURE: base64 JSON { kid, signature }, ECDSA over the
+// raw body with SHA-1). Without this check anyone could post a fake notice and wipe a buyer's
+// ship-to address off an unshipped order.
+const ebayKeys = new Map<string, CryptoKey>();
+let appToken: { token: string; until: number } | null = null;
+
+async function ebayPublicKey(kid: string): Promise<CryptoKey> {
+  const hit = ebayKeys.get(kid);
+  if (hit) return hit;
+  if (!appToken || appToken.until < Date.now() + 60_000) {
+    const t = await tokenCall({ grant_type: 'client_credentials', scope: 'https://api.ebay.com/oauth/api_scope' });
+    appToken = { token: t.access_token, until: Date.now() + t.expires_in * 1000 };
+  }
+  const r = await fetch(`${API}/commerce/notification/v1/public_key/${encodeURIComponent(kid)}`, {
+    headers: { Authorization: `Bearer ${appToken.token}` },
+  });
+  if (!r.ok) throw new Error(`public key ${r.status}`);
+  const { key: pem } = await r.json();
+  const b64 = String(pem).replace(/-----(BEGIN|END) PUBLIC KEY-----/g, '').replace(/\s+/g, '');
+  const der = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const key = await crypto.subtle.importKey('spki', der, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+  ebayKeys.set(kid, key);
+  return key;
+}
+
+/** DER ECDSA signature (SEQUENCE { INTEGER r, INTEGER s }) to the raw r||s WebCrypto wants. */
+function derToRaw(der: Uint8Array, size = 32): Uint8Array {
+  let i = 2;
+  if (der[1] & 0x80) i = 2 + (der[1] & 0x7f);
+  const part = () => {
+    if (der[i++] !== 0x02) throw new Error('bad signature');
+    const len = der[i++];
+    let v = der.slice(i, i + len);
+    i += len;
+    while (v.length > size && v[0] === 0) v = v.slice(1);
+    const out = new Uint8Array(size);
+    out.set(v, size - v.length);
+    return out;
+  };
+  const r = part(), s = part();
+  const raw = new Uint8Array(size * 2);
+  raw.set(r, 0);
+  raw.set(s, size);
+  return raw;
+}
+
+async function ebaySigned(header: string | null, raw: string, parsed: unknown): Promise<boolean> {
+  if (!header) return false;
+  try {
+    const h = JSON.parse(atob(header));
+    if (!h?.kid || !h?.signature) return false;
+    const key = await ebayPublicKey(String(h.kid));
+    const sig = derToRaw(Uint8Array.from(atob(String(h.signature)), (c) => c.charCodeAt(0)));
+    const alg = { name: 'ECDSA', hash: 'SHA-1' };
+    const enc = new TextEncoder();
+    if (await crypto.subtle.verify(alg, key, sig, enc.encode(raw))) return true;
+    // eBay's own SDKs check the re-serialized JSON, so accept that form too.
+    return await crypto.subtle.verify(alg, key, sig, enc.encode(JSON.stringify(parsed)));
+  } catch (err) {
+    console.error('ebay signature', (err as Error).message);
+    return false;
+  }
+}
+
 async function deletionChallenge(code: string) {
   const bytes = new TextEncoder().encode(code + VERIFY_TOKEN + ENDPOINT);
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -1064,7 +1128,8 @@ Deno.serve(async (req) => {
   }
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
 
-  const b = await req.json().catch(() => ({}));
+  const rawBody = await req.text().catch(() => '');
+  const b = (() => { try { return JSON.parse(rawBody); } catch { return {}; } })();
 
   // Database trigger and cron.
   const hub = req.headers.get('x-hub-token');
@@ -1083,6 +1148,12 @@ Deno.serve(async (req) => {
   // eBay marketplace account deletion: we keep buyer usernames and ship-to addresses on eBay orders.
   if (b?.metadata?.topic === 'MARKETPLACE_ACCOUNT_DELETION') {
     const username = b?.notification?.data?.username;
+    // Unsigned or forged notices are acknowledged (so eBay never sees the endpoint as failing)
+    // but change nothing.
+    if (!(await ebaySigned(req.headers.get('x-ebay-signature'), rawBody, b))) {
+      console.error('ebay deletion notice: signature check failed, ignored');
+      return new Response(null, { status: 204 });
+    }
     if (username) {
       await db.from('ebay_orders').update({ buyer: null, ship_to: null }).eq('buyer', username);
       await db.from('shop_offers').update({ buyer_name: 'eBay buyer', note: null }).eq('source', 'ebay').eq('buyer_name', username);
