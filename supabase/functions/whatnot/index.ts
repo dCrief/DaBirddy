@@ -32,6 +32,11 @@
  * shipping the buyer paid), waits up to ~25 s for it, keeps a copy, queues it for the Rollo when
  * auto print is on, and returns the label + packing slip PDF link.
  *
+ * The ledger's Label button posts { action: 'label', order_id } with the partner's own token: the
+ * function asks Whatnot to make the label for that order's shipment (Whatnot buys it, from the
+ * shipping the buyer paid), waits up to ~25 s for it, keeps a copy, queues it for the Rollo when
+ * auto print is on, and returns the label + packing slip PDF link.
+ *
  * Callers:
  *   x-hub-token (vault shop_sync_token): { action: 'tick' | 'status' } | { action: 'push', id }
  *   a signed-in partner (Authorization): { action: 'label', order_id }
