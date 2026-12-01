@@ -13,6 +13,10 @@
  *
  * Nothing is written to the ledger: Whatnot payouts are logged by hand per stream.
  *
+ * Orders placed outside a live show (show_id null, e.g. Buy It Now) are kept with their buyer,
+ * items and shipment, and refreshed each tick, so they appear in the ledger's Shop → To ship
+ * list until they ship. Whatnot makes their labels; the ledger only shows what to pack.
+ *
  * The other way: each listing has a "List on Whatnot" switch (shop_listings.whatnot). When it's
  * on and the card is live, the card is a Buy It Now product on Whatnot at the shop quantity and the
  * shop price + 5% rounded up (the product is created the first time, after checking Whatnot for one
@@ -47,7 +51,9 @@ type Order = {
   id: string;
   status: string;
   transaction_type: string | null;
-  buyer?: { username?: string } | null;
+  show_id?: string | null;
+  url?: string | null;
+  buyer?: { username?: string; display_name?: string } | null;
   amounts?: { total?: { amount: string } } | null;
   created_at: string;
 };
@@ -57,7 +63,8 @@ type Item = {
   product_external_id: string | null;
   quantity: number;
   unit_price?: { amount: string } | null;
-  purchased_item?: { title?: string } | null;
+  purchased_item?: { title?: string; sku?: string | null } | null;
+  shipment_id?: string | null;
 };
 
 class WhatnotError extends Error {
@@ -103,12 +110,24 @@ async function items(orderId: string): Promise<Item[]> {
 async function takeOrder(o: Order): Promise<boolean> {
   const list = await items(o.id);
   // Claim the order first so two runs can't both take it.
+  // Sold outside a live show (Buy It Now in the shop): it goes in the ledger's To ship list, so
+  // keep the buyer, items and shipment for every one of these, ours or not.
+  const inShow = !!o.show_id;
   const { error: ce } = await db.from('whatnot_orders').insert({
     order_id: o.id,
     ordered_at: o.created_at,
     status: o.status,
     transaction_type: o.transaction_type,
     total_cents: cents(o.amounts?.total),
+    show_id: o.show_id ?? null,
+    in_show: inShow,
+    order_url: o.url ?? null,
+    ...(inShow ? {} : {
+      buyer: o.buyer?.username ?? null,
+      buyer_name: o.buyer?.display_name ?? null,
+      items: list,
+      shipment_id: list.find((it) => it.shipment_id)?.shipment_id ?? null,
+    }),
   });
   if (ce) {
     if (/duplicate/i.test(ce.message)) return false;
@@ -146,6 +165,58 @@ async function takeOrder(o: Order): Promise<boolean> {
     }
     : { title: 'Sold on Whatnot', body: `${names} · ${money(total)}. Taken off the site and eBay.`, tag: `whatnot-${o.id}` });
   return true;
+}
+
+// ---- Non-show orders: keep To ship up to date ----
+
+// Shipment statuses that mean the package is on its way (scanned by USPS or later).
+// A printed label alone doesn't count: the card may not be packed yet.
+const MOVING = /transit|deliver|accepted|picked_up|out_for|returned/i;
+
+/**
+ * Refresh the open non-show orders (not marked shipped in the ledger): order status, shipment
+ * status, drop-off due date and tracking. Once Whatnot sees the package moving, or the order
+ * is no longer waiting on us, it is marked shipped and leaves To ship by itself.
+ */
+async function refreshOpen(started: number): Promise<number> {
+  const { data: open, error } = await db.from('whatnot_orders')
+    .select('order_id, shipment_id, items')
+    .eq('in_show', false)
+    .is('shipped_at', null)
+    .order('refreshed_at', { ascending: true, nullsFirst: true })
+    .limit(25);
+  if (error) throw new Error(`open orders: ${error.message}`);
+  let n = 0;
+  for (const row of open ?? []) {
+    if (Date.now() - started > BUDGET_MS) break;
+    try {
+      const o = (await wn(`/orders/${row.order_id}`)) as Order;
+      let list = (row.items ?? []) as Item[];
+      if (!list.length) list = await items(row.order_id);
+      const sid = row.shipment_id ?? list.find((it) => it.shipment_id)?.shipment_id ?? null;
+      const ship = sid ? await wn(`/shipments/${sid}`).catch(() => null) : null;
+      const moving = !!ship && MOVING.test(ship.status ?? '');
+      const done = SKIP_STATUS.has(o.status) || moving || /^(completed|complete|shipped|delivered|fulfilled)$/.test(o.status);
+      await db.from('whatnot_orders').update({
+        status: o.status,
+        order_url: o.url ?? null,
+        buyer: o.buyer?.username ?? null,
+        buyer_name: o.buyer?.display_name ?? null,
+        items: list,
+        shipment_id: sid,
+        shipment_status: ship?.status ?? null,
+        dropoff_due: ship?.dropoff_due ?? null,
+        tracking_code: ship?.tracking?.tracking_code ?? null,
+        refreshed_at: new Date().toISOString(),
+        ...(done ? { shipped_at: new Date().toISOString() } : {}),
+      }).eq('order_id', row.order_id);
+      n++;
+    } catch (err) {
+      console.error('whatnot refresh', row.order_id, (err as Error).message);
+      await db.from('whatnot_orders').update({ refreshed_at: new Date().toISOString() }).eq('order_id', row.order_id);
+    }
+  }
+  return n;
 }
 
 // ---- Shop → Whatnot stock ----
@@ -396,6 +467,13 @@ async function tick() {
     last_error: null,
     ...(seenAll ? { orders_checked_at: startedIso } : {}),
   }).eq('id', 1);
+  let toShip: Record<string, unknown> = {};
+  try {
+    toShip = { refreshed: await refreshOpen(started) };
+  } catch (err) {
+    console.error('whatnot to ship', (err as Error).message);
+    toShip = { to_ship_error: (err as Error).message.slice(0, 300) };
+  }
   let stock: Record<string, unknown> = {};
   try {
     const linked = await link(started);
@@ -404,7 +482,7 @@ async function tick() {
     console.error('whatnot stock', (err as Error).message);
     stock = { stock_error: (err as Error).message.slice(0, 300) };
   }
-  return { ok: true, looked, matched, caught_up: seenAll, ...stock };
+  return { ok: true, looked, matched, caught_up: seenAll, ...toShip, ...stock };
 }
 
 Deno.serve(async (req) => {
