@@ -13,6 +13,10 @@
  *
  * Nothing is written to the ledger: Whatnot payouts are logged by hand per stream.
  *
+ * Orders placed outside a live show (show_id null, e.g. Buy It Now) are kept with their buyer,
+ * items and shipment, and refreshed each tick, so they appear in the ledger's Shop → To ship
+ * list until they ship. Whatnot makes and pays for their labels (see action 'label' below).
+ *
  * The other way: each listing has a "List on Whatnot" switch (shop_listings.whatnot). When it's
  * on and the card is live, the card is a Buy It Now product on Whatnot at the shop quantity and the
  * shop price + 5% rounded up (the product is created the first time, after checking Whatnot for one
@@ -22,15 +26,23 @@
  * The tick also links listings to products already on Whatnot (external_id = inventory #) and turns
  * their switch on.
  *
+ * The ledger's Label button posts { action: 'label', order_id } with the partner's own token: the
+ * function asks Whatnot to make the label for that order's shipment (Whatnot buys it, from the
+ * shipping the buyer paid), waits up to ~25 s for it, keeps a copy, queues it for the Rollo when
+ * auto print is on, and returns the label + packing slip PDF link.
+ *
  * Callers:
  *   x-hub-token (vault shop_sync_token): { action: 'tick' | 'status' } | { action: 'push', id }
+ *   a signed-in partner (Authorization): { action: 'label', order_id }
  *
  * Secret: WHATNOT_TOKEN, a Whatnot personal access token (wn_pat_tk_...) with read:orders,
  * read:inventory and write:inventory, made at whatnot.com/dashboard/developer?tab=tokens.
  * Deploy with --no-verify-jwt.
  */
 
-import { db } from '../_shared/cards.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { db, loadSettings } from '../_shared/cards.ts';
+import { combinedPdf } from '../_shared/labelpdf.ts';
 import { money, notifyLedger } from '../_shared/push.ts';
 
 const API = 'https://api.whatnot.com/seller-api/rest/v2';
@@ -47,8 +59,10 @@ type Order = {
   id: string;
   status: string;
   transaction_type: string | null;
-  buyer?: { username?: string } | null;
-  amounts?: { total?: { amount: string } } | null;
+  show_id?: string | null;
+  url?: string | null;
+  buyer?: { username?: string; display_name?: string } | null;
+  amounts?: { total?: { amount: string }; subtotal?: { amount: string }; shipping?: { amount: string } } | null;
   created_at: string;
 };
 type Item = {
@@ -57,7 +71,8 @@ type Item = {
   product_external_id: string | null;
   quantity: number;
   unit_price?: { amount: string } | null;
-  purchased_item?: { title?: string } | null;
+  purchased_item?: { title?: string; sku?: string | null } | null;
+  shipment_id?: string | null;
 };
 
 class WhatnotError extends Error {
@@ -103,12 +118,26 @@ async function items(orderId: string): Promise<Item[]> {
 async function takeOrder(o: Order): Promise<boolean> {
   const list = await items(o.id);
   // Claim the order first so two runs can't both take it.
+  // Sold outside a live show (Buy It Now in the shop): it goes in the ledger's To ship list, so
+  // keep the buyer, items and shipment for every one of these, ours or not.
+  const inShow = !!o.show_id;
   const { error: ce } = await db.from('whatnot_orders').insert({
     order_id: o.id,
     ordered_at: o.created_at,
     status: o.status,
     transaction_type: o.transaction_type,
     total_cents: cents(o.amounts?.total),
+    subtotal_cents: cents(o.amounts?.subtotal),
+    shipping_cents: cents(o.amounts?.shipping),
+    show_id: o.show_id ?? null,
+    in_show: inShow,
+    order_url: o.url ?? null,
+    ...(inShow ? {} : {
+      buyer: o.buyer?.username ?? null,
+      buyer_name: o.buyer?.display_name ?? null,
+      items: list,
+      shipment_id: list.find((it) => it.shipment_id)?.shipment_id ?? null,
+    }),
   });
   if (ce) {
     if (/duplicate/i.test(ce.message)) return false;
@@ -146,6 +175,138 @@ async function takeOrder(o: Order): Promise<boolean> {
     }
     : { title: 'Sold on Whatnot', body: `${names} · ${money(total)}. Taken off the site and eBay.`, tag: `whatnot-${o.id}` });
   return true;
+}
+
+// ---- Non-show orders: keep To ship up to date ----
+
+// Shipment statuses that mean the package is on its way (scanned by USPS or later).
+// A printed label alone doesn't count: the card may not be packed yet.
+const MOVING = /transit|deliver|accepted|picked_up|out_for|returned/i;
+
+/**
+ * Refresh the open non-show orders (not marked shipped in the ledger): order status, shipment
+ * status, drop-off due date and tracking. Once Whatnot sees the package moving, or the order
+ * is no longer waiting on us, it is marked shipped and leaves To ship by itself.
+ */
+async function refreshOpen(started: number): Promise<number> {
+  const { data: open, error } = await db.from('whatnot_orders')
+    .select('order_id, shipment_id, items, label_path')
+    .eq('in_show', false)
+    .is('shipped_at', null)
+    .order('refreshed_at', { ascending: true, nullsFirst: true })
+    .limit(25);
+  if (error) throw new Error(`open orders: ${error.message}`);
+  let n = 0;
+  for (const row of open ?? []) {
+    if (Date.now() - started > BUDGET_MS) break;
+    try {
+      const o = (await wn(`/orders/${row.order_id}`)) as Order;
+      let list = (row.items ?? []) as Item[];
+      if (!list.length) list = await items(row.order_id);
+      const sid = row.shipment_id ?? list.find((it) => it.shipment_id)?.shipment_id ?? null;
+      const ship = sid ? await wn(`/shipments/${sid}`).catch(() => null) : null;
+      const moving = !!ship && MOVING.test(ship.status ?? '');
+      const done = SKIP_STATUS.has(o.status) || moving || /^(completed|complete|shipped|delivered|fulfilled)$/.test(o.status);
+      await db.from('whatnot_orders').update({
+        status: o.status,
+        order_url: o.url ?? null,
+        total_cents: cents(o.amounts?.total),
+        subtotal_cents: cents(o.amounts?.subtotal),
+        shipping_cents: cents(o.amounts?.shipping),
+        buyer: o.buyer?.username ?? null,
+        buyer_name: o.buyer?.display_name ?? null,
+        items: list,
+        shipment_id: sid,
+        shipment_status: ship?.status ?? null,
+        dropoff_due: ship?.dropoff_due ?? null,
+        tracking_code: ship?.tracking?.tracking_code ?? null,
+        ...(ship?.documents?.label_url ? { label_url: ship.documents.label_url } : {}),
+        ...(ship?.documents?.label_url && !row.label_path ? { label_path: await saveLabel(row.order_id, ship.documents.label_url) } : {}),
+        refreshed_at: new Date().toISOString(),
+        ...(done ? { shipped_at: new Date().toISOString() } : {}),
+      }).eq('order_id', row.order_id);
+      n++;
+    } catch (err) {
+      console.error('whatnot refresh', row.order_id, (err as Error).message);
+      await db.from('whatnot_orders').update({ refreshed_at: new Date().toISOString() }).eq('order_id', row.order_id);
+    }
+  }
+  return n;
+}
+
+/**
+ * Make (or fetch) the Whatnot label for a non-show order. Whatnot queues label generation, so poll
+ * the shipment for its label PDF. The PDF is saved in shop-labels (whatnot/WN<id>.pdf), sent to
+ * the Rollo when auto print is on (label + packing slip, like every other package), and the
+ * combined label + slip PDF link is returned. If Whatnot isn't done in time, pending is returned
+ * and the tick saves the label later.
+ */
+async function label(orderId: string): Promise<{ ok: boolean; url?: string; tracking_code?: string | null; pending?: boolean; printing?: boolean; error?: string }> {
+  const { data: row } = await db.from('whatnot_orders').select('order_id, in_show, shipment_id, items, label_path, print_requested_at').eq('order_id', orderId).maybeSingle();
+  if (!row) return { ok: false, error: 'Order not found' };
+  if (row.in_show) return { ok: false, error: 'Show orders get their labels in Whatnot' };
+  if (!row.label_path) {
+    let sid: string | null = row.shipment_id ?? ((row.items ?? []) as Item[]).find((it) => it.shipment_id)?.shipment_id ?? null;
+    if (!sid) sid = (await items(orderId)).find((it) => it.shipment_id)?.shipment_id ?? null;
+    if (!sid) return { ok: false, error: 'Whatnot has no shipment for this order yet' };
+
+    let ship = await wn(`/shipments/${sid}`);
+    if (!ship?.documents?.label_url) {
+      try {
+        await wn(`/shipments/${sid}/generate_label`, undefined, 'POST');
+      } catch (err) {
+        // 409: the shipment's state blocks it (often: a label already exists). Look once more below.
+        if (!(err instanceof WhatnotError && err.status === 409)) {
+          return { ok: false, error: (err as Error).message.replace(/^Whatnot \d+ \S+: /, '').slice(0, 300) };
+        }
+      }
+      await db.from('whatnot_orders').update({ label_requested_at: new Date().toISOString() }).eq('order_id', orderId);
+      for (let i = 0; i < 10 && !ship?.documents?.label_url; i++) {
+        await sleep(2500);
+        ship = await wn(`/shipments/${sid}`);
+      }
+    }
+    const patch: Record<string, unknown> = {
+      shipment_id: sid,
+      shipment_status: ship?.status ?? null,
+      tracking_code: ship?.tracking?.tracking_code ?? null,
+      label_url: ship?.documents?.label_url ?? null,
+      dropoff_due: ship?.dropoff_due ?? null,
+    };
+    if (ship?.documents?.label_url) {
+      const saved = await saveLabel(orderId, ship.documents.label_url);
+      if (saved) patch.label_path = saved;
+    }
+    await db.from('whatnot_orders').update(patch).eq('order_id', orderId);
+    if (!patch.label_path && !patch.label_url) return { ok: true, pending: true };
+  }
+  // Send it to the Rollo like a website order's label, if auto print is on.
+  let printing = false;
+  const s = await loadSettings();
+  if (s.auto_print && !row.print_requested_at) {
+    await db.from('whatnot_orders').update({ print_requested_at: new Date().toISOString() }).eq('order_id', orderId);
+    printing = true;
+  }
+  const pdf = await combinedPdf('whatnot', orderId);
+  if (!pdf.ok) return { ok: false, error: pdf.error };
+  const { data: after } = await db.from('whatnot_orders').select('tracking_code').eq('order_id', orderId).single();
+  return { ok: true, url: pdf.url, tracking_code: after?.tracking_code ?? null, printing };
+}
+
+/** Keep a copy of Whatnot's label PDF (its link may not last). Returns the storage path. */
+async function saveLabel(orderId: string, url: string): Promise<string | null> {
+  try {
+    let r = await fetch(url);
+    if (r.status === 401 || r.status === 403) r = await fetch(url, { headers: { Authorization: `Bearer ${TOKEN}` } });
+    if (!r.ok) throw new Error(`download ${r.status}`);
+    const path = `whatnot/WN${orderId}.pdf`;
+    const { error } = await db.storage.from('shop-labels').upload(path, new Uint8Array(await r.arrayBuffer()), { contentType: 'application/pdf', upsert: true });
+    if (error) throw new Error(error.message);
+    return path;
+  } catch (err) {
+    console.error('whatnot label save', orderId, (err as Error).message);
+    return null;
+  }
 }
 
 // ---- Shop → Whatnot stock ----
@@ -396,6 +557,13 @@ async function tick() {
     last_error: null,
     ...(seenAll ? { orders_checked_at: startedIso } : {}),
   }).eq('id', 1);
+  let toShip: Record<string, unknown> = {};
+  try {
+    toShip = { refreshed: await refreshOpen(started) };
+  } catch (err) {
+    console.error('whatnot to ship', (err as Error).message);
+    toShip = { to_ship_error: (err as Error).message.slice(0, 300) };
+  }
   let stock: Record<string, unknown> = {};
   try {
     const linked = await link(started);
@@ -404,13 +572,36 @@ async function tick() {
     console.error('whatnot stock', (err as Error).message);
     stock = { stock_error: (err as Error).message.slice(0, 300) };
   }
-  return { ok: true, looked, matched, caught_up: seenAll, ...stock };
+  return { ok: true, looked, matched, caught_up: seenAll, ...toShip, ...stock };
 }
 
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+};
+
 Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
   const hub = req.headers.get('x-hub-token');
-  if (!hub) return json({ error: 'Forbidden' }, 403);
+  if (!hub) {
+    // The ledger: partners only (row level security on partners decides), label requests only.
+    const asUser = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
+    });
+    const { data: partners } = await asUser.from('partners').select('id').limit(1);
+    const reply = (body: unknown, status = 200) =>
+      new Response(JSON.stringify(body), { status, headers: { ...cors, 'content-type': 'application/json' } });
+    if (!partners?.length) return reply({ error: 'Not a partner' }, 403);
+    const b = await req.json().catch(() => ({}));
+    if (!TOKEN) return reply({ ok: false, error: 'WHATNOT_TOKEN not set' }, 503);
+    if (b.action !== 'label' || typeof b.order_id !== 'string') return reply({ error: 'Unknown action' }, 400);
+    try {
+      return reply(await label(b.order_id));
+    } catch (err) {
+      return reply({ ok: false, error: (err as Error).message.slice(0, 300) }, 502);
+    }
+  }
   const { data: ok } = await db.rpc('shop_sync_token_ok', { p_token: hub });
   if (ok !== true) return json({ error: 'Forbidden' }, 403);
   const b = await req.json().catch(() => ({}));
