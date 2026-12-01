@@ -24,7 +24,13 @@
  * off the Whatnot shop. Any change to the switch, quantity, status or price marks the listing
  * whatnot_dirty and a trigger posts { action: 'push', id }; the tick pushes anything still dirty.
  * The tick also links listings to products already on Whatnot (external_id = inventory #) and turns
- * their switch on.
+ * their switch on. Cards whose Whatnot price is over $20 get the 7x5 bubble mailer, 3 oz package
+ * profile instead of the Cards envelope one (set on create, and changed when the price crosses $20).
+ *
+ * The ledger's Label button posts { action: 'label', order_id } with the partner's own token: the
+ * function asks Whatnot to make the label for that order's shipment (Whatnot buys it, from the
+ * shipping the buyer paid), waits up to ~25 s for it, keeps a copy, queues it for the Rollo when
+ * auto print is on, and returns the label + packing slip PDF link.
  *
  * The ledger's Label button posts { action: 'label', order_id } with the partner's own token: the
  * function asks Whatnot to make the label for that order's shipment (Whatnot buys it, from the
@@ -313,7 +319,19 @@ async function saveLabel(orderId: string, url: string): Promise<string | null> {
 
 // What a new Whatnot product looks like (same as the first bulk listing run).
 const CATEGORY_POKEMON = '2';
-const PROFILE_CARDS = '1302457'; // "Cards" shipping profile, 0.4 oz
+const PROFILE_CARDS = '1302457'; // "Cards" shipping profile, 0.4 oz (envelope)
+// David, 2026-12-01: cards over $20 on Whatnot ship in a 7x5 bubble mailer, at least 3 oz.
+// Whatnot keeps this as one profile (8373022) but only accepts it written out, not by id.
+const BUBBLE_OVER = 20;
+const PROFILES = {
+  cards: { id: PROFILE_CARDS },
+  bubble: {
+    name: 'Bubble mailer 7x5 (3 oz)',
+    weight: { value: 3, unit: 'ounce' },
+    dimensions: { length: 7, width: 5, height: 1, unit: 'inch' },
+  },
+} as const;
+type ProfileKey = keyof typeof PROFILES;
 const CONDITION_ATTR = '84';
 const CONDITION: Record<string, { label: string; note: string }> = {
   nm: { label: 'Near Mint', note: 'Clean card with little to no wear.' },
@@ -325,6 +343,8 @@ const PHOTO_BASE = `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/public/sho
 
 /** Whatnot price: shop price + 5%, rounded up to the next whole dollar. */
 const whatnotPrice = (price: number) => Math.ceil(Math.round(Number(price) * 105) / 100);
+/** Which package a card ships in on Whatnot, from its Whatnot price. */
+const profileFor = (price: number): ProfileKey => (whatnotPrice(price) > BUBBLE_OVER ? 'bubble' : 'cards');
 
 type Listing = {
   id: string;
@@ -344,9 +364,10 @@ type Listing = {
   whatnot_variant_id: string | null;
   whatnot_price: number | null;
   whatnot_synced_qty: number | null;
+  whatnot_profile: string | null;
   updated_at: string;
 };
-const LISTING_COLS = 'id, title, set_name, card_number, variant, category, price, quantity, photos, status, inventory_no, ebay_condition, whatnot, whatnot_product_id, whatnot_variant_id, whatnot_price, whatnot_synced_qty, updated_at';
+const LISTING_COLS = 'id, title, set_name, card_number, variant, category, price, quantity, photos, status, inventory_no, ebay_condition, whatnot, whatnot_product_id, whatnot_variant_id, whatnot_price, whatnot_synced_qty, whatnot_profile, updated_at';
 
 // The Whatnot external_id: the inventory #, else the listing id (as the first bulk listing run did).
 const externalId = (l: Pick<Listing, 'inventory_no' | 'id'>) => (l.inventory_no || l.id).toUpperCase();
@@ -374,7 +395,7 @@ function productBody(l: Listing) {
     description,
     external_id: externalId(l),
     attributes: [{ id: CONDITION_ATTR, value: cond.label }],
-    dimension_profile: { id: PROFILE_CARDS },
+    dimension_profile: PROFILES[profileFor(l.price)],
     media,
   };
 }
@@ -434,6 +455,13 @@ async function push(id: string): Promise<{ ok: boolean; qty?: number; created?: 
         const r = await wn(`/products/${pid}/variants`, { variants: [{ id: vid, price: { amount: String(price), currency: 'USD' } }] }, 'PATCH');
         if (r?.errors?.length) throw new Error(`Whatnot price: ${r.errors.map((e: { message?: string; code?: string }) => e.message ?? e.code).join(', ')}`);
         fields.whatnot_price = price;
+      }
+      // Over $20: bubble mailer, 3 oz. Back under: the Cards envelope profile again.
+      const profile = profileFor(l.price);
+      if (created) fields.whatnot_profile = profile;
+      else if (profile !== (l.whatnot_profile ?? 'cards')) {
+        await wn(`/products/${pid}`, { dimension_profile: PROFILES[profile] }, 'PATCH');
+        fields.whatnot_profile = profile;
       }
     }
     const r = await wn('/inventory/set', {
