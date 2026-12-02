@@ -6,9 +6,10 @@
  * Helper actions (signed in as the helper):
  *   { action: 'me' }                         -> { name }            (403 if not a helper)
  *   { action: 'verify', ship_to }            -> { valid, address, messages }
- *   { action: 'make', ship_to, cards, force? } -> { id, ref, tracking_number, pdf }
+ *   { action: 'make', ship_to, cards?, oz?, force? } -> { id, ref, tracking_number, pdf }   (oz: typed weight, wins over cards)
  *   { action: 'list' }                       -> { labels: [...] }   their last 30 labels
  *   { action: 'pdf', id }                    -> { url }             one of their labels, fresh link
+ *   { action: 'email', id }                  -> { ok, to }          emails that label's PDF to the helper's own address
  * Invites:
  *   { action: 'invite', helper_id }  signed in as a partner, or with { token } from private.label_helper_invites.
  *
@@ -37,6 +38,50 @@ async function signedPdf(path: string | null, fallback: string | null): Promise<
   if (!path) return fallback;
   const { data } = await db.storage.from('shop-labels').createSignedUrl(path, 3600);
   return data?.signedUrl ?? fallback;
+}
+
+const b64 = (bytes: Uint8Array) => {
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+};
+
+/** Email one label PDF to the helper's own sign-in address (never anyone else), through Resend. */
+async function emailLabel(helper: Helper, id: string) {
+  const { data: l } = await db.from('shipping_labels').select('ref, ship_to, tracking_number, label_path, label_url')
+    .eq('id', id).eq('label_helper_id', helper.id).maybeSingle();
+  if (!l) return json({ error: 'Label not found' }, 404);
+  let bytes: Uint8Array | null = null;
+  if (l.label_path) {
+    const { data } = await db.storage.from('shop-labels').download(l.label_path);
+    if (data) bytes = new Uint8Array(await data.arrayBuffer());
+  } else if (l.label_url) {
+    const r = await fetch(l.label_url);
+    if (r.ok) bytes = new Uint8Array(await r.arrayBuffer());
+  }
+  if (!bytes) return json({ error: 'The PDF isn’t ready yet. Try again in a minute.' }, 404);
+  const key = Deno.env.get('RESEND_API_KEY');
+  if (!key) return json({ error: 'Email isn’t set up yet' }, 503);
+  const who = l.ship_to?.name ? ` for ${l.ship_to.name}` : '';
+  const text = `Hi ${helper.name},\n\nYour envelope label ${l.ref}${who} is attached (4×6 PDF). Print it at 100% (actual size).\n\nTracking: ${l.tracking_number ?? ''}\n\nDaBirddy`;
+  const esc = (v: string) => v.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: Deno.env.get('SHOP_EMAIL_FROM') ?? 'DaBirddy <orders@dabirddy.com>',
+      to: [helper.email],
+      subject: `Envelope label ${l.ref}${who}`,
+      text,
+      html: `<p>${esc(text).replace(/\n/g, '<br>')}</p>`,
+      attachments: [{ filename: `label-${l.ref}.pdf`, content: b64(bytes) }],
+    }),
+  });
+  if (!r.ok) {
+    console.error('email label', l.ref, r.status, await r.text().catch(() => ''));
+    return json({ error: 'The email didn’t send. Try again in a minute.' }, 502);
+  }
+  return json({ ok: true, to: helper.email });
 }
 
 async function invite(helperId: string) {
@@ -104,6 +149,11 @@ Deno.serve(async (req) => {
     return url ? json({ url }) : json({ error: 'The PDF isn’t ready yet. Try again in a minute.' }, 404);
   }
 
+  if (b.action === 'email') {
+    if (typeof b.id !== 'string' || !UUID.test(b.id)) return json({ error: 'Pick a label' }, 400);
+    return emailLabel(helper, b.id);
+  }
+
   const t = b.ship_to ?? {};
   const ship_to = {
     name: str(t.name),
@@ -128,7 +178,10 @@ Deno.serve(async (req) => {
   if (!ship_to.name || !ship_to.line1 || !ship_to.city) return json({ error: 'Fill in the name, street and city' }, 400);
   if (!/^[A-Z]{2}$/.test(ship_to.state)) return json({ error: 'State must be 2 letters, like MD' }, 400);
   if (!/^\d{5}(-\d{4})?$/.test(ship_to.postal_code)) return json({ error: 'ZIP must be 5 digits' }, 400);
-  const cards = Number.isInteger(b.cards) && b.cards > 0 ? Math.min(b.cards, 99) : 0;
+  // Postage weight: typed in ounces (wins) or picked from the card count by the weight tiers.
+  const oz = typeof b.oz === 'number' && b.oz > 0 ? Math.round(b.oz * 10) / 10 : null;
+  if (oz !== null && oz > 3.5) return json({ error: 'Envelopes can weigh at most 3.5 oz (the USPS letter limit)' }, 400);
+  const cards = Number.isInteger(b.cards) && b.cards > 0 ? Math.min(b.cards, 99) : oz ? 1 : 0;
   if (!cards) return json({ error: 'Enter how many cards are in the envelope' }, 400);
 
   try {
@@ -141,7 +194,7 @@ Deno.serve(async (req) => {
     if (b.force !== true) return json({ error: err instanceof Error ? err.message : String(err), needs_confirm: true }, 422);
   }
 
-  const description = `${cards} card${cards === 1 ? '' : 's'}`;
+  const description = oz ? `${oz} oz envelope` : `${cards} card${cards === 1 ? '' : 's'}`;
   const { data: row, error: ie } = await db.from('shipping_labels')
     .insert({ method: 'envelope', ship_to, description, partner_id: helper.partner_id, owner_id: helper.owner_id, created_by: helper.partner_id, label_helper_id: helper.id })
     .select('id, ref').single();
@@ -169,7 +222,7 @@ Deno.serve(async (req) => {
       stripe_fee_cents: null,
       ledger_entry_id: null,
     } satisfies Order;
-    const label = await tcgTrackingLabel(order, s, cards);
+    const label = await tcgTrackingLabel(order, s, cards, oz ?? undefined);
     const cost = label.label_cost_cents ?? s.envelope_cost_cents;
 
     let expense_entry_id: string | null = null;
