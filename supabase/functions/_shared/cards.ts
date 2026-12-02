@@ -151,7 +151,7 @@ export type LabelResult = {
  * With envelope postage on in settings, USPS letter postage for the order's weight (by card count)
  * is bought from EasyPost and printed in the label's stamp corner; its price is the label cost.
  */
-export async function tcgTrackingLabel(o: Order, s?: Settings, cards?: number): Promise<LabelResult> {
+export async function tcgTrackingLabel(o: Order, s?: Settings, cards?: number, oz?: number): Promise<LabelResult> {
   const key = Deno.env.get('TCGTRACKING_API_KEY');
   const shipper = Deno.env.get('TCGTRACKING_SHIPPER_NUMBER');
   if (!key || !shipper) throw new Error('TCG Tracking isn’t connected yet (add TCGTRACKING_API_KEY and TCGTRACKING_SHIPPER_NUMBER)');
@@ -192,9 +192,10 @@ export async function tcgTrackingLabel(o: Order, s?: Settings, cards?: number): 
     label_path = `${o.order_number}.pdf`;
     let bytes: Uint8Array = Uint8Array.from(atob(pdf), (c) => c.charCodeAt(0));
     if (s?.envelope_postage) {
+      // A weight typed in by hand wins; otherwise the card count picks it from the weight tiers.
       const count = cards ?? o.items.reduce((n, it) => n + it.qty, 0);
-      const p = await envelopePostage(o, s, envelopeOunces(count, s.envelope_weight_tiers));
-      postage_oz = envelopeOunces(count, s.envelope_weight_tiers);
+      postage_oz = oz && oz > 0 ? Math.min(3.5, oz) : envelopeOunces(count, s.envelope_weight_tiers);
+      const p = await envelopePostage(o, s, postage_oz);
       bytes = await stampLabel(bytes, p.pdf);
       label_cost_cents = p.cost_cents;
     }

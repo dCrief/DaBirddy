@@ -5,8 +5,9 @@
  * (the payout partner); it is charged to the cards' owners, split by sale price.
  *
  * Body: { method: 'envelope'|'package', ship_to: { name, line1, line2?, city, state, postal_code },
- *         description?, value_cents?, partner_id, owner_id?, force?, entry_id?, cards? }
+ *         description?, value_cents?, partner_id, owner_id?, force?, entry_id?, cards?, oz? }
  * cards (envelopes) is how many cards ship; with envelope postage on it sets the letter weight.
+ * oz (envelopes) is the letter weight typed in by hand (up to 3.5); it wins over cards.
  *   or { action: 'verify', ship_to } -> { valid, address, messages }: the USPS-standard address.
  *   or { action: 'templates' } -> { templates, default_id }: the Shippo parcel templates for packages.
  * template_id (packages) picks one of those; otherwise the default.
@@ -118,6 +119,7 @@ Deno.serve(async (req) => {
   const value_cents = Number.isInteger(b.value_cents) && b.value_cents > 0 ? Math.min(b.value_cents, 9_999_999) : null;
   const entry_id = typeof b.entry_id === 'string' && UUID.test(b.entry_id) ? b.entry_id : null;
   const cards = Number.isInteger(b.cards) && b.cards > 0 ? Math.min(b.cards, 99) : 1;
+  const oz = typeof b.oz === 'number' && b.oz > 0 ? Math.min(Math.ceil(b.oz * 10) / 10, 3.5) : undefined;
 
   // Ship to the USPS-standard form of the address; stop if USPS can't find it.
   try {
@@ -157,7 +159,7 @@ Deno.serve(async (req) => {
       stripe_fee_cents: null,
       ledger_entry_id: null,
     } satisfies Order;
-    const label = method === 'envelope' ? await tcgTrackingLabel(order, s, cards) : await shippoLabel(order, s, typeof b.template_id === 'string' ? b.template_id : null);
+    const label = method === 'envelope' ? await tcgTrackingLabel(order, s, cards, oz) : await shippoLabel(order, s, typeof b.template_id === 'string' ? b.template_id : null);
     const cost = label.label_cost_cents ?? (method === 'envelope' ? s.envelope_cost_cents : 0);
 
     // David's accounts pay for the label; the cost goes to the cards' owners, split by sale price.
