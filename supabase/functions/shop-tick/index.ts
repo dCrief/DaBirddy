@@ -12,6 +12,8 @@
  *   5. Wishlist sale — once per sale per subscriber, when their saved cards are in it.
  *   6. Late-shipping reminder to the partners (not customers) — paid orders not marked
  *      shipped 48 hours after payment, once per order per partner.
+ *   7. Not-scanned reminder to the partners — a label made (or order marked shipped) 3 days
+ *      ago whose tracking still shows no movement, once per shipment (see stuck.ts).
  *
  * Every send is claimed first (a shop_email_log row or an order timestamp), so a slow or
  * overlapping run never emails anyone twice. Deploy with --no-verify-jwt.
@@ -20,6 +22,7 @@
 import { db } from '../_shared/cards.ts';
 import { activeSale, onSale, salePrice } from '../_shared/sale.ts';
 import * as mail from '../_shared/mail.ts';
+import { stuckShipments } from './stuck.ts';
 
 const MAX_SENDS = 40; // per run; Resend allows 2/second, and the free plan 100/day
 const HOUR = 3600e3;
@@ -222,6 +225,7 @@ Deno.serve(async (req) => {
   const sale = await activeSale(0).catch(() => null);
   const steps: [string, () => Promise<void>][] = [
     ['ship-late', shipReminders],
+    ['not-scanned', () => stuckShipments(sendOne, claim, unclaim)],
     ['shipped', shippedEmails],
     ['reviews', reviewRequests],
     ['carts', () => abandonedCarts(sale)],
