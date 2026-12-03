@@ -4,6 +4,8 @@
  *   GET  /label-printer          -> { jobs: [{ id, order, requested_at, url }] }
  *     Each job is one PDF: the label, then the packing slip (website orders, Log a deal labels and
  *     Whatnot orders sold outside a show, whose label Whatnot makes).
+ *     Price labels (price_labels, 1 in x 1/2 in top-loader stickers) come as jobs with id
+ *     "price:<uuid>" and printer "price": the listener prints them on its price-label printer.
  *   POST /label-printer { id, requested_at, error? }  -> marks the job printed (or failed)
  *
  * Auth: the SHA-256 of X-Printer-Token must be in private.printer_tokens. Deploy with
@@ -13,6 +15,7 @@
 import { db } from '../_shared/cards.ts';
 import { DEAL_COLS, dealSlips, fillStock, labelBytes, labelWithSlip, WHATNOT_COLS, whatnotSlip, type DealLabel, type WhatnotRow } from '../_shared/labelpdf.ts';
 import type { SlipOrder } from '../_shared/slip.ts';
+import { priceLabelPdf } from '../_shared/pricelabel.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -83,6 +86,22 @@ Deno.serve(async (req) => {
       const url = await jobFile(o.name, o.label_path, o.label_url, o.slip, o.slipOnly);
       if (url) jobs.push({ id: o.id, order: o.name, requested_at: o.print_requested_at, url });
     }
+    // Price labels for top loaders, oldest first.
+    const price = await db.from('price_labels').select('id, inventory_no, price, print_requested_at, printed_at')
+      .gt('print_requested_at', since).order('print_requested_at').limit(40);
+    if (price.error) console.error('price labels', price.error.message);
+    for (const p of price.data ?? []) {
+      if (p.printed_at && p.printed_at >= p.print_requested_at) continue;
+      try {
+        const file = `price/${p.id}.pdf`;
+        const { error } = await db.storage.from('shop-labels').upload(file, await priceLabelPdf([{ price: Number(p.price), stock: p.inventory_no }]), { contentType: 'application/pdf', upsert: true });
+        if (error) throw error;
+        const url = (await db.storage.from('shop-labels').createSignedUrl(file, 600)).data?.signedUrl;
+        if (url) jobs.push({ id: `price:${p.id}`, order: `PL-${p.inventory_no ?? p.id.slice(0, 8)}`, requested_at: p.print_requested_at, url, printer: 'price' });
+      } catch (err) {
+        console.error('price label', p.id, err);
+      }
+    }
     return json({ jobs });
   }
 
@@ -91,10 +110,11 @@ Deno.serve(async (req) => {
     if (typeof id !== 'string' || typeof requested_at !== 'string') return json({ error: 'id and requested_at required' }, 400);
     // Mark printed as of the request we printed, so a reprint asked for meanwhile still prints.
     const patch = error ? { print_error: String(error).slice(0, 300) } : { printed_at: requested_at, print_error: null };
-    // Whatnot order ids are numbers; website orders and deal labels have uuids.
-    const targets: [string, string][] = /^[0-9]+$/.test(id) ? [['whatnot_orders', 'order_id']] : [['shop_orders', 'id'], ['shipping_labels', 'id']];
+    // Whatnot order ids are numbers; website orders and deal labels have uuids; price labels "price:<uuid>".
+    const priceId = id.startsWith('price:') ? id.slice(6) : null;
+    const targets: [string, string][] = priceId ? [['price_labels', 'id']] : /^[0-9]+$/.test(id) ? [['whatnot_orders', 'order_id']] : [['shop_orders', 'id'], ['shipping_labels', 'id']];
     for (const [table, col] of targets) {
-      const { error: e } = await db.from(table).update(patch).eq(col, id);
+      const { error: e } = await db.from(table).update(patch).eq(col, priceId ?? id);
       if (e) return json({ error: e.message }, 500);
     }
     return json({ ok: true });
