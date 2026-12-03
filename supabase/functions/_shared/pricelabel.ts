@@ -3,10 +3,10 @@ import fontkit from 'npm:@pdf-lib/fontkit@1.1.1';
 import { PERMANENT_MARKER_B64 } from './permanent-marker.ts';
 
 /**
- * Price label for a card's top loader: 1 in x 1/2 in (25 x 13 mm) Rollo label that wraps
+ * Price label for a card's top loader: 1.5 in x 1/2 in (38 x 13 mm) Rollo label that wraps
  * around the top loader's LEFT edge.
  *
- *   | back 12 mm: stock # | 1 mm spine | front 12 mm: price |
+ *   | back 18 mm: stock # | 2 mm spine | front 18 mm: price |
  *
  * The right half sits on the front, upper-left corner, with the price as a bare number (no $)
  * in Permanent Marker, kept inside a box inset from the fold so it never creeps onto the spine.
@@ -14,10 +14,10 @@ import { PERMANENT_MARKER_B64 } from './permanent-marker.ts';
  */
 
 const MM = 72 / 25.4;
-export const PRICE_LABEL_W = 25 * MM;
-export const PRICE_LABEL_H = 13 * MM;
-const HALF = 12 * MM;
-const SPINE = 1 * MM;
+export const PRICE_LABEL_W = 1.5 * 72;
+export const PRICE_LABEL_H = 0.5 * 72;
+const SPINE = 2.1 * MM; // the top loader's edge
+const HALF = (PRICE_LABEL_W - SPINE) / 2;
 
 let fontBytes: Uint8Array | null = null;
 const marker = () => (fontBytes ??= Uint8Array.from(atob(PERMANENT_MARKER_B64), (c) => c.charCodeAt(0)));
@@ -39,15 +39,15 @@ export async function priceLabelPdf(labels: { price: number; stock: string | nul
     const stock = (l.stock ?? '').slice(0, 10);
     if (stock) {
       const room = HALF - 2 * MM;
-      const size = Math.min(4.2 * MM, (room / sans.widthOfTextAtSize(stock, 10)) * 10);
+      const size = Math.min(5 * MM, (room / sans.widthOfTextAtSize(stock, 10)) * 10);
       const w = sans.widthOfTextAtSize(stock, size);
       page.drawText(stock, { x: (HALF - w) / 2, y: (PRICE_LABEL_H - size * 0.72) / 2, size, font: sans, color: black });
     }
 
-    // Front: the price, inside a box 1.6 mm in from the fold, 1.2 mm from the outer edge and 2 mm from top and bottom.
+    // Front: the price, inside a box 2 mm in from the fold, 1.5 mm from the outer edge and 2 mm from top and bottom.
     const text = priceText(l.price);
-    const boxX = HALF + SPINE + 1.6 * MM;
-    const boxW = PRICE_LABEL_W - boxX - 1.2 * MM;
+    const boxX = HALF + SPINE + 2 * MM;
+    const boxW = PRICE_LABEL_W - boxX - 1.5 * MM;
     const boxH = PRICE_LABEL_H - 4 * MM; // digits at most ~9 mm tall
     const capH = 0.78; // Permanent Marker digit height as a share of the font size
     const size = Math.min(boxH / capH, (boxW / hand.widthOfTextAtSize(text, 10)) * 10 * 0.96);

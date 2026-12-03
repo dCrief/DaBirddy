@@ -4,7 +4,7 @@
  *   GET  /label-printer          -> { jobs: [{ id, order, requested_at, url }] }
  *     Each job is one PDF: the label, then the packing slip (website orders, Log a deal labels and
  *     Whatnot orders sold outside a show, whose label Whatnot makes).
- *     Price labels (price_labels, 1 in x 1/2 in top-loader stickers) come as jobs with id
+ *     Price labels (price_labels, 1.5 in x 1/2 in top-loader stickers) come as jobs with id
  *     "price:<uuid>" and printer "price": the listener prints them on its price-label printer.
  *   POST /label-printer { id, requested_at, error? }  -> marks the job printed (or failed)
  *
