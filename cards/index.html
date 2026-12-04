@@ -58,7 +58,10 @@
     .select select { appearance: none; -webkit-appearance: none; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; min-height: 46px; padding: 0 34px 0 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; max-width: 46vw; }
     @media (max-width: 480px) { .search-row .select select { width: 118px; padding-right: 30px; } }
     .select::after { content: ''; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .filter-row { display: flex; align-items: center; gap: 10px; }
+    .chips { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+    .selects { flex: none; display: flex; gap: 8px; margin-left: auto; }
+    .selects .select select { max-width: 220px; }
     .chips::-webkit-scrollbar { display: none; }
     .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s; }
     .chip .n { color: var(--muted); font-weight: 500; font-size: 0.78rem; }
@@ -317,7 +320,7 @@
     .nav-drawer .pills { display: flex; gap: 8px; padding: 4px 6px; }
     .nav-drawer .pills a { flex: 1; justify-content: center; background: var(--surface2); padding: 9px 6px; font-size: 0.84rem; }
     .nav-drawer .pills a:hover { background: var(--line2); }
-    .rot { grid-area: rot; min-width: 0; }
+    .rot { min-width: 0; }
     .rot-box { position: relative; height: 72px; }
     .rot a { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; text-decoration: none; background: var(--surface); border: 1px solid var(--line2); border-radius: 14px; padding: 0 14px 0 12px; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; overflow: hidden; }
     .rot a.on { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
@@ -332,10 +335,9 @@
     .rot-dots button { width: 22px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
     .rot-dots button::after { content: ''; width: 6px; height: 6px; border-radius: 3px; background: var(--line2); transition: background .3s, width .3s; }
     .rot-dots button.on::after { background: var(--text); width: 16px; }
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); grid-template-areas: "title rot" "perks perks"; column-gap: 32px; align-items: center; }
-    .hero h1 { grid-area: title; }
-    .hero .perks { grid-area: perks; }
-    .hero.no-rot { grid-template-areas: "title title" "perks perks"; }
+    .hero { padding-top: 14px; }
+    .perks-foot { max-width: 1180px; margin: 28px auto 0; padding: 18px 16px 0; border-top: 1px solid var(--line); }
+    .perks-foot .perks { margin-top: 0; justify-content: center; }
 
     /* Phones: a compact top so the cards start higher */
     @media (max-width: 600px) {
@@ -348,26 +350,23 @@
       .brand img { width: 28px; height: 28px; }
       .brand span { font-size: 1.25rem; letter-spacing: 1.5px; }
       .cart-btn { width: 38px; height: 38px; }
-      .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rot" "title" "perks"; padding: 8px 12px 0; }
-      .hero.no-rot { grid-template-areas: "title" "perks"; }
-      .rot { margin-bottom: 6px; }
+      .hero { padding: 8px 12px 0; }
       .rot-box { height: 54px; }
       .rot .em { width: 32px; height: 32px; font-size: 1rem; }
-      .hero h1 { font-size: 1.75rem; line-height: 1; letter-spacing: 1.2px; }
-      .hero h1 br { display: none; }
-      .perks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 14px; margin-top: 6px; font-size: 0.76rem; white-space: nowrap; }
-      .perks::-webkit-scrollbar { display: none; }
-      .perks .i { width: 14px; height: 14px; }
+      .perks-foot { padding: 16px 12px 0; }
+      .perks-foot .perks { justify-content: flex-start; flex-direction: column; gap: 8px; }
       .toolbar { padding: 8px 0 6px; }
-      .toolbar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; padding: 0 12px; }
-      .search-row { display: contents; }
-      .search { grid-column: 1 / -1; grid-row: 1; min-height: 40px; border-radius: 12px; }
+      .toolbar-inner { padding: 0 12px; gap: 8px; }
+      .search { min-height: 40px; border-radius: 12px; }
       .search input { padding: 8px 0; }
-      .search-row .select { grid-column: 2; grid-row: 2; }
-      .chips { grid-column: 1; grid-row: 2; gap: 6px; }
-      .chips .select { flex: 1 0 auto; }
-      .toolbar .select select { min-height: 36px; border-radius: 11px; font-size: 0.84rem; width: auto; max-width: none; }
-      .chips .select select { width: 100%; }
+      .filter-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .chips { gap: 6px; }
+      .chips { gap: 5px; }
+      .chip { flex: 1 0 auto; justify-content: center; padding: 7px 10px; font-size: 0.82rem; }
+      .chip .n { display: none; }
+      .selects { margin-left: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .selects .select:only-child, .selects .select[hidden] + .select { grid-column: 1 / -1; }
+      .selects .select select { width: 100%; max-width: none; min-height: 38px; border-radius: 11px; font-size: 0.86rem; }
       .result-line { padding: 0 12px 6px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -375,7 +374,6 @@
 </head>
 <body>
 
-<div class="promo" role="note"><svg class="i" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>Code words now can be applied as coupons at checkout</div>
 <div class="sale-bar" id="saleBar" hidden></div>
 
 <header class="topbar">
@@ -482,15 +480,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <section class="hero">
-  <h1>Pokemon Cards <br>For Sale</h1>
   <div class="rot" id="rot" hidden><div class="rot-box" id="rotBox"></div><div class="rot-dots" id="rotDots"></div></div>
-  <div class="perks">
-    <span><svg class="i" viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Real photos of the exact card</span>
-    <span><svg class="i" viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M3 7v10h18V7z"/></svg>Every order ships with tracking</span>
-    <span><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Secure checkout by Stripe</span>
-    <span><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><a href="policies.html#returns" style="text-decoration:none">14-day returns</a></span>
-    <a class="proof" id="proof" href="reviews.html">★ 3,800+ sales on Whatnot</a>
-  </div>
 </section>
 
 <div class="toolbar" id="toolbar" hidden>
@@ -500,14 +490,19 @@ document.addEventListener('DOMContentLoaded', function () {
         <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="Search Charizard, 151, 199/165…" autocomplete="off" aria-label="Search cards">
       </label>
-      <div class="select"><select id="sort" aria-label="Sort">
+    </div>
+    <div class="filter-row">
+      <div class="chips" id="chips" role="group" aria-label="Filter"></div>
+      <div class="selects">
+        <div class="select" id="setWrap" hidden><select id="set" aria-label="Set"></select></div>
+        <div class="select"><select id="sort" aria-label="Sort">
         <option value="new">Newest</option>
         <option value="low">Price: low to high</option>
         <option value="high">Price: high to low</option>
         <option value="name">Name A–Z</option>
       </select></div>
+      </div>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="Filter"></div>
   </div>
 </div>
 <div class="result-line" id="resultLine" hidden></div>
@@ -518,6 +513,15 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </main>
 
+<section class="perks-foot" aria-label="Why buy from DaBirddy">
+  <div class="perks">
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Real photos of the exact card</span>
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M3 7v10h18V7z"/></svg>Every order ships with tracking</span>
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Secure checkout by Stripe</span>
+    <span><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><a href="policies.html#returns" style="text-decoration:none">14-day returns</a></span>
+    <a class="proof" id="proof" href="reviews.html">★ 3,800+ sales on Whatnot</a>
+  </div>
+</section>
 <footer id="siteFooter"></footer>
 
 <div class="overlay" id="overlay"></div>
@@ -791,11 +795,9 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     var sets = {};
     cards.forEach(function (c) { if (c.set) sets[c.set] = (sets[c.set] || 0) + 1; });
     var setNames = Object.keys(sets).sort(function (a, b) { return sets[b] - sets[a] || a.localeCompare(b); });
-    if (setNames.length > 1) {
-      html += '<div class="select"><select id="set" aria-label="Set"><option value="all">All sets</option>' +
-        setNames.map(function (s) { return '<option value="' + esc(s) + '"' + (state.set === s ? ' selected' : '') + '>' + esc(s) + ' (' + sets[s] + ')</option>'; }).join('') +
-        '</select></div>';
-    }
+    $('set').innerHTML = '<option value="all">All sets</option>' +
+      setNames.map(function (s) { return '<option value="' + esc(s) + '"' + (state.set === s ? ' selected' : '') + '>' + esc(s) + ' (' + sets[s] + ')</option>'; }).join('');
+    $('setWrap').hidden = setNames.length < 2;
     $('chips').innerHTML = html;
     $('chips').hidden = !html;
   }
@@ -845,8 +847,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     var b = e.target.closest('[data-cat]'); if (!b) return;
     state.cat = b.getAttribute('data-cat'); writeUrl(); render();
   });
-  $('chips').addEventListener('change', function (e) {
-    if (e.target.id !== 'set') return;
+  $('set').addEventListener('change', function (e) {
     state.set = e.target.value; writeUrl(); render();
   });
   function clearFilters() { state.q = ''; state.cat = 'all'; state.set = 'all'; state.saved = false; $('q').value = ''; writeUrl(); render(); }
