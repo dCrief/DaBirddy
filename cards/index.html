@@ -296,6 +296,80 @@
       .info { padding: 20px 18px calc(24px + env(safe-area-inset-bottom)); overflow: visible; }
       .nav-btn { display: none; }
     }
+    /* Menu drawer + fading tiles (site menu for the whole of dabirddy.com) */
+    .menu-btn { flex: none; display: flex; align-items: center; gap: 7px; background: none; border: 1px solid var(--line2); color: var(--text); border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .menu-btn:hover { border-color: rgba(255,255,255,0.3); }
+    .menu-btn .i { width: 18px; height: 18px; }
+    .nav-shade { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 60; opacity: 0; transition: opacity .25s; pointer-events: none; }
+    .nav-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: min(340px, 86vw); background: var(--surface); border-right: 1px solid var(--line2); z-index: 61; overflow-y: auto; overscroll-behavior: contain; padding: calc(14px + env(safe-area-inset-top, 0px)) 14px calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-102%); transition: transform .28s ease; visibility: hidden; }
+    body.nav-open { overflow: hidden; }
+    body.nav-open .nav-drawer { transform: none; visibility: visible; }
+    body.nav-open .nav-shade { opacity: 1; pointer-events: auto; }
+    .nav-drawer .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .nav-drawer .hd img { width: 36px; height: 36px; border-radius: 9px; object-fit: cover; box-shadow: 0 0 0 2px rgba(220,30,40,0.7); }
+    .nav-drawer .hd b { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; font-weight: 400; flex: 1; }
+    .nav-drawer .x { width: 38px; height: 38px; border-radius: 10px; background: none; border: 0; color: var(--muted); font-size: 1.3rem; cursor: pointer; }
+    .nav-drawer h4 { margin: 14px 6px 4px; font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .nav-drawer a { display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 12px; text-decoration: none; font-size: 0.95rem; font-weight: 600; }
+    .nav-drawer a:hover, .nav-drawer a.on { background: var(--surface2); }
+    .nav-drawer .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--surface2); font-size: 1rem; flex: none; }
+    .nav-drawer small { display: block; color: var(--muted); font-weight: 500; font-size: 0.78rem; margin-top: 1px; }
+    .nav-drawer .pills { display: flex; gap: 8px; padding: 4px 6px; }
+    .nav-drawer .pills a { flex: 1; justify-content: center; background: var(--surface2); padding: 9px 6px; font-size: 0.84rem; }
+    .nav-drawer .pills a:hover { background: var(--line2); }
+    .rot { grid-area: rot; min-width: 0; }
+    .rot-box { position: relative; height: 72px; }
+    .rot a { position: absolute; inset: 0; display: flex; align-items: center; gap: 12px; text-decoration: none; background: var(--surface); border: 1px solid var(--line2); border-radius: 14px; padding: 0 14px 0 12px; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; overflow: hidden; }
+    .rot a.on { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
+    .rot a::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c); }
+    .rot .em { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 1.2rem; background: color-mix(in srgb, var(--c) 18%, transparent); flex: none; }
+    .rot .tx { flex: 1; min-width: 0; line-height: 1.25; }
+    .rot .k { font-size: 0.66rem; letter-spacing: 1.3px; text-transform: uppercase; color: var(--c); font-weight: 700; }
+    .rot .h { font-weight: 700; font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rot .s { color: var(--muted); font-weight: 500; }
+    .rot .go { color: var(--muted); font-size: 1.3rem; }
+    .rot-dots { display: flex; justify-content: center; gap: 2px; margin-top: 3px; }
+    .rot-dots button { width: 22px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+    .rot-dots button::after { content: ''; width: 6px; height: 6px; border-radius: 3px; background: var(--line2); transition: background .3s, width .3s; }
+    .rot-dots button.on::after { background: var(--text); width: 16px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); grid-template-areas: "title rot" "perks perks"; column-gap: 32px; align-items: center; }
+    .hero h1 { grid-area: title; }
+    .hero .perks { grid-area: perks; }
+    .hero.no-rot { grid-template-areas: "title title" "perks perks"; }
+
+    /* Phones: a compact top so the cards start higher */
+    @media (max-width: 600px) {
+      .promo { display: block; padding: 5px 12px; font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+      .promo .i { display: none; }
+      .topbar-inner { padding: 7px 12px; gap: 8px; }
+      .menu-btn { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: 11px; }
+      .menu-btn .lbl { display: none; }
+      .brand { justify-content: flex-start; gap: 8px; }
+      .brand img { width: 28px; height: 28px; }
+      .brand span { font-size: 1.25rem; letter-spacing: 1.5px; }
+      .cart-btn { width: 38px; height: 38px; }
+      .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rot" "title" "perks"; padding: 8px 12px 0; }
+      .hero.no-rot { grid-template-areas: "title" "perks"; }
+      .rot { margin-bottom: 6px; }
+      .rot-box { height: 54px; }
+      .rot .em { width: 32px; height: 32px; font-size: 1rem; }
+      .hero h1 { font-size: 1.75rem; line-height: 1; letter-spacing: 1.2px; }
+      .hero h1 br { display: none; }
+      .perks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 14px; margin-top: 6px; font-size: 0.76rem; white-space: nowrap; }
+      .perks::-webkit-scrollbar { display: none; }
+      .perks .i { width: 14px; height: 14px; }
+      .toolbar { padding: 8px 0 6px; }
+      .toolbar-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; padding: 0 12px; }
+      .search-row { display: contents; }
+      .search { grid-column: 1 / -1; grid-row: 1; min-height: 40px; border-radius: 12px; }
+      .search input { padding: 8px 0; }
+      .search-row .select { grid-column: 2; grid-row: 2; }
+      .chips { grid-column: 1; grid-row: 2; gap: 6px; }
+      .chips .select { flex: 1 0 auto; }
+      .toolbar .select select { min-height: 36px; border-radius: 11px; font-size: 0.84rem; width: auto; max-width: none; }
+      .chips .select select { width: 100%; }
+      .result-line { padding: 0 12px 6px; }
+    }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
@@ -306,10 +380,9 @@
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="back" href="../">&#8249; Links</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navDrawer"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lbl">Menu</span></button>
     <a class="brand" href="./"><img src="../logo.jpg" alt=""><span>DaBirddy Cards</span></a>
     <a class="merch-link" href="alerts.html" title="Get an email when the Pokémon you collect are listed" aria-label="Card alerts">🔔<span class="lbl"> Alerts</span></a>
-    <a class="merch-link" href="../shop/">Merch</a>
     <button class="cart-btn" id="cartBtn" aria-label="Open cart">
       <svg class="i" viewBox="0 0 24 24"><path d="M6 7h15l-1.5 8h-12L6 4H3"/><circle cx="9" cy="19.5" r="1.2"/><circle cx="17" cy="19.5" r="1.2"/></svg>
       <span class="cart-count" id="cartCount">0</span>
@@ -317,8 +390,100 @@
   </div>
 </header>
 
+<div class="nav-shade" id="navShade"></div>
+<nav class="nav-drawer" id="navDrawer" aria-label="DaBirddy menu" aria-hidden="true">
+  <div class="hd"><img src="../logo.jpg" alt=""><b>DaBirddy</b><button class="x" id="navClose" type="button" aria-label="Close menu">&#10005;</button></div>
+  <h4>Shop</h4>
+  <a class="on" href="./"><span class="ic">🃏</span><span>Pokémon cards<small>Singles, slabs &amp; sealed</small></span></a>
+  <a href="../shop/"><span class="ic">👕</span><span>Merch<small>Shirts, hoodies &amp; more</small></span></a>
+  <a href="alerts.html"><span class="ic">🔔</span><span>Card alerts<small>Email me when a Pokémon I collect is listed</small></span></a>
+  <a href="order.html"><span class="ic">📦</span><span>Track your order</span></a>
+  <h4>Find us live</h4>
+  <a id="navShow" href="../links/#shows"><span class="ic">📅</span><span>Card shows<small>See where we're vending next</small></span></a>
+  <a href="https://www.whatnot.com/user/dabirddy" target="_blank" rel="noopener"><span class="ic">🔴</span><span>Whatnot, live Tuesday nights<small>Vintage Pokémon, givvys &amp; grails</small></span></a>
+  <a href="https://whatnot.com/invite/dabirddy" target="_blank" rel="noopener"><span class="ic">⭐</span><span>Get $25 free on Whatnot<small>For new Whatnot accounts</small></span></a>
+  <a href="https://discord.gg/hkrHEWjZQA" target="_blank" rel="noopener"><span class="ic">💬</span><span>Discord<small>Discussions, trading, card repair</small></span></a>
+  <h4>Sell</h4>
+  <a href="../links/#sell"><span class="ic">💰</span><span>Sell us your cards<small>Describe your collection, get a fast reply</small></span></a>
+  <h4>Follow</h4>
+  <div class="pills"><a href="https://instagram.com/dabirddygaming" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com/@dabirddy0" target="_blank" rel="noopener">TikTok</a></div>
+  <h4>Pay</h4>
+  <div class="pills"><a href="https://venmo.com/dabirddy" target="_blank" rel="noopener">Venmo</a><a href="https://paypal.me/davidmoncrief1" target="_blank" rel="noopener">PayPal</a><a href="https://enroll.zellepay.com/qr-codes" target="_blank" rel="noopener">Zelle</a></div>
+  <a href="../links/" style="margin-top:10px"><span class="ic">🔗</span><span>All DaBirddy links</span></a>
+</nav>
+
+<script>
+// Site menu + the tiles that fade through at the top of the page.
+// Card shows: add upcoming shows here (date = the show day). Past shows drop off on their own,
+// and with none upcoming the show tile is skipped and the menu links to the links page instead.
+var DABIRDDY_SHOWS = [
+  { date: '2026-12-06', name: 'Apex TCG Show', place: 'BWI Airport Marriott, Linthicum Heights MD', url: 'https://www.ontreasure.com/events/apex-tcg-show-linthicum-heights-md-12062026' }
+];
+document.addEventListener('DOMContentLoaded', function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (v) { return String(v).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); };
+
+  // Menu
+  var btn = $('menuBtn'), drawer = $('navDrawer');
+  function setOpen(open) {
+    document.body.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', open);
+    drawer.setAttribute('aria-hidden', !open);
+    if (open) $('navClose').focus(); else btn.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', function () { setOpen(true); });
+  $('navClose').addEventListener('click', function () { setOpen(false); });
+  $('navShade').addEventListener('click', function () { setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('nav-open')) setOpen(false); });
+
+  // Next show
+  var d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  var next = DABIRDDY_SHOWS.filter(function (s) { return s.date >= today; }).sort(function (a, b) { return a.date.localeCompare(b.date); })[0];
+  var when = '';
+  if (next) {
+    var p = next.date.split('-'), sd = new Date(+p[0], p[1] - 1, +p[2]);
+    when = next.date === today ? 'Today' : sd.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    var a = $('navShow');
+    a.href = next.url; a.target = '_blank'; a.rel = 'noopener';
+    a.innerHTML = '<span class="ic">📅</span><span>Next card show · ' + esc(when) + '<small>' + esc(next.name) + ' · ' + esc(next.place) + '</small></span>';
+  }
+
+  // Tiles
+  var tiles = [];
+  if (next) tiles.push({ c: '#ffd166', em: '📅', k: 'Next card show', h: when, s: next.name + ' · ' + next.place.split(',')[0], url: next.url, ext: true });
+  tiles.push({ c: '#a78bfa', em: '🔴', k: 'Whatnot live', h: 'Tuesday nights', s: 'Vintage, givvys & grails', url: 'https://www.whatnot.com/user/dabirddy', ext: true });
+  tiles.push({ c: '#4ade80', em: '💰', k: 'Sell to DaBirddy', h: 'Sell us your cards', s: 'Fast reply', url: '../links/#sell' });
+  tiles.push({ c: '#ff4d6d', em: '👕', k: 'Merch', h: 'Shirts & hoodies', s: 'Shipped to you', url: '../shop/' });
+  $('rotBox').innerHTML = tiles.map(function (t, i) {
+    return '<a href="' + esc(t.url) + '"' + (t.ext ? ' target="_blank" rel="noopener"' : '') + ' style="--c:' + t.c + '"' + (i ? ' tabindex="-1"' : ' class="on"') + '>' +
+      '<span class="em" aria-hidden="true">' + t.em + '</span><span class="tx"><span class="k">' + esc(t.k) + '</span><span class="h" style="display:block">' + esc(t.h) +
+      ' <span class="s">· ' + esc(t.s) + '</span></span></span><span class="go" aria-hidden="true">›</span></a>';
+  }).join('');
+  $('rotDots').innerHTML = tiles.map(function (t, i) { return '<button type="button" aria-label="' + esc(t.k) + '"' + (i ? '' : ' class="on"') + '></button>'; }).join('');
+  $('rot').hidden = false;
+  var links = $('rotBox').children, dots = $('rotDots').children, at = 0, paused = false;
+  function show(n) {
+    at = (n + tiles.length) % tiles.length;
+    for (var i = 0; i < tiles.length; i++) {
+      links[i].classList.toggle('on', i === at); links[i].tabIndex = i === at ? 0 : -1;
+      dots[i].classList.toggle('on', i === at);
+    }
+  }
+  $('rotDots').addEventListener('click', function (e) {
+    var i = Array.prototype.indexOf.call(dots, e.target);
+    if (i >= 0) show(i);
+  });
+  $('rot').addEventListener('mouseenter', function () { paused = true; });
+  $('rot').addEventListener('mouseleave', function () { paused = false; });
+  $('rot').addEventListener('focusin', function () { paused = true; });
+  $('rot').addEventListener('focusout', function () { paused = false; });
+  setInterval(function () { if (!paused && !document.hidden && !document.body.classList.contains('nav-open')) show(at + 1); }, 3500);
+});
+</script>
+
 <section class="hero">
-  <h1>Pokemon Cards<br>For Sale</h1>
+  <h1>Pokemon Cards <br>For Sale</h1>
+  <div class="rot" id="rot" hidden><div class="rot-box" id="rotBox"></div><div class="rot-dots" id="rotDots"></div></div>
   <div class="perks">
     <span><svg class="i" viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Real photos of the exact card</span>
     <span><svg class="i" viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M3 7v10h18V7z"/></svg>Every order ships with tracking</span>
@@ -557,7 +722,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
         if (data.cardsPaused) {
           show(stateBox('We’re at a card show',
             'Our cards are at the table right now, so they’re offline here to make sure nothing sells twice. They’ll be back online right after the show.',
-            '<a class="btn" href="../">See our card shows</a><a class="btn" href="https://www.whatnot.com/user/dabirddy" target="_blank" rel="noopener">Catch us on Whatnot</a>'));
+            '<a class="btn" href="../links/#shows">See our card shows</a><a class="btn" href="https://www.whatnot.com/user/dabirddy" target="_blank" rel="noopener">Catch us on Whatnot</a>'));
           return;
         }
         if (data.cardsError) throw new Error('cards');
