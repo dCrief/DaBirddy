@@ -1,17 +1,24 @@
-import { PDFDocument, rgb, StandardFonts } from 'npm:pdf-lib@1.17.1';
+import { degrees, PDFDocument, rgb, StandardFonts } from 'npm:pdf-lib@1.17.1';
 import fontkit from 'npm:@pdf-lib/fontkit@1.1.1';
+import qrcode from 'npm:qrcode-generator@1.4.4';
 import { PERMANENT_MARKER_B64 } from './permanent-marker.ts';
 
 /**
  * Price label for a card's top loader: 1.5 in x 1/2 in (38 x 13 mm) Rollo label that wraps
  * around the top loader's LEFT edge.
  *
- *   | back 18 mm: stock # | 2 mm spine | front 18 mm: price |
+ *   | back 18 mm: QR + stock # | 2 mm spine | front 18 mm: price |
  *
  * The right half sits on the front, upper-left corner, with the price as a bare number (no $)
  * in Permanent Marker, kept inside a box inset from the fold so it never creeps onto the spine.
- * The left half folds round to the back, where it reads upright (turned over side to side).
+ * The left half folds round to the back, where it reads upright (turned over side to side):
+ * a QR code that opens the card in the ledger (LEDGER/S/<stock #>), and the stock # itself
+ * running up beside it, big enough to read when picking cards for shipping.
  */
+
+/** The ledger opens /s/<stock #> on that card. Upper case keeps the QR in alphanumeric mode (smaller). */
+const LEDGER_URL = 'HTTPS://PARTNER-LEDGER-ROSY.VERCEL.APP/S/';
+const DOT = 72 / 203; // one Rollo print dot (203 dpi)
 
 const MM = 72 / 25.4;
 export const PRICE_LABEL_W = 1.5 * 72;
@@ -35,13 +42,32 @@ export async function priceLabelPdf(labels: { price: number; stock: string | nul
   for (const l of labels) {
     const page = doc.addPage([PRICE_LABEL_W, PRICE_LABEL_H]);
 
-    // Back: stock number, centred in the left half (1 mm margins).
+    // Back: QR code at the outer end, stock # running up beside it towards the fold.
     const stock = (l.stock ?? '').slice(0, 10);
     if (stock) {
-      const room = HALF - 2 * MM;
-      const size = Math.min(5 * MM, (room / sans.widthOfTextAtSize(stock, 10)) * 10);
+      const qr = qrcode(0, 'L');
+      const data = `${LEDGER_URL}${stock.toUpperCase()}`;
+      qr.addData(data, /^[0-9A-Z $%*+\-./:]*$/.test(data) ? 'Alphanumeric' : 'Byte');
+      qr.make();
+      const n = qr.getModuleCount();
+      // Whole print dots per module, so every module prints the same width: 3 dots (0.375 mm) when it fits.
+      const room = PRICE_LABEL_H - 2 * MM;
+      const mod = Math.max(2, Math.min(3, Math.floor(room / n / DOT))) * DOT;
+      const side = n * mod;
+      const qx = 1.2 * MM;
+      const qy = (PRICE_LABEL_H - side) / 2;
+      for (let r = 0; r < n; r++)
+        for (let c = 0; c < n; c++)
+          if (qr.isDark(r, c)) page.drawRectangle({ x: qx + c * mod, y: qy + (n - 1 - r) * mod, width: mod, height: mod, color: black });
+
+      // Stock # turned 90 degrees (reads bottom to top) in the strip between the QR and the fold.
+      const colX = qx + side + 1 * MM;
+      const colW = HALF - 0.8 * MM - colX;
+      const len = PRICE_LABEL_H - 1.6 * MM;
+      const size = Math.min(colW / 0.74, (len / sans.widthOfTextAtSize(stock, 10)) * 10);
       const w = sans.widthOfTextAtSize(stock, size);
-      page.drawText(stock, { x: (HALF - w) / 2, y: (PRICE_LABEL_H - size * 0.72) / 2, size, font: sans, color: black });
+      const cap = size * 0.72;
+      page.drawText(stock, { x: colX + (colW + cap) / 2, y: (PRICE_LABEL_H - w) / 2, size, font: sans, color: black, rotate: degrees(90) });
     }
 
     // Front: the price, inside a box 2 mm in from the fold, 1.5 mm from the outer edge and 2 mm from top and bottom.
