@@ -182,3 +182,55 @@ export async function alertConfirm(email: string, token: string, a: AlertFor) {
     { href: stop, label: `Stop ${a.term} alerts` });
   return send(email, `Alert set: ${a.term} cards`, html, `When new ${alertLabel(a)} cards are listed, we'll email you.\n\nManage your alerts: ${manageLink(token)}\nStop these alerts: ${stop}`);
 }
+
+/** An answered offer from dabirddy.com/cards, for the buyer's reply email. */
+export type OfferForMail = {
+  status: string;
+  token: string;
+  amount_cents: number;
+  counter_cents: number | null;
+  expires_at: string | null;
+  buyer_name: string | null;
+  buyer_email: string;
+  seller_message: string | null;
+};
+
+/**
+ * Our answer to an offer (accepted, countered or declined), sent when a partner answers it in the
+ * ledger. Accepted and countered offers carry the pay link (good for 48 hours); a declined one
+ * points back to the card if it's still for sale.
+ */
+export async function offerReply(o: OfferForMail, card: MailCard & { available: boolean }) {
+  const link = `${SITE}/offer.html?o=${o.token}`;
+  const until = o.expires_at
+    ? new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(o.expires_at))
+    : 'in 48 hours';
+  const name = firstName(o.buyer_name);
+  const note = o.seller_message?.trim();
+  const noteHtml = note ? `<blockquote style="margin:14px 0;padding:10px 14px;border-left:3px solid #e11d48;background:#fafafa;color:#333;line-height:1.5">${esc(note).replace(/\n/g, '<br>')}</blockquote>` : '';
+  const noteText = note ? `\n\n"${note}"` : '';
+  const row = cardRows([card]);
+  const footer = `<p style="margin:22px 0 0;color:#666;font-size:13px;line-height:1.5">Questions? Just reply to this email.</p>`;
+  let subject: string, html: string, text: string;
+  if (o.status === 'accepted') {
+    subject = `Your offer on ${card.title} was accepted`;
+    html = page(`Good news, ${name}! Your offer was accepted.`,
+      para(`We accepted your <b>${usd(o.amount_cents)}</b> offer. Pay by <b>${esc(until)}</b> and it’s yours.`) + noteHtml + row +
+      button(link, `Pay ${usd(o.amount_cents)}`) + footer);
+    text = `Hi ${name}, we accepted your ${usd(o.amount_cents)} offer on ${card.title}.${noteText}\n\nPay by ${until} to get it: ${link}\n\nQuestions? Just reply to this email.\nDaBirddy`;
+  } else if (o.status === 'countered') {
+    const c = o.counter_cents ?? 0;
+    subject = `Counter offer on ${card.title}`;
+    html = page(`We can do ${usd(c)}, ${name}`,
+      para(`Thanks for your <b>${usd(o.amount_cents)}</b> offer. We can do <b>${usd(c)}</b>. If that works for you, pay by <b>${esc(until)}</b> and it’s yours.`) + noteHtml + row +
+      button(link, `Pay ${usd(c)}`) + footer);
+    text = `Hi ${name}, thanks for your ${usd(o.amount_cents)} offer on ${card.title}. We can do ${usd(c)}.${noteText}\n\nIf that works, pay by ${until}: ${link}\n\nQuestions? Just reply to this email.\nDaBirddy`;
+  } else {
+    subject = `Your offer on ${card.title}`;
+    html = page(`Thanks for your offer, ${name}`,
+      para(`We can’t do <b>${usd(o.amount_cents)}</b> on this one${card.available ? `, but it’s still available at ${usd(card.price)}` : ''}.`) + noteHtml + row +
+      (card.available ? button(`${SITE}/#${card.id}`, 'See the card') : button(SITE, 'Browse the cards')) + footer);
+    text = `Hi ${name}, thanks for your ${usd(o.amount_cents)} offer on ${card.title}. We can't do that one${card.available ? `, but it's still available at ${usd(card.price)}: ${SITE}/#${card.id}` : '.'}${noteText}\n\nQuestions? Just reply to this email.\nDaBirddy`;
+  }
+  return send(o.buyer_email, subject, html, text);
+}
