@@ -6,9 +6,9 @@
  * Env vars:
  *   STRIPE_SECRET_KEY
  *   STRIPE_WEBHOOK_SECRET  — whsec_... from the Stripe webhook endpoint
- *   PRINTFUL_AUTO_CONFIRM  — "true" sends orders straight to production (Printful charges
- *                            your card on file). Anything else leaves them as drafts to
- *                            review and confirm in the Printful dashboard.
+ *   PRINTFUL_AUTO_CONFIRM  — orders go straight to production by default (Printful charges
+ *                            your card on file and ships them, no manual confirm). Set it to
+ *                            "false" to leave new orders as drafts to confirm in Printful.
  */
 
 import Stripe from 'npm:stripe@17';
@@ -51,8 +51,16 @@ Deno.serve(async (req) => {
 
   try {
     // Stripe retries webhooks; skip if this order was already sent to Printful.
+    const confirm = Deno.env.get('PRINTFUL_AUTO_CONFIRM') !== 'false';
     const existing = await printful(`/orders/@${externalId}`).catch(() => null);
-    if (existing) return new Response('Already created', { status: 200 });
+    if (existing) {
+      // A retry after a draft was made (or an older draft): send it to production now.
+      if (confirm && existing.status === 'draft') {
+        const sent = await printful(`/orders/@${externalId}/confirm`, { method: 'POST' });
+        console.log(`Printful order ${sent.id} confirmed (${sent.status}) for ${externalId}`);
+      }
+      return new Response('Already created', { status: 200 });
+    }
 
     const ship = (session as any).collected_information?.shipping_details ?? (session as any).shipping_details;
     const addr = ship?.address;
@@ -64,7 +72,6 @@ Deno.serve(async (req) => {
     });
     if (!items.length) throw new Error(`Empty cart metadata on session ${session.id}`);
 
-    const confirm = Deno.env.get('PRINTFUL_AUTO_CONFIRM') === 'true';
     const order = await printful(`/orders?confirm=${confirm}`, {
       method: 'POST',
       body: JSON.stringify({
