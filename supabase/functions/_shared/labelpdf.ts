@@ -150,11 +150,8 @@ export async function labelBytes(path: string | null, url: string | null): Promi
 
 const ORDER_COLS = 'id, order_number, label_path, label_url, created_at, items, subtotal_cents, shipping_cents, total_cents, coupon_code, buyer_name, ship_to, combine_shipping, combine_with, whatnot_username';
 
-/**
- * Build label + packing slip as one PDF, save it at combined/<name>.pdf in shop-labels and return
- * a signed link (10 minutes). A combined-shipping website order has no label: just its slip.
- */
-export async function combinedPdf(kind: LabelKind, id: string): Promise<{ ok: true; path: string; url: string } | { ok: false; error: string }> {
+/** One package's label + packing slip as PDF bytes, and the name it's saved under. */
+export async function packagePdf(kind: LabelKind, id: string): Promise<{ ok: true; name: string; bytes: Uint8Array } | { ok: false; error: string }> {
   let name: string, label: Uint8Array | null, slip: SlipOrder | null;
   if (kind === 'order') {
     const { data: o } = await db.from('shop_orders').select(ORDER_COLS).eq('id', id).maybeSingle();
@@ -180,10 +177,89 @@ export async function combinedPdf(kind: LabelKind, id: string): Promise<{ ok: tr
     label = await labelBytes(w.label_path, w.label_url);
     if (!label) return { ok: false, error: 'No Whatnot label yet' };
   }
-  const path = `combined/${name}.pdf`;
-  const { error } = await db.storage.from('shop-labels').upload(path, await labelWithSlip(label, slip), { contentType: 'application/pdf', upsert: true });
+  return { ok: true, name, bytes: await labelWithSlip(label, slip) };
+}
+
+/**
+ * Build label + packing slip as one PDF, save it at combined/<name>.pdf in shop-labels and return
+ * a signed link (10 minutes). A combined-shipping website order has no label: just its slip.
+ */
+export async function combinedPdf(kind: LabelKind, id: string): Promise<{ ok: true; path: string; url: string } | { ok: false; error: string }> {
+  const r = await packagePdf(kind, id);
+  if (!r.ok) return r;
+  const path = `combined/${r.name}.pdf`;
+  const { error } = await db.storage.from('shop-labels').upload(path, r.bytes, { contentType: 'application/pdf', upsert: true });
   if (error) return { ok: false, error: `save PDF: ${error.message}` };
   const { data: s } = await db.storage.from('shop-labels').createSignedUrl(path, 600);
   if (!s?.signedUrl) return { ok: false, error: 'Could not sign the PDF link' };
   return { ok: true, path, url: s.signedUrl };
+}
+
+/**
+ * Every package with a label made that isn't marked shipped in the ledger yet, oldest first:
+ * website orders (paid, label bought), Whatnot orders sold outside a show (label made by
+ * Whatnot) and eBay sales (newest label made for the sale). Log-a-deal labels with no eBay
+ * order have no Shipped button, so they aren't included.
+ */
+export async function currentPackages(): Promise<{ kind: LabelKind; id: string; at: string }[]> {
+  const since = new Date(Date.now() - 90 * 86400e3).toISOString();
+  const [shop, wn, ebay] = await Promise.all([
+    db.from('shop_orders').select('id, paid_at, created_at').eq('status', 'paid').not('tracking_number', 'is', null),
+    db.from('whatnot_orders').select('order_id, ordered_at, label_path, label_url').eq('in_show', false).is('shipped_at', null)
+      .not('status', 'in', '(failed,cancelled,canceled,refunded)'),
+    db.from('ebay_orders').select('order_id, ordered_at, ledger_entry_id, ebay_status').is('shipped_at', null)
+      .gt('ordered_at', since).not('ledger_entry_id', 'is', null),
+  ]);
+  for (const r of [shop, wn, ebay]) if (r.error) throw new Error(r.error.message);
+  const out: { kind: LabelKind; id: string; at: string }[] = [];
+  for (const o of shop.data ?? []) out.push({ kind: 'order', id: o.id, at: o.paid_at ?? o.created_at });
+  for (const o of wn.data ?? []) if (o.label_path || o.label_url) out.push({ kind: 'whatnot', id: o.order_id, at: o.ordered_at ?? '' });
+  const sales = (ebay.data ?? []).filter((s) => s.ebay_status !== 'CANCELED');
+  if (sales.length) {
+    const { data: ls, error } = await db.from('shipping_labels').select('id, entry_id, created_at')
+      .in('entry_id', sales.map((s) => s.ledger_entry_id)).not('tracking_number', 'is', null).order('created_at');
+    if (error) throw new Error(error.message);
+    const newest = new Map<string, string>();
+    for (const l of ls ?? []) newest.set(l.entry_id, l.id); // the newest label for a sale wins
+    for (const s of sales) {
+      const id = newest.get(s.ledger_entry_id);
+      if (id) out.push({ kind: 'deal', id, at: s.ordered_at });
+    }
+  }
+  return out.sort((a, b) => a.at.localeCompare(b.at));
+}
+
+/**
+ * All current labels (see currentPackages) in one PDF, each label followed by its packing slip.
+ * Saved at combined/all-<time>.pdf; returns a signed link (10 minutes) and what was left out.
+ */
+export async function allCurrentPdf(): Promise<{ ok: true; url: string; count: number; skipped: string[] } | { ok: false; error: string }> {
+  const list = await currentPackages();
+  if (!list.length) return { ok: false, error: 'No labels waiting to ship right now.' };
+  const out = await PDFDocument.create();
+  const skipped: string[] = [];
+  let count = 0;
+  for (const p of list) {
+    try {
+      const r = await packagePdf(p.kind, p.id);
+      if (!r.ok) {
+        skipped.push(r.error);
+        continue;
+      }
+      const src = await PDFDocument.load(r.bytes);
+      for (const page of await out.copyPages(src, src.getPageIndices())) out.addPage(page);
+      count++;
+    } catch (err) {
+      console.error('all labels', p.kind, p.id, err);
+      skipped.push((err as Error).message.slice(0, 120));
+    }
+  }
+  if (!count) return { ok: false, error: `Couldn't load any of the labels (${skipped[0] ?? 'unknown error'}).` };
+  out.setTitle(`${count} shipping label${count === 1 ? '' : 's'}`);
+  const path = `combined/all-${new Date().toISOString().replace(/[:.]/g, '-')}.pdf`;
+  const { error } = await db.storage.from('shop-labels').upload(path, await out.save(), { contentType: 'application/pdf', upsert: true });
+  if (error) return { ok: false, error: `save PDF: ${error.message}` };
+  const { data: s } = await db.storage.from('shop-labels').createSignedUrl(path, 600);
+  if (!s?.signedUrl) return { ok: false, error: 'Could not sign the PDF link' };
+  return { ok: true, url: s.signedUrl, count, skipped };
 }

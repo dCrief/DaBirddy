@@ -1,5 +1,7 @@
 /**
  * POST /label-pdf { kind: 'order' | 'deal' | 'whatnot', id } -> { ok, url }
+ * POST /label-pdf { action: 'all' } -> { ok, url, count, skipped }: every label made but not marked
+ *   shipped (To ship and eBay sold), each with its packing slip, in one PDF.
  *
  * The ledger's PDF links: one file with the label and then the packing slip, for any package
  * (website order, Log a deal label incl. eBay sales, Whatnot order sold outside a show).
@@ -8,7 +10,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { combinedPdf, type LabelKind } from '../_shared/labelpdf.ts';
+import { allCurrentPdf, combinedPdf, type LabelKind } from '../_shared/labelpdf.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -29,7 +31,16 @@ Deno.serve(async (req) => {
   const { data: partners } = await asUser.from('partners').select('id').limit(1);
   if (!partners?.length) return json({ error: 'Not a partner' }, 403);
 
-  const { kind, id } = await req.json().catch(() => ({}));
+  const { kind, id, action } = await req.json().catch(() => ({}));
+  if (action === 'all') {
+    try {
+      const r = await allCurrentPdf();
+      return json(r, r.ok ? 200 : 404);
+    } catch (err) {
+      console.error('label-pdf all', err);
+      return json({ ok: false, error: (err as Error).message.slice(0, 300) }, 500);
+    }
+  }
   if (!KINDS.has(kind) || typeof id !== 'string') return json({ error: 'kind and id required' }, 400);
   try {
     const r = await combinedPdf(kind as LabelKind, id);
