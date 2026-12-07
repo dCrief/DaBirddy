@@ -35,7 +35,7 @@ Optional secrets:
 - `SHOP_FREE_SHIPPING_OVER_CENTS=7500`: free shipping on orders of $75 or more
 - `SHOP_SHIP_COUNTRIES=US,CA`: where you ship (default is US only)
 - `PRINTFUL_STORE_ID`: only needed if your token covers more than one store
-- `PRINTFUL_AUTO_CONFIRM=true`: see step 7
+- `PRINTFUL_AUTO_CONFIRM=false`: leave new orders as drafts in Printful (see step 7)
 
 ## 4. Stripe webhook
 1. Go to **Stripe → Developers → Webhooks → Add endpoint**.
@@ -55,12 +55,12 @@ var SHOP_API = 'https://YOUR_PROJECT_REF.supabase.co/functions/v1';
 
 ## 6. Test an order
 1. Go to `/shop`, add an item, and check out with card `4242 4242 4242 4242`, any future date and any CVC.
-2. You should land on the "Order Placed" page, and a **draft** order should appear in Printful → Orders.
+2. You should land on the "Order Placed" page, and an order should appear in Printful → Orders, already sent to production. With a test Stripe key you may want `PRINTFUL_AUTO_CONFIRM=false` so test orders stay drafts.
 3. If no order appears, look at the `shop-stripe-webhook` logs in the Supabase dashboard. Stripe retries failed webhooks automatically for 3 days.
 
 ## 7. Go live
 1. Swap in your live Stripe secret key (`sk_live_...`) and make a live webhook endpoint (repeat step 4 in Live mode).
-2. Orders arrive in Printful as **drafts**. Confirm each one in Printful to start production. When you trust the flow, set `PRINTFUL_AUTO_CONFIRM=true` and orders will go to production automatically.
+2. Orders go to Printful production automatically, so Printful prints and ships them with no confirm step (Printful charges your card on file). Set `PRINTFUL_AUTO_CONFIRM=false` to get drafts you confirm by hand instead.
 
 ## Notes
 - **Shipping** is a flat rate you choose; Printful bills you the actual shipping cost. Set the rate a bit above Printful's typical rate for your products.
