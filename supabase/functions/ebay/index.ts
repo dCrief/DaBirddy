@@ -35,6 +35,7 @@ import { XMLParser } from 'npm:fast-xml-parser@4.5.0';
 import { p256 } from 'npm:@noble/curves@1.4.0/p256';
 import { db, loadSettings } from '../_shared/cards.ts';
 import { money, notifyLedger } from '../_shared/push.ts';
+import { logRefund, recordReturns, type ReturnLine } from '../_shared/returns.ts';
 
 const SANDBOX = Deno.env.get('EBAY_ENV') === 'sandbox';
 const API = SANDBOX ? 'https://api.sandbox.ebay.com' : 'https://api.ebay.com';
@@ -441,6 +442,7 @@ type EbayOrder = {
   totalMarketplaceFee?: { value: string };
   orderFulfillmentStatus?: string; // NOT_STARTED | IN_PROGRESS | FULFILLED
   orderPaymentStatus?: string; // PAID | PENDING | FAILED | FULLY_REFUNDED | PARTIALLY_REFUNDED
+  paymentSummary?: { refunds?: { amount?: { value: string }; refundStatus?: string }[] };
   pricingSummary?: { total?: { value: string }; priceSubtotal?: { value: string }; deliveryCost?: { value: string } } & Record<string, unknown>;
   lineItems: {
     lineItemId?: string;
@@ -450,6 +452,9 @@ type EbayOrder = {
     lineItemCost?: { value: string };
     properties?: { fromBestOffer?: boolean };
     lineItemFulfillmentInstructions?: { shipByDate?: string };
+    refunds?: { amount?: { value: string } }[];
+    // Authenticity Guarantee: status PENDING | PASSED | FAILED | PASSED_WITH_MINOR_DEFECT.
+    program?: { authenticityVerification?: { status?: string; outcomeReason?: string } };
   }[];
   fulfillmentStartInstructions?: {
     shippingStep?: {
@@ -592,6 +597,69 @@ async function takeOrder(o: EbayOrder) {
     else firstId ??= id;
   }
   if (firstId) await db.from('ebay_orders').update({ ledger_entry_id: firstId }).eq('order_id', o.orderId);
+}
+
+// ---- Refunds, cancellations and failed Authenticity Guarantee → back in stock ----
+
+const AG_REASON: Record<string, string> = {
+  NOT_AUTHENTIC: 'not authentic',
+  NOT_AS_DESCRIBED: 'not as described',
+  CUSTOMIZED: 'customized',
+  MISCATEGORIZED: 'miscategorized',
+  NOT_AUTHENTIC_NO_RETURN: 'not authentic, not returned',
+};
+
+/**
+ * eBay orders changed in the last 3 days: for each of our orders, the cards that were cancelled,
+ * refunded in full (the order, or that line), or failed Authenticity Guarantee. A cancelled order
+ * never left, so its cards go straight back in stock; a refund or failed AG after shipping waits in
+ * the ledger's "Coming back" list until the card is in hand. Each card is recorded once.
+ * Any refund (partial too) also goes in the ledger as a negative sale line (logRefund).
+ */
+async function checkRefunds() {
+  const since = new Date(Date.now() - 3 * 86400_000).toISOString();
+  let found = 0;
+  for (let offset = 0; offset < 500; offset += 100) {
+    const r = await ebay('GET', `/sell/fulfillment/v1/order?limit=100&offset=${offset}&filter=${encodeURIComponent(`lastmodifieddate:[${since}..]`)}`);
+    const orders = (r?.orders ?? []) as EbayOrder[];
+    if (!orders.length) break;
+    const { data: ours } = await db.from('ebay_orders').select('order_id, shipped_at').in('order_id', orders.map((o) => o.orderId));
+    const known = new Map((ours ?? []).map((x) => [x.order_id, x]));
+    for (const o of orders) {
+      const row = known.get(o.orderId);
+      if (!row) continue; // never taken (cancelled before we saw it, or not ours)
+      const cancelled = o.cancelStatus?.cancelState === 'CANCELED';
+      const fullRefund = o.orderPaymentStatus === 'FULLY_REFUNDED';
+      const shipped = !!row.shipped_at || (o.orderFulfillmentStatus ?? 'NOT_STARTED') !== 'NOT_STARTED';
+      const lines: ReturnLine[] = [];
+      for (const li of o.lineItems) {
+        if (!li.sku) continue;
+        const ag = li.program?.authenticityVerification;
+        const agFailed = ag?.status === 'FAILED';
+        const refunded = (li.refunds ?? []).reduce((n, x) => n + cents(x.amount), 0);
+        const lineRefunded = refunded > 0 && refunded >= cents(li.lineItemCost);
+        if (!cancelled && !fullRefund && !agFailed && !lineRefunded) continue;
+        const { data: l } = await db.from('shop_listings').select('id').eq('ebay_sku', li.sku).maybeSingle();
+        if (!l) continue;
+        const reason = agFailed
+          ? `Failed Authenticity Guarantee${ag?.outcomeReason ? ` (${AG_REASON[ag.outcomeReason] ?? ag.outcomeReason.toLowerCase().replace(/_/g, ' ')})` : ''}`
+          : cancelled ? 'Cancelled' : 'Refunded';
+        // Cancelled = it never left. Anything else that was shipped has to come back first.
+        lines.push({ listingId: l.id, qty: li.quantity, reason, shipped: agFailed || (!cancelled && shipped) });
+      }
+      if (lines.length) found += await recordReturns('ebay', o.orderId, lines);
+      // The ledger: take what went back to the buyer off the sale (any refund, full or partial).
+      const refunds = (o.paymentSummary?.refunds ?? []).filter((x) => x.refundStatus !== 'FAILED' && x.refundStatus !== 'PENDING');
+      let refunded = refunds.reduce((n, x) => n + cents(x.amount), 0);
+      if (!refunded && (fullRefund || (cancelled && o.orderPaymentStatus !== 'PENDING'))) refunded = cents(o.pricingSummary?.total);
+      if (refunded > 0) {
+        await logRefund({ table: 'ebay_orders', keyCol: 'order_id', key: o.orderId, label: `eBay order ${o.orderId}`, notePrefix: `eBay order ${o.orderId}`, refundedCents: refunded, feeKept: false })
+          .catch((err) => console.error('ebay refund ledger', o.orderId, err));
+      }
+    }
+    if (orders.length < 100) break;
+  }
+  return found;
 }
 
 // ---- Tracking back to eBay ----
@@ -899,6 +967,12 @@ async function tick() {
   } catch (err) {
     console.error('ebay order refresh', err);
     out.refresh_error = String(err);
+  }
+  try {
+    out.returns = await checkRefunds();
+  } catch (err) {
+    console.error('ebay refunds', err);
+    out.returns_error = String(err);
   }
   try {
     out.offers = await pullOffers(a);
