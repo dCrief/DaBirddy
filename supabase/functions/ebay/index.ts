@@ -35,7 +35,7 @@ import { XMLParser } from 'npm:fast-xml-parser@4.5.0';
 import { p256 } from 'npm:@noble/curves@1.4.0/p256';
 import { db, loadSettings } from '../_shared/cards.ts';
 import { money, notifyLedger } from '../_shared/push.ts';
-import { recordReturns, type ReturnLine } from '../_shared/returns.ts';
+import { logRefund, recordReturns, type ReturnLine } from '../_shared/returns.ts';
 
 const SANDBOX = Deno.env.get('EBAY_ENV') === 'sandbox';
 const API = SANDBOX ? 'https://api.sandbox.ebay.com' : 'https://api.ebay.com';
@@ -442,6 +442,7 @@ type EbayOrder = {
   totalMarketplaceFee?: { value: string };
   orderFulfillmentStatus?: string; // NOT_STARTED | IN_PROGRESS | FULFILLED
   orderPaymentStatus?: string; // PAID | PENDING | FAILED | FULLY_REFUNDED | PARTIALLY_REFUNDED
+  paymentSummary?: { refunds?: { amount?: { value: string }; refundStatus?: string }[] };
   pricingSummary?: { total?: { value: string }; priceSubtotal?: { value: string }; deliveryCost?: { value: string } } & Record<string, unknown>;
   lineItems: {
     lineItemId?: string;
@@ -613,6 +614,7 @@ const AG_REASON: Record<string, string> = {
  * refunded in full (the order, or that line), or failed Authenticity Guarantee. A cancelled order
  * never left, so its cards go straight back in stock; a refund or failed AG after shipping waits in
  * the ledger's "Coming back" list until the card is in hand. Each card is recorded once.
+ * Any refund (partial too) also goes in the ledger as a negative sale line (logRefund).
  */
 async function checkRefunds() {
   const since = new Date(Date.now() - 3 * 86400_000).toISOString();
@@ -646,6 +648,14 @@ async function checkRefunds() {
         lines.push({ listingId: l.id, qty: li.quantity, reason, shipped: agFailed || (!cancelled && shipped) });
       }
       if (lines.length) found += await recordReturns('ebay', o.orderId, lines);
+      // The ledger: take what went back to the buyer off the sale (any refund, full or partial).
+      const refunds = (o.paymentSummary?.refunds ?? []).filter((x) => x.refundStatus !== 'FAILED' && x.refundStatus !== 'PENDING');
+      let refunded = refunds.reduce((n, x) => n + cents(x.amount), 0);
+      if (!refunded && (fullRefund || (cancelled && o.orderPaymentStatus !== 'PENDING'))) refunded = cents(o.pricingSummary?.total);
+      if (refunded > 0) {
+        await logRefund({ table: 'ebay_orders', keyCol: 'order_id', key: o.orderId, label: `eBay order ${o.orderId}`, notePrefix: `eBay order ${o.orderId}`, refundedCents: refunded, feeKept: false })
+          .catch((err) => console.error('ebay refund ledger', o.orderId, err));
+      }
     }
     if (orders.length < 100) break;
   }

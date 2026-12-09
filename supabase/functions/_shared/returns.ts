@@ -50,3 +50,68 @@ export async function recordReturns(source: Source, orderRef: string, lines: Ret
   }
   return back.length + coming.length;
 }
+
+const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
+const usd = (c: number) => (c / 100).toFixed(2);
+
+/**
+ * Money side of a refund: once per new refunded amount, add a negative sale line to the ledger for
+ * each owner's part of the original sale lines (found by notePrefix), so balances and reports drop
+ * by what went back to the buyer. refundedCents is the order's total refunded so far; what's
+ * already logged sits in <table>.refund_logged_cents, claimed first so a run never logs twice.
+ *   feeKept true (Stripe): the processor keeps its fee, so the whole refund comes off.
+ *   feeKept false (eBay): eBay credits its fee back in proportion, so only the net comes off.
+ */
+export async function logRefund(opts: {
+  table: 'ebay_orders' | 'shop_orders';
+  keyCol: 'order_id' | 'id';
+  key: string;
+  label: string; // "eBay order 12-345" / "Website order DB…"
+  notePrefix: string; // the sale lines' note starts with this
+  refundedCents: number;
+  feeKept: boolean;
+}): Promise<number> {
+  const { data: row } = await db.from(opts.table).select('refund_logged_cents').eq(opts.keyCol, opts.key).maybeSingle();
+  if (!row) return 0;
+  const logged = (row as { refund_logged_cents: number | null }).refund_logged_cents ?? 0;
+  const delta = opts.refundedCents - logged;
+  if (delta <= 0) return 0;
+  const { data: claimed } = await db.from(opts.table).update({ refund_logged_cents: opts.refundedCents })
+    .eq(opts.keyCol, opts.key).eq('refund_logged_cents', logged).select(opts.keyCol);
+  if (!claimed?.length) return 0; // another run got it
+
+  const { data: sales } = await db.from('entries')
+    .select('id, partner_id, owner_id, amount, fee, platform, description, photos')
+    .eq('kind', 'sell').is('deleted_at', null).gt('amount', 0).like('note', `${opts.notePrefix}%`);
+  const lines = sales ?? [];
+  const grossOf = (e: { amount: number; fee: number }) => Math.round((Number(e.amount) + Number(e.fee)) * 100);
+  const gross = lines.reduce((n, e) => n + grossOf(e), 0);
+  if (!gross) return 0;
+  let left = delta, added = 0;
+  for (const [i, e] of lines.entries()) {
+    const g = grossOf(e);
+    const part = i === lines.length - 1 ? left : Math.round((delta * g) / gross);
+    left -= part;
+    const back = opts.feeKept ? part : Math.round((part * Number(e.amount) * 100) / g);
+    if (back <= 0) continue;
+    const desc = `Refund · ${e.description}`;
+    const { error } = await db.from('entries').insert({
+      occurred_on: today(),
+      kind: 'sell',
+      partner_id: e.partner_id,
+      amount: -back / 100,
+      owner_id: e.owner_id,
+      fee: 0,
+      platform: e.platform,
+      description: desc.length > 200 ? desc.slice(0, 197) + '…' : desc,
+      note: `${opts.label} refund · buyer got back $${usd(part)}${lines.length > 1 ? ' (this part)' : ''}${opts.feeKept ? ' · Stripe keeps its fee' : ` · less the eBay fee credited back = $${usd(back)}`}`,
+      source: 'import',
+      photos: e.photos ?? [],
+      payments: [{ method: 'payout', amount: back / 100 }],
+      created_by: e.partner_id,
+    });
+    if (error) console.error('refund entry', opts.label, error.message);
+    else added++;
+  }
+  return added;
+}
