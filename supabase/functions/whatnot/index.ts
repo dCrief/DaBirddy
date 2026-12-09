@@ -50,6 +50,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { db, loadSettings } from '../_shared/cards.ts';
 import { combinedPdf } from '../_shared/labelpdf.ts';
 import { money, notifyLedger } from '../_shared/push.ts';
+import { recordReturns } from '../_shared/returns.ts';
 
 const API = 'https://api.whatnot.com/seller-api/rest/v2';
 const TOKEN = Deno.env.get('WHATNOT_TOKEN') ?? '';
@@ -70,6 +71,7 @@ type Order = {
   buyer?: { username?: string; display_name?: string } | null;
   amounts?: { total?: { amount: string }; subtotal?: { amount: string }; shipping?: { amount: string } } | null;
   created_at: string;
+  cancelled_at?: string | null;
 };
 type Item = {
   id: string;
@@ -168,9 +170,10 @@ async function takeOrder(o: Order): Promise<boolean> {
   }
 
   if (!taken.length) return false;
-  await db.from('whatnot_orders').update({ matched: true, buyer: o.buyer?.username ?? null, items: list, listing_ids: ids }).eq('order_id', o.id);
-
   const clash = taken.filter((t) => t.before < t.qty);
+  const short = ids.filter((_, i) => taken[i].before < taken[i].qty);
+  await db.from('whatnot_orders').update({ matched: true, buyer: o.buyer?.username ?? null, items: list, listing_ids: ids, short_listing_ids: short }).eq('order_id', o.id);
+
   const names = taken.map((t) => `${t.qty > 1 ? `${t.qty}× ` : ''}${t.title}${t.inv ? ` (${t.inv})` : ''}`).join(', ');
   const total = taken.reduce((n, t) => n + t.price * t.qty, 0);
   await notifyLedger('orders', clash.length
@@ -238,6 +241,52 @@ async function refreshOpen(started: number): Promise<number> {
     }
   }
   return n;
+}
+
+// ---- Cancelled / refunded orders → back in stock ----
+
+const GONE_STATUS = new Set(['cancelled', 'canceled', 'refunded', 'failed']);
+
+/**
+ * Our Whatnot orders from the last 60 days, a few per tick (least recently checked first): when
+ * Whatnot shows one cancelled or refunded, its cards come back. A card whose package USPS hasn't
+ * scanned is still here and goes straight back in stock (and back on eBay/Whatnot); one that was
+ * on its way waits in the ledger's "Coming back" list until it's in hand. Cards that had already
+ * sold elsewhere when the order came in (short_listing_ids) are left alone.
+ */
+async function checkRefunds(started: number): Promise<number> {
+  const since = new Date(Date.now() - 60 * 86400_000).toISOString();
+  const { data: rows, error } = await db.from('whatnot_orders')
+    .select('order_id, listing_ids, short_listing_ids, shipment_id, items')
+    .eq('matched', true).gte('ordered_at', since)
+    .order('refund_checked_at', { ascending: true, nullsFirst: true })
+    .limit(8);
+  if (error) throw new Error(`refund check: ${error.message}`);
+  let found = 0;
+  for (const row of rows ?? []) {
+    if (Date.now() - started > BUDGET_MS) break;
+    try {
+      const o = (await wn(`/orders/${row.order_id}`)) as Order;
+      const gone = GONE_STATUS.has(o.status) || !!o.cancelled_at;
+      if (gone) {
+        const short = new Set((row.short_listing_ids ?? []) as string[]);
+        const ids = ((row.listing_ids ?? []) as string[]).filter((id) => !short.has(id));
+        if (ids.length) {
+          const list = ((row.items ?? []) as Item[]).length ? (row.items as Item[]) : await items(row.order_id);
+          const sid = row.shipment_id ?? list.find((it) => it.shipment_id)?.shipment_id ?? null;
+          const ship = sid ? await wn(`/shipments/${sid}`).catch(() => null) : null;
+          const shipped = !!ship && MOVING.test(ship.status ?? '');
+          const reason = o.status === 'refunded' ? 'Refunded' : 'Cancelled';
+          found += await recordReturns('whatnot', row.order_id, ids.map((id) => ({ listingId: id, qty: 1, reason, shipped })));
+        }
+      }
+      await db.from('whatnot_orders').update({ status: o.status, refund_checked_at: new Date().toISOString() }).eq('order_id', row.order_id);
+    } catch (err) {
+      console.error('whatnot refund check', row.order_id, (err as Error).message);
+      await db.from('whatnot_orders').update({ refund_checked_at: new Date().toISOString() }).eq('order_id', row.order_id);
+    }
+  }
+  return found;
 }
 
 /**
@@ -592,6 +641,13 @@ async function tick() {
     console.error('whatnot to ship', (err as Error).message);
     toShip = { to_ship_error: (err as Error).message.slice(0, 300) };
   }
+  let returns: Record<string, unknown> = {};
+  try {
+    returns = { returns: await checkRefunds(started) };
+  } catch (err) {
+    console.error('whatnot refunds', (err as Error).message);
+    returns = { returns_error: (err as Error).message.slice(0, 300) };
+  }
   let stock: Record<string, unknown> = {};
   try {
     const linked = await link(started);
@@ -600,7 +656,7 @@ async function tick() {
     console.error('whatnot stock', (err as Error).message);
     stock = { stock_error: (err as Error).message.slice(0, 300) };
   }
-  return { ok: true, looked, matched, caught_up: seenAll, ...toShip, ...stock };
+  return { ok: true, looked, matched, caught_up: seenAll, ...toShip, ...returns, ...stock };
 }
 
 const cors = {
