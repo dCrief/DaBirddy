@@ -14,9 +14,10 @@
  * { action: 'offer_respond' | 'message_reply', id } here to send it to eBay (Trading API). An offer
  * answer carries the note typed with it (shop_offers.seller_message) as eBay's seller response.
  * A label bought for an eBay sale (deal-label: TCG Tracking envelope or Shippo package) puts its
- * tracking number on the order, and a trigger posts { action: 'fulfill', id: order_id } here to send
- * the tracking number and carrier to eBay, which marks the order shipped there. The tick retries any
- * that didn't go through.
+ * tracking number on the order, but nothing goes to eBay yet: making a label or a PDF never marks a
+ * sale shipped. Only when a partner taps Shipped in the ledger (shipped_at set) does a trigger post
+ * { action: 'fulfill', id: order_id } here to send the tracking number and carrier to eBay, which
+ * marks the order shipped there. The tick retries any shipped ones that didn't go through.
  *
  * Callers:
  *   x-hub-token (vault shop_sync_token): { action: 'sync' | 'offer_respond' | 'message_reply' | 'fulfill', id } | { action: 'tick' }
@@ -683,9 +684,11 @@ async function carrierFor(tracking: string): Promise<{ code: string; tcg: boolea
  * kept in ebay_tracking_error. A failure eBay may get past later (5xx, rate limit) is retried by the tick.
  */
 async function sendTracking(orderId: string) {
-  const { data: row } = await db.from('ebay_orders').select('order_id, tracking_number, ebay_tracking_tries').eq('order_id', orderId).maybeSingle();
+  const { data: row } = await db.from('ebay_orders').select('order_id, tracking_number, ebay_tracking_tries, shipped_at').eq('order_id', orderId).maybeSingle();
   const tracking = row?.tracking_number?.trim();
   if (!row || !tracking) return { ok: false, error: 'No tracking number' };
+  // Only a sale a partner marked Shipped by hand goes to eBay as shipped.
+  if (!row.shipped_at) return { ok: false, error: 'Not marked shipped yet' };
   const save = (fields: Record<string, unknown>) => db.from('ebay_orders').update(fields).eq('order_id', orderId);
   try {
     const o = (await ebay('GET', `/sell/fulfillment/v1/order/${encodeURIComponent(orderId)}`)) as EbayOrder;
@@ -745,10 +748,11 @@ async function fetchFulfillment(orderId: string, body: Record<string, unknown>):
   return r.headers.get('Location')?.split('/').pop() ?? null;
 }
 
-/** Tracking numbers that haven't reached eBay yet (a missed trigger or an eBay hiccup), up to 5 tries each. */
+/** Shipped sales whose tracking hasn't reached eBay yet (a missed trigger or an eBay hiccup), up to 5 tries each. */
 async function retryTracking() {
   const since = new Date(Date.now() - 30 * 86400_000).toISOString();
   const { data } = await db.from('ebay_orders').select('order_id').not('tracking_number', 'is', null)
+    .not('shipped_at', 'is', null)
     .is('ebay_tracking_sent_at', null).is('ebay_tracking_error', null).lt('ebay_tracking_tries', 5)
     .gte('ordered_at', since).limit(10);
   let sent = 0;
