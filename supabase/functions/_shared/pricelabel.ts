@@ -1,7 +1,6 @@
 import { degrees, PDFDocument, rgb, StandardFonts } from 'npm:pdf-lib@1.17.1';
 import fontkit from 'npm:@pdf-lib/fontkit@1.1.1';
 import qrcode from 'npm:qrcode-generator@1.4.4';
-import { PERMANENT_MARKER_B64 } from './permanent-marker.ts';
 
 /**
  * Price label for a card's top loader: 38 x 13 mm (1.5 in x 1/2 in) Rollo label that wraps
@@ -28,8 +27,18 @@ export const PRICE_LABEL_H = 0.5 * 72;
 const SPINE = 2.1 * MM; // the top loader's edge
 const HALF = (PRICE_LABEL_W - SPINE) / 2;
 
-let fontBytes: Uint8Array | null = null;
-const marker = () => (fontBytes ??= Uint8Array.from(atob(PERMANENT_MARKER_B64), (c) => c.charCodeAt(0)));
+/** Permanent Marker (Font Diner, Apache 2.0), served from the shop site: fonts/ in the DaBirddy repo. */
+const MARKER_URL = 'https://dabirddy.com/fonts/PermanentMarker-Regular.ttf';
+let fontBytes: Promise<Uint8Array | null> | null = null;
+const marker = () =>
+  (fontBytes ??= fetch(MARKER_URL)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`font ${r.status}`))))
+    .then((b) => new Uint8Array(b))
+    .catch((err) => {
+      console.error('price label font', err);
+      fontBytes = null; // try again next time; this label falls back to bold sans
+      return null;
+    }));
 
 /** 45 -> "45", 12.5 -> "12.50", 1250 -> "1250". */
 export const priceText = (price: number) => (Math.round(price * 100) % 100 === 0 ? String(Math.round(price)) : price.toFixed(2));
@@ -37,8 +46,9 @@ export const priceText = (price: number) => (Math.round(price * 100) % 100 === 0
 export async function priceLabelPdf(labels: { price: number; stock: string | null }[]): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  const hand = await doc.embedFont(marker(), { subset: true });
   const sans = await doc.embedFont(StandardFonts.HelveticaBold);
+  const bytes = await marker();
+  const hand = bytes ? await doc.embedFont(bytes, { subset: true }) : sans;
   const black = rgb(0, 0, 0);
 
   for (const l of labels) {
