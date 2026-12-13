@@ -1,10 +1,9 @@
 import { degrees, PDFDocument, rgb, StandardFonts } from 'npm:pdf-lib@1.17.1';
 import fontkit from 'npm:@pdf-lib/fontkit@1.1.1';
 import qrcode from 'npm:qrcode-generator@1.4.4';
-import { PERMANENT_MARKER_B64 } from './permanent-marker.ts';
 
 /**
- * Price label for a card's top loader: 1.5 in x 1/2 in (38 x 13 mm) Rollo label that wraps
+ * Price label for a card's top loader: 38 x 13 mm (1.5 in x 1/2 in) Rollo label that wraps
  * around the top loader's LEFT edge.
  *
  *   | back 18 mm: QR + stock # | 2 mm spine | front 18 mm: price |
@@ -12,12 +11,14 @@ import { PERMANENT_MARKER_B64 } from './permanent-marker.ts';
  * The right half sits on the front, upper-left corner, with the price as a bare number (no $)
  * in Permanent Marker, kept inside a box inset from the fold so it never creeps onto the spine.
  * The left half folds round to the back, where it reads upright (turned over side to side):
- * a QR code that opens the card in the ledger (LEDGER/S/<stock #>), and the stock # itself
- * running up beside it, big enough to read when picking cards for shipping.
+ * a QR code for the card's stock # on the store (DABIRDDY.COM/S/<stock #>: anyone can scan it to
+ * see the card, and we scan it to find the card at shows), and the stock # itself running up
+ * beside it, big enough to read when picking cards for shipping.
  */
 
-/** The ledger opens /s/<stock #> on that card. Upper case keeps the QR in alphanumeric mode (smaller). */
-const LEDGER_URL = 'HTTPS://PARTNER-LEDGER-ROSY.VERCEL.APP/S/';
+/** dabirddy.com/S/<stock #> opens that card in the shop (404.html). Upper case keeps the QR in
+ *  alphanumeric mode, so it stays 25 x 25 modules with medium error correction. */
+export const STORE_URL = 'HTTPS://DABIRDDY.COM/S/';
 const DOT = 72 / 203; // one Rollo print dot (203 dpi)
 
 const MM = 72 / 25.4;
@@ -26,8 +27,18 @@ export const PRICE_LABEL_H = 0.5 * 72;
 const SPINE = 2.1 * MM; // the top loader's edge
 const HALF = (PRICE_LABEL_W - SPINE) / 2;
 
-let fontBytes: Uint8Array | null = null;
-const marker = () => (fontBytes ??= Uint8Array.from(atob(PERMANENT_MARKER_B64), (c) => c.charCodeAt(0)));
+/** Permanent Marker (Font Diner, Apache 2.0), served from the shop site: fonts/ in the DaBirddy repo. */
+const MARKER_URL = 'https://dabirddy.com/fonts/PermanentMarker-Regular.ttf';
+let fontBytes: Promise<Uint8Array | null> | null = null;
+const marker = () =>
+  (fontBytes ??= fetch(MARKER_URL)
+    .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`font ${r.status}`))))
+    .then((b) => new Uint8Array(b))
+    .catch((err) => {
+      console.error('price label font', err);
+      fontBytes = null; // try again next time; this label falls back to bold sans
+      return null;
+    }));
 
 /** 45 -> "45", 12.5 -> "12.50", 1250 -> "1250". */
 export const priceText = (price: number) => (Math.round(price * 100) % 100 === 0 ? String(Math.round(price)) : price.toFixed(2));
@@ -35,8 +46,9 @@ export const priceText = (price: number) => (Math.round(price * 100) % 100 === 0
 export async function priceLabelPdf(labels: { price: number; stock: string | null }[]): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  const hand = await doc.embedFont(marker(), { subset: true });
   const sans = await doc.embedFont(StandardFonts.HelveticaBold);
+  const bytes = await marker();
+  const hand = bytes ? await doc.embedFont(bytes, { subset: true }) : sans;
   const black = rgb(0, 0, 0);
 
   for (const l of labels) {
@@ -45,8 +57,8 @@ export async function priceLabelPdf(labels: { price: number; stock: string | nul
     // Back: QR code at the outer end, stock # running up beside it towards the fold.
     const stock = (l.stock ?? '').slice(0, 10);
     if (stock) {
-      const qr = qrcode(0, 'L');
-      const data = `${LEDGER_URL}${stock.toUpperCase()}`;
+      const qr = qrcode(0, 'M'); // M survives a scuffed label better than L, same size for this URL
+      const data = `${STORE_URL}${stock.toUpperCase()}`;
       qr.addData(data, /^[0-9A-Z $%*+\-./:]*$/.test(data) ? 'Alphanumeric' : 'Byte');
       qr.make();
       const n = qr.getModuleCount();

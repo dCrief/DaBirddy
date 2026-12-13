@@ -4,7 +4,7 @@
  *   GET  /label-printer          -> { jobs: [{ id, order, requested_at, url }] }
  *     Each job is one PDF: the label, then the packing slip (website orders, Log a deal labels and
  *     Whatnot orders sold outside a show, whose label Whatnot makes).
- *     Price labels (price_labels, 1.5 in x 1/2 in top-loader stickers) come as jobs with id
+ *     Price labels (price_labels, 38 x 13 mm top-loader stickers) come as jobs with id
  *     "price:<uuid>" and printer "price": the listener prints them on its price-label printer.
  *   POST /label-printer { id, requested_at, error? }  -> marks the job printed (or failed)
  *
@@ -86,12 +86,12 @@ Deno.serve(async (req) => {
       const url = await jobFile(o.name, o.label_path, o.label_url, o.slip, o.slipOnly);
       if (url) jobs.push({ id: o.id, order: o.name, requested_at: o.print_requested_at, url });
     }
-    // Price labels for top loaders, oldest first.
-    const price = await db.from('price_labels').select('id, inventory_no, price, print_requested_at, printed_at')
+    // Price labels for top loaders, oldest first. Only ones someone sent to the Rollo (print_requested_at
+    // is null until then, since the 38 x 13 mm roll has to be loaded); printing clears it again.
+    const price = await db.from('price_labels').select('id, inventory_no, price, print_requested_at')
       .gt('print_requested_at', since).order('print_requested_at').limit(40);
     if (price.error) console.error('price labels', price.error.message);
     for (const p of price.data ?? []) {
-      if (p.printed_at && p.printed_at >= p.print_requested_at) continue;
       try {
         const file = `price/${p.id}.pdf`;
         const { error } = await db.storage.from('shop-labels').upload(file, await priceLabelPdf([{ price: Number(p.price), stock: p.inventory_no }]), { contentType: 'application/pdf', upsert: true });
@@ -112,9 +112,17 @@ Deno.serve(async (req) => {
     const patch = error ? { print_error: String(error).slice(0, 300) } : { printed_at: requested_at, print_error: null };
     // Whatnot order ids are numbers; website orders and deal labels have uuids; price labels "price:<uuid>".
     const priceId = id.startsWith('price:') ? id.slice(6) : null;
-    const targets: [string, string][] = priceId ? [['price_labels', 'id']] : /^[0-9]+$/.test(id) ? [['whatnot_orders', 'order_id']] : [['shop_orders', 'id'], ['shipping_labels', 'id']];
+    if (priceId) {
+      // printed_at on a price label means "on the card"; the Rollo sets made_at. Either way the
+      // request is done (a failed one shows in Labels to make, to retry).
+      const done = error ? { print_error: String(error).slice(0, 300), print_requested_at: null } : { made_at: new Date().toISOString(), print_error: null, print_requested_at: null };
+      const { error: e } = await db.from('price_labels').update(done).eq('id', priceId);
+      if (e) return json({ error: e.message }, 500);
+      return json({ ok: true });
+    }
+    const targets: [string, string][] = /^[0-9]+$/.test(id) ? [['whatnot_orders', 'order_id']] : [['shop_orders', 'id'], ['shipping_labels', 'id']];
     for (const [table, col] of targets) {
-      const { error: e } = await db.from(table).update(patch).eq(col, priceId ?? id);
+      const { error: e } = await db.from(table).update(patch).eq(col, id);
       if (e) return json({ error: e.message }, 500);
     }
     return json({ ok: true });

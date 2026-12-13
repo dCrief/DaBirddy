@@ -2,10 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="refresh" content="0; url=/cards/">
 <title>DaBirddy</title>
+<script>
+// dabirddy.com/S/<stock #> is the QR on a top-loader label: open that card in the shop.
+// Anything else that isn't a page goes to the card shop.
+(function () {
+  var m = /^\/s\/([A-Za-z0-9-]{1,20})\/?$/i.exec(location.pathname);
+  location.replace(m ? '/cards/?s=' + encodeURIComponent(m[1].toUpperCase()) : '/cards/');
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=/cards/"></noscript>
 </head>
-<body>
-<script>window.location.replace('/cards/');</script>
-</body>
+<body></body>
 </html>

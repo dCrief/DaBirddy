@@ -752,6 +752,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
         $('toolbar').hidden = false;
         $('resultLine').hidden = false;
         render();
+        openScannedStock();
         openFromHash();
       })
       .catch(function () {
@@ -922,6 +923,21 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     if (!fromHistory) {
       if (history.state && history.state.card) history.back();
       else history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+  // The QR on a top-loader label is dabirddy.com/S/<stock #>; 404.html sends it here as ?s=<stock #>.
+  function openScannedStock() {
+    var p = new URLSearchParams(location.search);
+    var no = (p.get('s') || '').trim().toUpperCase();
+    if (!no) return;
+    p.delete('s');
+    var qs = p.toString();
+    var hit = cards.find(function (c) { return (c.stock || '').toUpperCase() === no; });
+    history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + (hit ? '#' + hit.id : location.hash));
+    if (!hit) {
+      toast('Card ' + no + ' has sold or isn’t online right now');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { $('toast').classList.remove('show'); }, 4000);
     }
   }
   function openFromHash() {
