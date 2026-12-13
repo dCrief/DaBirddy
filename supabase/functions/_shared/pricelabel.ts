@@ -37,6 +37,7 @@ export const PRICE_FONTS = {
   patrick: { name: 'Patrick Hand', file: 'PatrickHand-Regular.ttf', thicken: true },
   bebas: { name: 'Bebas Neue', file: 'BebasNeue-Regular.ttf', thicken: false },
   archivo: { name: 'Archivo Black', file: 'ArchivoBlack-Regular.ttf', thicken: false },
+  kaushan: { name: 'Kaushan Script', file: 'KaushanScript-Regular.ttf', thicken: true },
   helvetica: { name: 'Helvetica Bold', file: null, thicken: false },
 } as const;
 export type PriceFont = keyof typeof PRICE_FONTS;
