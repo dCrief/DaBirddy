@@ -7,6 +7,9 @@
  *     Price labels (price_labels, 38 x 13 mm top-loader stickers) come as jobs with id
  *     "price:<uuid>" and printer "price": the listener prints them on its price-label printer.
  *   POST /label-printer { id, requested_at, error? }  -> marks the job printed (or failed)
+ *   PUT  /label-printer?font=<file>.ttf (body: the font)  -> stores a licensed price-label font
+ *        privately in shop-labels/fonts/ (fonts we may not put on the public site)
+ *   GET  /label-printer?sample=<font key>  -> a 3-label test PDF in that price font
  *
  * Auth: the SHA-256 of X-Printer-Token must be in private.printer_tokens. Deploy with
  * --no-verify-jwt (the listener has no Supabase login).
@@ -15,7 +18,7 @@
 import { db } from '../_shared/cards.ts';
 import { DEAL_COLS, dealSlips, fillStock, labelBytes, labelWithSlip, WHATNOT_COLS, whatnotSlip, type DealLabel, type WhatnotRow } from '../_shared/labelpdf.ts';
 import type { SlipOrder } from '../_shared/slip.ts';
-import { priceLabelPdf } from '../_shared/pricelabel.ts';
+import { PRICE_FONTS, priceLabelPdf, type PriceFont } from '../_shared/pricelabel.ts';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -49,6 +52,23 @@ async function jobFile(name: string, path: string | null, url: string | null, sl
 
 Deno.serve(async (req) => {
   if (!(await authorized(req))) return json({ error: 'Unauthorized' }, 401);
+
+  const params = new URL(req.url).searchParams;
+  if (req.method === 'PUT') {
+    const file = params.get('font') ?? '';
+    if (!/^[A-Za-z0-9_-]{1,60}\.(ttf|otf)$/.test(file)) return json({ error: 'font=<name>.ttf or .otf' }, 400);
+    const bytes = new Uint8Array(await req.arrayBuffer());
+    if (bytes.length < 1000 || bytes.length > 5_000_000) return json({ error: 'not a font file' }, 400);
+    const { error } = await db.storage.from('shop-labels').upload(`fonts/${file}`, bytes, { contentType: 'font/' + file.slice(-3), upsert: true });
+    if (error) return json({ error: error.message }, 500);
+    return json({ ok: true, bytes: bytes.length });
+  }
+  if (req.method === 'GET' && params.get('sample')) {
+    const font = params.get('sample') as PriceFont;
+    if (!(font in PRICE_FONTS)) return json({ error: `fonts: ${Object.keys(PRICE_FONTS).join(', ')}` }, 400);
+    const pdf = await priceLabelPdf([{ stock: 'S0449', price: 40 }, { stock: 'S0143', price: 47.47 }, { stock: 'S0409', price: 6500 }], font);
+    return new Response(pdf as unknown as BodyInit, { headers: { 'Content-Type': 'application/pdf', 'Cache-Control': 'no-store' } });
+  }
 
   if (req.method === 'GET') {
     // Website orders and labels made from Log a deal share one queue.
