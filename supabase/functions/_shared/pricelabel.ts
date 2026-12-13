@@ -9,8 +9,8 @@ import { db } from './cards.ts';
  *
  *   | back 18 mm: QR + stock # | 2 mm spine | front 18 mm: price |
  *
- * The right half sits on the front, upper-left corner, with the price as a bare number (no $)
- * in Permanent Marker, kept inside a box inset from the fold so it never creeps onto the spine.
+ * The right half sits on the front, upper-left corner, with the price in whole dollars (no $, no
+ * cents) in the Awesome brush font, kept inside a box inset from the fold so it never creeps onto the spine.
  * The left half folds round to the back, where it reads upright (turned over side to side):
  * a QR code for the card's stock # on the store (DABIRDDY.COM/S/<stock #>: anyone can scan it to
  * see the card, and we scan it to find the card at shows), and the stock # itself running up
@@ -47,7 +47,7 @@ export const PRICE_FONTS = {
 } as const;
 export type PriceFont = keyof typeof PRICE_FONTS;
 type FontSpec = { name: string; file: string | null; thicken: boolean; private?: boolean };
-export const PRICE_FONT: PriceFont = 'marker';
+export const PRICE_FONT: PriceFont = 'awesome'; // David chose it 2026-12-13
 
 const FONT_BASE = 'https://dabirddy.com/fonts/';
 const fontCache = new Map<string, Promise<Uint8Array | null>>();
@@ -76,8 +76,8 @@ function digitHeight(bytes: Uint8Array | null): number {
   return Math.max(...gs.map((g) => g.bbox.maxY)) / f.unitsPerEm;
 }
 
-/** 45 -> "45", 12.5 -> "12.50", 1250 -> "1250". */
-export const priceText = (price: number) => (Math.round(price * 100) % 100 === 0 ? String(Math.round(price)) : price.toFixed(2));
+/** Whole dollars only, rounded (David, 2026-12-13): 45 -> "45", 47.47 -> "47", 12.5 -> "13". */
+export const priceText = (price: number) => String(Math.max(1, Math.round(price)));
 
 export async function priceLabelPdf(labels: { price: number; stock: string | null }[], font: PriceFont = PRICE_FONT): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
