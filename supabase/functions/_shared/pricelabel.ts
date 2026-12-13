@@ -66,11 +66,19 @@ export async function priceLabelPdf(labels: { price: number; stock: string | nul
       const room = PRICE_LABEL_H - 2 * MM;
       const mod = Math.max(2, Math.min(3, Math.floor(room / n / DOT))) * DOT;
       const side = n * mod;
-      const qx = 1.2 * MM;
-      const qy = (PRICE_LABEL_H - side) / 2;
+      // On the printer's dot grid (counted from the top-left corner; the label is 101.5 dots tall), so
+      // every module is exactly 3 whole dots: off the grid, modules print speckled and won't scan.
+      const qx = Math.round((1.2 * MM) / DOT) * DOT;
+      const qy = PRICE_LABEL_H - side - Math.round((PRICE_LABEL_H - side) / 2 / DOT) * DOT;
+      // One rectangle per run of dark modules in a row: no hairline seams between neighbours.
       for (let r = 0; r < n; r++)
-        for (let c = 0; c < n; c++)
-          if (qr.isDark(r, c)) page.drawRectangle({ x: qx + c * mod, y: qy + (n - 1 - r) * mod, width: mod, height: mod, color: black });
+        for (let c = 0; c < n; c++) {
+          if (!qr.isDark(r, c)) continue;
+          let run = 1;
+          while (c + run < n && qr.isDark(r, c + run)) run++;
+          page.drawRectangle({ x: qx + c * mod, y: qy + (n - 1 - r) * mod, width: run * mod, height: mod, color: black });
+          c += run - 1;
+        }
 
       // Stock # turned 90 degrees (reads bottom to top) in the strip between the QR and the fold.
       const colX = qx + side + 1 * MM;
