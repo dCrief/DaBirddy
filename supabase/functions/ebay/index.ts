@@ -13,6 +13,9 @@
  * ebay_messages; answering either in the ledger fires a database trigger that posts
  * { action: 'offer_respond' | 'message_reply', id } here to send it to eBay (Trading API). An offer
  * answer carries the note typed with it (shop_offers.seller_message) as eBay's seller response.
+ * Photos go both ways: a buyer's attached photos are kept on the message (ebay_messages.media), and
+ * photos added to a reply in the ledger (reply_media, public shop-photos URLs) are put on eBay's
+ * picture servers (Media API) and sent with it.
  * A label bought for an eBay sale (deal-label: TCG Tracking envelope or Shippo package) puts its
  * tracking number on the order, but nothing goes to eBay yet: making a label or a PDF never marks a
  * sale shipped. Only when a partner taps Shipped in the ledger (shipped_at set) does a trigger post
@@ -21,6 +24,7 @@
  *
  * Callers:
  *   x-hub-token (vault shop_sync_token): { action: 'sync' | 'offer_respond' | 'message_reply' | 'fulfill', id } | { action: 'tick' }
+ *                                        | { action: 'messages', days } (re-read messages, filling in photos)
  *   Signed-in partner (ledger):          { action: 'status' | 'connect' | 'settings' | 'list_all' | 'sync' | 'disconnect', ... }
  *   eBay, GET ?code=&state=              OAuth consent came back (the RuName's "auth accepted" URL)
  *   eBay, GET ?challenge_code=           marketplace account deletion endpoint check
@@ -776,7 +780,7 @@ const xml = new XMLParser({
   ignoreAttributes: false,
   attributeNamePrefix: '@_',
   parseTagValue: false, // ids are longer than a JS number
-  isArray: (name) => ['ItemBestOffers', 'BestOffer', 'MemberMessageExchange', 'Errors'].includes(name),
+  isArray: (name) => ['ItemBestOffers', 'BestOffer', 'MemberMessageExchange', 'MessageMedia', 'Errors'].includes(name),
 });
 const text = (v: unknown): string => (v == null ? '' : typeof v === 'object' ? String((v as Record<string, unknown>)['#text'] ?? '') : String(v));
 
@@ -892,10 +896,29 @@ async function respondOffer(id: string) {
   }
 }
 
-/** Buyer messages (questions about items, and messages after a sale) into ebay_messages. */
-async function pullMessages(a: Account) {
+type Media = { url: string; name: string | null };
+
+/** Photos a buyer attached to a message (eBay puts them on the Question, and sometimes on the exchange). */
+function messageMedia(...lists: unknown[]): Media[] {
+  const out: Media[] = [];
+  for (const list of lists) {
+    for (const m of (Array.isArray(list) ? list : []) as any[]) {
+      const url = text(m?.MediaURL).trim().replace(/^http:\/\//i, 'https://');
+      if (url && /^https:\/\//i.test(url) && !out.some((x) => x.url === url)) out.push({ url, name: text(m?.MediaName) || null });
+    }
+  }
+  return out;
+}
+
+/**
+ * Buyer messages (questions about items, and messages after a sale) into ebay_messages, with any
+ * photos the buyer attached. `days` reaches further back (to fill in photos on older messages).
+ */
+async function pullMessages(a: Account, days?: number) {
   const end = new Date();
-  const start = new Date(Math.min(end.getTime() - 3600_000, a.messages_checked_at ? Date.parse(a.messages_checked_at) - 3600_000 : end.getTime() - 7 * 86400_000));
+  const start = days
+    ? new Date(end.getTime() - Math.min(days, 30) * 86400_000)
+    : new Date(Math.min(end.getTime() - 3600_000, a.messages_checked_at ? Date.parse(a.messages_checked_at) - 3600_000 : end.getTime() - 7 * 86400_000));
   const r = await trading(
     'GetMemberMessages',
     `<MailMessageType>All</MailMessageType><StartCreationTime>${start.toISOString()}</StartCreationTime><EndCreationTime>${end.toISOString()}</EndCreationTime><Pagination><EntriesPerPage>100</EntriesPerPage><PageNumber>1</PageNumber></Pagination>`,
@@ -910,6 +933,7 @@ async function pullMessages(a: Account) {
     if (!id || !sender || sender === a.ebay_user) continue;
     const itemId = text(e.Item?.ItemID) || null;
     const l = itemId ? byItem.get(itemId) : undefined;
+    const media = messageMedia(q.MessageMedia, e.MessageMedia);
     const { data: row, error } = await db.from('ebay_messages').insert({
       id,
       item_id: itemId,
@@ -918,12 +942,16 @@ async function pullMessages(a: Account) {
       sender,
       subject: text(q.Subject) || null,
       body: text(q.Body),
+      media,
       received_at: text(e.CreationDate) || new Date().toISOString(),
       replied_at: text(e.MessageStatus) === 'Answered' ? new Date().toISOString() : null,
     }).select('id').maybeSingle();
+    // Already have it: fill in photos it came in without (pulled before photos were read).
+    if (error && media.length) await db.from('ebay_messages').update({ media }).eq('id', id);
     if (error || !row || text(e.MessageStatus) === 'Answered') continue;
     added++;
-    const body = text(q.Body);
+    const photos = media.length ? `📷 ${media.length} photo${media.length > 1 ? 's' : ''}` : '';
+    const body = [text(q.Body), photos].filter(Boolean).join(' ');
     notifyLedger('ebay', {
       title: `eBay message from ${sender}`,
       body: (l ? `${l.title}: ` : '') + (body.length > 140 ? body.slice(0, 137) + '…' : body),
@@ -934,15 +962,43 @@ async function pullMessages(a: Account) {
   return added;
 }
 
-/** Send the reply written in the ledger. On failure the reply is cleared and the reason kept. */
+/** Most photos one eBay message takes. */
+const MAX_MESSAGE_PHOTOS = 5;
+
+/**
+ * Put a photo (an https URL, here the shop-photos bucket) on eBay's picture servers: a message can
+ * only carry eBay-hosted pictures. Media API createImageFromUrl (sell.inventory scope).
+ */
+async function ebayPicture(src: string): Promise<string> {
+  const r = await fetch(`${SANDBOX ? 'https://apim.sandbox.ebay.com' : 'https://apim.ebay.com'}/commerce/media/v1_beta/image/create_image_from_url`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${await accessToken()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ imageUrl: src }),
+  });
+  const out = await r.json().catch(() => null);
+  if (!r.ok || !out?.imageUrl) {
+    const errs = (out?.errors ?? []) as { message?: string; longMessage?: string }[];
+    throw new Error(`eBay didn't take the photo: ${errs.map((e) => e.longMessage || e.message).filter(Boolean).join(' ') || r.status}`);
+  }
+  return out.imageUrl as string;
+}
+
+/** Send the reply written in the ledger, with its photos. On failure the reply is cleared and the reason kept. */
 async function replyMessage(id: string) {
   const { data: m } = await db.from('ebay_messages').select('*').eq('id', id).maybeSingle();
   if (!m?.reply || m.replied_at) return { ok: false, error: 'Nothing to send' };
   try {
+    const photos = ((m.reply_media ?? []) as Media[]).filter((p) => p?.url).slice(0, MAX_MESSAGE_PHOTOS);
+    let media = '';
+    for (let i = 0; i < photos.length; i++) {
+      const url = await ebayPicture(photos[i].url);
+      media += `<MessageMedia><MediaURL>${esc(url)}</MediaURL><MediaName>${esc((photos[i].name || `Photo ${i + 1}`).slice(0, 100))}</MediaName></MessageMedia>`;
+    }
     await trading(
       'AddMemberMessageRTQ',
       (m.item_id ? `<ItemID>${esc(m.item_id)}</ItemID>` : '') +
         `<MemberMessage><Body>${esc(m.reply.slice(0, 2000))}</Body><DisplayToPublic>false</DisplayToPublic><EmailCopyToSender>true</EmailCopyToSender>` +
+        media +
         `<ParentMessageID>${esc(m.id)}</ParentMessageID><RecipientID>${esc(m.sender)}</RecipientID></MemberMessage>`,
     );
     await db.from('ebay_messages').update({ replied_at: new Date().toISOString(), reply_error: null }).eq('id', id);
@@ -950,7 +1006,7 @@ async function replyMessage(id: string) {
   } catch (err) {
     const msg = (err instanceof Error ? err.message : String(err)).slice(0, 500);
     console.error('ebay reply', id, msg);
-    await db.from('ebay_messages').update({ reply: null, reply_error: msg }).eq('id', id);
+    await db.from('ebay_messages').update({ reply: null, reply_media: [], reply_error: msg }).eq('id', id);
     return { ok: false, error: msg };
   }
 }
@@ -1204,6 +1260,8 @@ Deno.serve(async (req) => {
     if (b.action === 'tick') return json(await tick());
     if (b.action === 'offer_respond' && typeof b.id === 'string') return json(await respondOffer(b.id));
     if (b.action === 'message_reply' && typeof b.id === 'string') return json(await replyMessage(b.id));
+    // Re-read the last `days` of messages (up to 30), filling in photos on ones already pulled.
+    if (b.action === 'messages' && typeof b.days === 'number') return json({ added: await pullMessages(await account(), b.days) });
     if (b.action === 'fulfill' && typeof b.id === 'string') return json(await sendTracking(b.id));
     return json({ error: 'Unknown action' }, 400);
   }
