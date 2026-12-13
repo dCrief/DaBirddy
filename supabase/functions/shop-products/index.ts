@@ -20,6 +20,8 @@ const CARDS_CACHE_MS = 10 * 1000;
 
 type ShopCard = {
   id: string;
+  /** Stock # (inventory_no): the QR on a top-loader label opens the card by it. */
+  stock: string | null;
   title: string;
   set: string | null;
   number: string | null;
@@ -49,7 +51,7 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
 
   const { data, error } = await db
     .from('shop_listings')
-    .select('id, title, set_name, card_number, variant, category, shipping, price, quantity, description, photos, published_at')
+    .select('id, inventory_no, title, set_name, card_number, variant, category, shipping, price, quantity, description, photos, published_at')
     .eq('status', 'live')
     .gt('quantity', 0)
     .order('published_at', { ascending: false })
@@ -76,6 +78,7 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
     sale: sale ? { name: sale.name, percent: sale.percent, all: sale.all, endsAt: sale.ends_at } : null,
     cards: (data ?? []).filter((l) => l.quantity - (held.get(l.id) ?? 0) > 0).map((l) => ({
       id: l.id,
+      stock: l.inventory_no ?? null,
       title: l.title,
       set: l.set_name,
       number: l.card_number,

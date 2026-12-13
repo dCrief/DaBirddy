@@ -4,7 +4,7 @@ import qrcode from 'npm:qrcode-generator@1.4.4';
 import { PERMANENT_MARKER_B64 } from './permanent-marker.ts';
 
 /**
- * Price label for a card's top loader: 1.5 in x 1/2 in (38 x 13 mm) Rollo label that wraps
+ * Price label for a card's top loader: 38 x 13 mm (1.5 in x 1/2 in) Rollo label that wraps
  * around the top loader's LEFT edge.
  *
  *   | back 18 mm: QR + stock # | 2 mm spine | front 18 mm: price |
@@ -12,12 +12,14 @@ import { PERMANENT_MARKER_B64 } from './permanent-marker.ts';
  * The right half sits on the front, upper-left corner, with the price as a bare number (no $)
  * in Permanent Marker, kept inside a box inset from the fold so it never creeps onto the spine.
  * The left half folds round to the back, where it reads upright (turned over side to side):
- * a QR code that opens the card in the ledger (LEDGER/S/<stock #>), and the stock # itself
- * running up beside it, big enough to read when picking cards for shipping.
+ * a QR code for the card's stock # on the store (DABIRDDY.COM/S/<stock #>: anyone can scan it to
+ * see the card, and we scan it to find the card at shows), and the stock # itself running up
+ * beside it, big enough to read when picking cards for shipping.
  */
 
-/** The ledger opens /s/<stock #> on that card. Upper case keeps the QR in alphanumeric mode (smaller). */
-const LEDGER_URL = 'HTTPS://PARTNER-LEDGER-ROSY.VERCEL.APP/S/';
+/** dabirddy.com/S/<stock #> opens that card in the shop (404.html). Upper case keeps the QR in
+ *  alphanumeric mode, so it stays 25 x 25 modules with medium error correction. */
+export const STORE_URL = 'HTTPS://DABIRDDY.COM/S/';
 const DOT = 72 / 203; // one Rollo print dot (203 dpi)
 
 const MM = 72 / 25.4;
@@ -45,8 +47,8 @@ export async function priceLabelPdf(labels: { price: number; stock: string | nul
     // Back: QR code at the outer end, stock # running up beside it towards the fold.
     const stock = (l.stock ?? '').slice(0, 10);
     if (stock) {
-      const qr = qrcode(0, 'L');
-      const data = `${LEDGER_URL}${stock.toUpperCase()}`;
+      const qr = qrcode(0, 'M'); // M survives a scuffed label better than L, same size for this URL
+      const data = `${STORE_URL}${stock.toUpperCase()}`;
       qr.addData(data, /^[0-9A-Z $%*+\-./:]*$/.test(data) ? 'Alphanumeric' : 'Byte');
       qr.make();
       const n = qr.getModuleCount();
