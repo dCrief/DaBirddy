@@ -1,6 +1,7 @@
 import { degrees, PDFDocument, rgb, StandardFonts } from 'npm:pdf-lib@1.17.1';
 import fontkit from 'npm:@pdf-lib/fontkit@1.1.1';
 import qrcode from 'npm:qrcode-generator@1.4.4';
+import { db } from './cards.ts';
 
 /**
  * Price label for a card's top loader: 38 x 13 mm (1.5 in x 1/2 in) Rollo label that wraps
@@ -38,18 +39,24 @@ export const PRICE_FONTS = {
   bebas: { name: 'Bebas Neue', file: 'BebasNeue-Regular.ttf', thicken: false },
   archivo: { name: 'Archivo Black', file: 'ArchivoBlack-Regular.ttf', thicken: false },
   kaushan: { name: 'Kaushan Script', file: 'KaushanScript-Regular.ttf', thicken: true },
+  // Licensed to us by the designer (Aveni Letter Type) for our labels only: kept private in the
+  // shop-labels bucket (fonts/), never on the public site or in the repo. Uploaded with
+  // PUT /label-printer?font=Awesome.ttf from the label printer PC.
+  awesome: { name: 'Awesome', file: 'Awesome.ttf', thicken: false, private: true },
   helvetica: { name: 'Helvetica Bold', file: null, thicken: false },
 } as const;
 export type PriceFont = keyof typeof PRICE_FONTS;
+type FontSpec = { name: string; file: string | null; thicken: boolean; private?: boolean };
 export const PRICE_FONT: PriceFont = 'marker';
 
 const FONT_BASE = 'https://dabirddy.com/fonts/';
 const fontCache = new Map<string, Promise<Uint8Array | null>>();
-const fontBytes = (file: string) => {
+const fontBytes = (file: string, hidden = false) => {
   let p = fontCache.get(file);
   if (!p) {
-    p = fetch(FONT_BASE + file)
-      .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`font ${file} ${r.status}`))))
+    p = (hidden
+      ? db.storage.from('shop-labels').download(`fonts/${file}`).then(({ data, error }) => (data ? data.arrayBuffer() : Promise.reject(error ?? new Error(`font ${file} missing`))))
+      : fetch(FONT_BASE + file).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`font ${file} ${r.status}`)))))
       .then((b) => new Uint8Array(b))
       .catch((err) => {
         console.error('price label font', err);
@@ -76,8 +83,8 @@ export async function priceLabelPdf(labels: { price: number; stock: string | nul
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const sans = await doc.embedFont(StandardFonts.HelveticaBold);
-  const spec = PRICE_FONTS[font] ?? PRICE_FONTS[PRICE_FONT];
-  const bytes = spec.file ? await fontBytes(spec.file) : null;
+  const spec: FontSpec = PRICE_FONTS[font] ?? PRICE_FONTS[PRICE_FONT];
+  const bytes = spec.file ? await fontBytes(spec.file, !!spec.private) : null;
   const hand = bytes ? await doc.embedFont(bytes, { subset: true }) : sans;
   const capH = digitHeight(bytes);
   const thicken = !!bytes && spec.thicken;
