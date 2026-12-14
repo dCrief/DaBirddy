@@ -99,7 +99,7 @@
           '<div class="nudge" id="footNudge" hidden><b>Collect certain Pokémon?</b> Set up alerts and we’ll email you the moment one is listed, before it sells.' +
             '<div class="row"><a href="alerts.html" id="footNudgeGo">🔔 Set up alerts</a><button type="button" id="footNudgeNo">No thanks</button></div></div></div>' +
         '<nav aria-label="Shop info">' +
-          '<a href="./">Shop all cards</a><a href="reviews.html">Customer reviews</a>' +
+          '<a href="./">Shop all cards</a><a href="vintage.html">Vintage &amp; mid-era cards</a><a href="../links/#sell">Sell us your cards</a><a href="reviews.html">Customer reviews</a>' +
           '<a href="alerts.html">Card alerts</a><a href="order.html">Track your order</a><a href="policies.html#shipping">Shipping</a>' +
           '<a href="policies.html#returns">Returns &amp; refunds</a><a href="policies.html#privacy">Privacy</a>' +
           '<a href="policies.html#contact">Contact us</a><a href="../links/">About DaBirddy</a>' +

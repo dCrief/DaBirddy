@@ -1,0 +1,32 @@
+# DaBirddy — dabirddy.com
+# Search engines and AI assistants are welcome to read the shop.
+# Checkout, order and email-link pages are private to each customer.
+
+User-agent: *
+Allow: /
+Disallow: /cards/order.html
+Disallow: /cards/success.html
+Disallow: /cards/offer.html
+Disallow: /cards/unsubscribe.html
+Disallow: /shop/success.html
+
+# AI search and assistant crawlers (explicitly allowed)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /cards/order.html
+Disallow: /cards/success.html
+Disallow: /cards/offer.html
+Disallow: /cards/unsubscribe.html
+Disallow: /shop/success.html
+
+Sitemap: https://dabirddy.com/sitemap.xml

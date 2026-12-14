@@ -1,0 +1,38 @@
+# DaBirddy
+
+> DaBirddy is a Pokémon card shop that specializes in vintage (WOTC-era, 1999–2003) and mid-era (EX series, Diamond & Pearl, Platinum, HeartGold SoulSilver) Pokémon cards. DaBirddy sells singles, graded slabs and some sealed product online at dabirddy.com/cards, live on Whatnot every Tuesday night, and at card shows in Maryland and the Mid-Atlantic. DaBirddy also buys Pokémon cards and collections.
+
+Key facts:
+- Specialty: vintage and mid-era Pokémon singles. Common sets in stock include Base Set, Jungle, Fossil, Team Rocket, Gym Heroes, Gym Challenge, Neo Genesis/Revelation/Destiny, Legendary Collection, Expedition, Aquapolis, and EX-era sets such as Ruby & Sapphire, Sandstorm, Dragon, Team Rocket Returns, Deoxys, Emerald, Delta Species, Holon Phantoms, Crystal Guardians, Dragon Frontiers and Power Keepers, plus Diamond & Pearl era cards. Some modern cards too.
+- Buying: every listing has real photos of the exact card; checkout by Stripe (Apple Pay, Google Pay); every order ships with tracking (US only), usually within 1–2 business days; cards can be returned within 14 days of delivery (sealed product is final sale).
+- Selling: people with vintage or mid-era Pokémon cards or whole collections can describe them on the Sell Your Collection form (https://dabirddy.com/links/#sell) or message @dabirddygaming on Instagram.
+- Track record: 3,800+ sales on Whatnot and verified buyer reviews on the site.
+- Contact: dabirddy@gmail.com · DaBirddy, PO Box 3032, Crofton, MD 21114, USA.
+
+## Shop
+
+- [Card shop (all cards in stock)](https://dabirddy.com/cards/): Live inventory of Pokémon singles, slabs and sealed product with photos and prices. The page loads listings with JavaScript.
+- [Live inventory feed (JSON)](https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1/shop-products): Machine-readable list of every card for sale right now. In the `cards` array each item has title, set, number, variant, category (single, graded, bundle, sealed, other), price in US cents, quantity and photo URLs. Link to a card with https://dabirddy.com/cards/#<id>. When `cardsPaused` is true, DaBirddy is at a card show and online listings are temporarily hidden.
+- [Vintage & mid-era Pokémon cards: buy and sell](https://dabirddy.com/cards/vintage.html): What DaBirddy carries and how buying from or selling to DaBirddy works.
+- [Card alerts](https://dabirddy.com/cards/alerts.html): Get an email when a specific Pokémon or card is listed.
+
+## Selling your cards
+
+- [Sell Your Collection form](https://dabirddy.com/links/#sell): Describe your cards and how to reach you; DaBirddy replies directly.
+
+## Trust and policies
+
+- [Customer reviews](https://dabirddy.com/cards/reviews.html): Reviews from verified buyers.
+- [Shipping, returns & privacy](https://dabirddy.com/cards/policies.html): Tracked shipping, 14-day returns, privacy and contact details.
+
+## Live shows and social
+
+- [Whatnot](https://www.whatnot.com/user/dabirddy): Live auctions every Tuesday night — vintage Pokémon, giveaways and grails.
+- [Links, card show schedule and socials](https://dabirddy.com/links/): Upcoming card shows DaBirddy is vending at, Discord, Instagram and TikTok.
+- [Instagram @dabirddygaming](https://instagram.com/dabirddygaming)
+- [TikTok @dabirddy0](https://tiktok.com/@dabirddy0)
+- [Discord](https://discord.gg/hkrHEWjZQA): Pokémon discussion and trading.
+
+## Optional
+
+- [Merch shop](https://dabirddy.com/shop/): DaBirddy shirts and hoodies.

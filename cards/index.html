@@ -4,11 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>DaBirddy &mdash; Pokemon Cards for Sale</title>
-  <meta name="description" content="Pokemon singles, graded slabs, bundles and sealed product from DaBirddy. Real photos of every card. Every order ships with tracking.">
+  <meta name="description" content="Vintage (WOTC) and mid-era (EX, Diamond & Pearl) Pokemon singles, graded slabs and sealed product from DaBirddy. Real photos of every card. Every order ships with tracking.">
+  <link rel="canonical" href="https://dabirddy.com/cards/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="DaBirddy — Pokemon Cards for Sale">
-  <meta property="og:description" content="Real photos of every card. Every order ships with tracking.">
-  <meta property="og:image" content="../logo.jpg">
+  <meta property="og:description" content="Vintage and mid-era Pokemon cards. Real photos of every card. Every order ships with tracking.">
+  <meta property="og:image" content="https://dabirddy.com/logo.jpg">
+  <meta property="og:url" content="https://dabirddy.com/cards/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "OnlineStore",
+    "@id": "https://dabirddy.com/#store",
+    "name": "DaBirddy",
+    "url": "https://dabirddy.com/cards/",
+    "logo": "https://dabirddy.com/logo.jpg",
+    "image": "https://dabirddy.com/logo.jpg",
+    "description": "Pokemon card shop specializing in vintage (WOTC-era) and mid-era (EX, Diamond & Pearl, HeartGold SoulSilver) cards. Buys and sells singles, graded slabs and collections.",
+    "email": "dabirddy@gmail.com",
+    "address": { "@type": "PostalAddress", "postOfficeBoxNumber": "3032", "addressLocality": "Crofton", "addressRegion": "MD", "postalCode": "21114", "addressCountry": "US" },
+    "sameAs": ["https://www.whatnot.com/user/dabirddy", "https://instagram.com/dabirddygaming", "https://tiktok.com/@dabirddy0", "https://discord.gg/hkrHEWjZQA"]
+  }
+  </script>
   <meta name="theme-color" content="#0d0d0f">
   <link rel="icon" type="image/jpeg" href="../logo.jpg">
   <link rel="apple-touch-icon" href="../logo.jpg">
@@ -338,6 +355,9 @@
     .hero { padding-top: 14px; }
     .perks-foot { max-width: 1180px; margin: 28px auto 0; padding: 18px 16px 0; border-top: 1px solid var(--line); }
     .perks-foot .perks { margin-top: 0; justify-content: center; }
+    .perks-foot .spec { text-align: center; margin-top: 12px; font-size: 0.82rem; color: var(--muted); }
+    .perks-foot .spec a { color: var(--muted); }
+    .perks-foot .spec a:hover { color: var(--text); }
 
     /* Phones: a compact top so the cards start higher */
     @media (max-width: 600px) {
@@ -521,6 +541,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <span><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><a href="policies.html#returns" style="text-decoration:none">14-day returns</a></span>
     <a class="proof" id="proof" href="reviews.html">★ 3,800+ sales on Whatnot</a>
   </div>
+  <p class="spec"><a href="vintage.html">Vintage &amp; mid-era Pokémon specialists</a> · <a href="../links/#sell">Sell us your cards</a></p>
 </section>
 <footer id="siteFooter"></footer>
 
@@ -752,6 +773,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
         $('toolbar').hidden = false;
         $('resultLine').hidden = false;
         render();
+        addProductData();
         openScannedStock();
         openFromHash();
       })
@@ -940,6 +962,41 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       toastTimer = setTimeout(function () { $('toast').classList.remove('show'); }, 4000);
     }
   }
+  // Product data for search engines and AI assistants (Google reads it after the page's
+  // JavaScript runs). Each card links to its own sheet with #<id>.
+  function addProductData() {
+    try {
+      var items = cards.map(function (c, i) {
+        var p = {
+          '@type': 'Product',
+          name: c.title,
+          url: 'https://dabirddy.com/cards/#' + c.id,
+          category: 'Pokemon Trading Cards > ' + (KIND[c.category] || 'Card'),
+          brand: { '@type': 'Brand', name: 'Pokémon' },
+          offers: {
+            '@type': 'Offer',
+            price: (c.price / 100).toFixed(2),
+            priceCurrency: 'USD',
+            availability: 'https://schema.org/InStock',
+            itemCondition: c.category === 'sealed' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
+            url: 'https://dabirddy.com/cards/#' + c.id,
+            seller: { '@id': 'https://dabirddy.com/#store' }
+          }
+        };
+        var photo = (c.photos || []).filter(function (x) { return !isVid(x.full); })[0];
+        if (photo) p.image = photo.full;
+        if (c.description) p.description = c.description;
+        else p.description = [c.title, c.set, c.number ? '#' + c.number : '', c.variant].filter(Boolean).join(' · ');
+        if (c.stock) p.sku = c.stock;
+        return { '@type': 'ListItem', position: i + 1, item: p };
+      });
+      var el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'DaBirddy Pokemon cards for sale', itemListElement: items });
+      document.head.appendChild(el);
+    } catch (e) {}
+  }
+
   function openFromHash() {
     var id = location.hash.slice(1);
     if (id) openCard(id, false); else closeCard(true);
