@@ -310,6 +310,15 @@ async function shipsIn(l: Listing): Promise<'envelope' | 'package'> {
   return Math.round(l.price * 100) < s.envelope_under_cents ? 'envelope' : 'package';
 }
 
+/**
+ * eBay price in cents: shop price plus the markup. Cards listed or repriced since Dec 15, 2026
+ * (ebay_round_half) are rounded up to the next .50 or .00; older ones keep their exact price.
+ */
+function ebayCents(l: { price: number; ebay_round_half?: boolean }, a: Account): number {
+  const exact = Math.round(l.price * (100 + Number(a.markup_percent || 0)));
+  return l.ebay_round_half ? Math.ceil(exact / 50) * 50 : exact;
+}
+
 /** Why this listing can't go on eBay yet, or null. */
 function blocker(l: Listing, a: Account): string | null {
   if (l.category !== 'single') return 'Only single (ungraded) cards can go on eBay for now';
@@ -381,7 +390,7 @@ async function syncListing(id: string, a?: Account): Promise<{ ok: boolean; stat
       product: { title: ebayTitle(l), description: itemDescription(l), aspects, imageUrls: ebayImages(l) },
     });
 
-    const price = Math.round(l.price * (100 + Number(a.markup_percent || 0))) / 100;
+    const price = ebayCents(l, a) / 100;
     const offer = {
       sku,
       marketplaceId: MARKETPLACE,
@@ -809,9 +818,9 @@ async function trading(call: string, inner: string): Promise<any> {
 
 /** Shop listing (and its eBay price) by eBay item number. */
 async function listingsByItem(itemIds: string[]) {
-  const m = new Map<string, { id: string; title: string; price: number }>();
+  const m = new Map<string, { id: string; title: string; price: number; ebay_round_half: boolean }>();
   if (!itemIds.length) return m;
-  const { data } = await db.from('shop_listings').select('id, title, price, ebay_listing_id').in('ebay_listing_id', itemIds);
+  const { data } = await db.from('shop_listings').select('id, title, price, ebay_round_half, ebay_listing_id').in('ebay_listing_id', itemIds);
   for (const l of data ?? []) m.set(l.ebay_listing_id, l);
   return m;
 }
@@ -821,7 +830,6 @@ async function pullOffers(a: Account) {
   const r = await trading('GetBestOffers', '<BestOfferStatus>Active</BestOfferStatus><DetailLevel>ReturnAll</DetailLevel>');
   const items = (r.ItemBestOffersArray?.ItemBestOffers ?? []) as any[];
   const byItem = await listingsByItem(items.map((i) => text(i.Item?.ItemID)).filter(Boolean));
-  const markup = 1 + Number(a.markup_percent || 0) / 100;
   const active: string[] = [];
   let added = 0;
   for (const it of items) {
@@ -843,7 +851,7 @@ async function pullOffers(a: Account) {
         ebay_item_id: itemId,
         listing_id: l.id,
         amount_cents: amount,
-        list_cents: Math.round(l.price * markup * 100),
+        list_cents: ebayCents(l, a),
         buyer_name: text(o.Buyer?.UserID) || 'eBay buyer',
         note: text(o.BuyerMessage) || null,
         created_at: o.CreatedTime ? text(o.CreatedTime) : undefined,
