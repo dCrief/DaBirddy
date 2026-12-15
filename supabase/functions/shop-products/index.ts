@@ -65,7 +65,8 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
     const { data: holds, error: he } = await db
       .from('shop_holds')
       .select('listing_id, qty')
-      .in('listing_id', ids)
+      // Read every live hold (only a handful) rather than filtering by id: a
+      // list of 400+ ids made the request URL too long and the shop went blank.
       .gt('expires_at', new Date().toISOString());
     if (he) throw he;
     for (const h of holds ?? []) held.set(h.listing_id, (held.get(h.listing_id) ?? 0) + h.qty);
