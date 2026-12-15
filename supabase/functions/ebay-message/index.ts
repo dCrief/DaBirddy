@@ -1,0 +1,172 @@
+/**
+ * /ebay-message — send another message in an eBay conversation from the Partner Ledger.
+ *
+ * The first answer to a buyer's message goes through ebay_messages.reply and the `ebay` function. This
+ * one is for anything after that: a follow-up when the buyer's newest message is already answered.
+ * It is sent to eBay while the partner waits, then kept on the buyer's newest message
+ * (ebay_messages.followups: [{ id, text, media, at, by }]). Nothing is saved when eBay refuses it;
+ * the reason goes back to the app, which keeps the draft.
+ *
+ * Caller: signed-in partner: { id (ebay_messages.id), key (uuid, once per draft), text, media: [{ url, name }] }
+ * Secrets (shared with `ebay`): EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, optional EBAY_ENV=sandbox.
+ */
+
+import { createClient } from 'npm:@supabase/supabase-js@2';
+import { XMLParser } from 'npm:fast-xml-parser@4.5.0';
+
+const URL_BASE = Deno.env.get('SUPABASE_URL')!;
+const db = createClient(URL_BASE, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+const SANDBOX = Deno.env.get('EBAY_ENV') === 'sandbox';
+const API = SANDBOX ? 'https://api.sandbox.ebay.com' : 'https://api.ebay.com';
+const MEDIA_API = SANDBOX ? 'https://apim.sandbox.ebay.com' : 'https://apim.ebay.com';
+const PHOTO_BASE = `${URL_BASE}/storage/v1/object/public/shop-photos/`;
+const MAX_PHOTOS = 5;
+const MAX_TEXT = 2000;
+
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+};
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+type Media = { url: string; name: string | null };
+type Followup = { id: string; text: string; media: Media[]; at: string; by: string };
+
+/** The eBay sign-in the `ebay` function keeps, refreshed here when it has run out. */
+async function accessToken(): Promise<string> {
+  const { data: a, error } = await db.from('ebay_account').select('refresh_token, access_token, access_expires_at').eq('id', 1).single();
+  if (error) throw error;
+  if (!a.refresh_token) throw new Error('eBay isn’t connected');
+  if (a.access_token && a.access_expires_at && Date.parse(a.access_expires_at) > Date.now() + 120_000) return a.access_token;
+  const r = await fetch(`${API}/identity/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Authorization: 'Basic ' + btoa(`${Deno.env.get('EBAY_CLIENT_ID')}:${Deno.env.get('EBAY_CLIENT_SECRET')}`),
+    },
+    // No scope: the new token carries everything the account was connected with.
+    body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: a.refresh_token }),
+  });
+  const t = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`eBay sign-in failed: ${t.error_description ?? t.error ?? r.status}`);
+  await db.from('ebay_account').update({ access_token: t.access_token, access_expires_at: new Date(Date.now() + t.expires_in * 1000).toISOString() }).eq('id', 1);
+  return t.access_token;
+}
+
+/** eBay said no (as opposed to no answer at all): nothing was sent, so another way can be tried. */
+class Refused extends Error {}
+
+const xml = new XMLParser({ ignoreAttributes: true, parseTagValue: false, isArray: (name) => name === 'Errors' });
+
+async function trading(token: string, call: string, inner: string): Promise<void> {
+  const r = await fetch(`${API}/ws/api.dll`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/xml',
+      'X-EBAY-API-CALL-NAME': call,
+      'X-EBAY-API-SITEID': '0',
+      'X-EBAY-API-COMPATIBILITY-LEVEL': '1271',
+      'X-EBAY-API-IAF-TOKEN': token,
+    },
+    body: `<?xml version="1.0" encoding="utf-8"?><${call}Request xmlns="urn:ebay:apis:eBLBaseComponents"><ErrorLanguage>en_US</ErrorLanguage><WarningLevel>High</WarningLevel>${inner}</${call}Request>`,
+  });
+  const out = xml.parse(await r.text())?.[`${call}Response`];
+  if (!out) throw new Error(`eBay didn’t answer (${r.status}). Check the conversation on eBay before sending it again.`);
+  if (out.Ack === 'Failure' || out.Ack === 'PartialFailure') {
+    const errs = (out.Errors ?? []) as { LongMessage?: string; ShortMessage?: string; SeverityCode?: string }[];
+    throw new Refused(errs.filter((e) => e.SeverityCode !== 'Warning').map((e) => e.LongMessage || e.ShortMessage).join(' ') || `${call} failed`);
+  }
+}
+
+/** A message can only carry eBay-hosted pictures: copy ours to eBay's picture servers. */
+async function ebayPicture(token: string, src: string): Promise<string> {
+  const r = await fetch(`${MEDIA_API}/commerce/media/v1_beta/image/create_image_from_url`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ imageUrl: src }),
+  });
+  const out = await r.json().catch(() => null);
+  if (!r.ok || !out?.imageUrl) throw new Error(`eBay didn’t take the photo (${out?.errors?.[0]?.longMessage ?? out?.errors?.[0]?.message ?? r.status})`);
+  return out.imageUrl;
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  if (req.method !== 'POST') return json({ error: 'POST only' }, 405);
+
+  const asUser = createClient(URL_BASE, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    global: { headers: { Authorization: req.headers.get('Authorization') ?? '' } },
+  });
+  const { data: { user } } = await asUser.auth.getUser();
+  if (!user?.email) return json({ error: 'Sign in first' }, 401);
+  const { data: me } = await db.from('partners').select('id').ilike('email', user.email).maybeSingle();
+  if (!me) return json({ error: 'Not a partner' }, 403);
+
+  const b = await req.json().catch(() => ({}));
+  const body = typeof b.text === 'string' ? b.text.trim() : '';
+  const key = typeof b.key === 'string' ? b.key.slice(0, 64) : '';
+  // Only photos the app uploaded.
+  const media: Media[] = (Array.isArray(b.media) ? b.media : [])
+    .filter((p: Media) => typeof p?.url === 'string' && p.url.startsWith(PHOTO_BASE))
+    .slice(0, MAX_PHOTOS)
+    .map((p: Media) => ({ url: p.url, name: typeof p.name === 'string' ? p.name.slice(0, 100) : null }));
+  if (typeof b.id !== 'string' || !key || !body) return json({ error: 'Write a message first' }, 400);
+  if (body.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters` }, 400);
+
+  const { data: m } = await db.from('ebay_messages').select('*').eq('id', b.id).maybeSingle();
+  if (!m) return json({ error: 'That conversation isn’t here any more' }, 404);
+  const sent = (m.followups ?? []) as Followup[];
+  if (sent.some((f) => f.id === key)) return json({ ok: true }); // a second tap on the same draft
+
+  try {
+    const token = await accessToken();
+    let pics = '';
+    for (let i = 0; i < media.length; i++) {
+      pics += `<MessageMedia><MediaURL>${esc(await ebayPicture(token, media[i].url))}</MediaURL><MediaName>${esc(media[i].name || `Photo ${i + 1}`)}</MediaName></MessageMedia>`;
+    }
+    const item = m.item_id ? `<ItemID>${esc(m.item_id)}</ItemID>` : '';
+    const to = `<RecipientID>${esc(m.sender)}</RecipientID>`;
+    const reply = (parent: string) =>
+      trading(token, 'AddMemberMessageRTQ', `${item}<MemberMessage><Body>${esc(body)}</Body><DisplayToPublic>false</DisplayToPublic><EmailCopyToSender>true</EmailCopyToSender>${pics}<ParentMessageID>${esc(parent)}</ParentMessageID>${to}</MemberMessage>`);
+
+    // On the buyer's newest message. eBay may refuse a second answer to one message, so then: on
+    // another message of theirs we never answered, then as a message about their order (eBay takes
+    // that one only when they bought the item).
+    let q = db.from('ebay_messages').select('id').eq('sender', m.sender).is('replied_at', null).is('reply', null).neq('id', m.id);
+    q = m.item_id ? q.eq('item_id', m.item_id) : q.is('item_id', null);
+    const { data: open } = await q.order('received_at', { ascending: false }).limit(2);
+    const ways: (() => Promise<void>)[] = [() => reply(m.id), ...(open ?? []).map((o) => () => reply(o.id))];
+    if (m.item_id) {
+      ways.push(() => trading(token, 'AddMemberMessageAAQToPartner', `${item}<MemberMessage><Subject>About your item</Subject><Body>${esc(body)}</Body><QuestionType>General</QuestionType><EmailCopyToSender>true</EmailCopyToSender>${pics}${to}</MemberMessage>`));
+    }
+    let first: Refused | null = null, ok = false;
+    for (const way of ways) {
+      try {
+        await way();
+        ok = true;
+        break;
+      } catch (err) {
+        if (!(err instanceof Refused)) throw err;
+        console.error('ebay follow-up refused', m.id, err.message);
+        first ??= err;
+      }
+    }
+    if (!ok) return json({ error: `eBay didn’t send it: ${first?.message}` }, 400);
+  } catch (err) {
+    const msg = (err instanceof Error ? err.message : String(err)).slice(0, 500);
+    console.error('ebay follow-up', m.id, msg);
+    return json({ error: msg }, 502);
+  }
+
+  // Re-read: someone else may have added one while eBay was answering.
+  const { data: now } = await db.from('ebay_messages').select('followups').eq('id', m.id).maybeSingle();
+  const followups = [...((now?.followups ?? sent) as Followup[]), { id: key, text: body, media, at: new Date().toISOString(), by: me.id }];
+  const { error } = await db.from('ebay_messages').update({ followups }).eq('id', m.id);
+  if (error) {
+    console.error('ebay follow-up save', m.id, error.message);
+    return json({ error: 'It went out on eBay but didn’t save here. Don’t send it again.' }, 500);
+  }
+  return json({ ok: true });
+});
