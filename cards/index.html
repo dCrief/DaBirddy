@@ -129,7 +129,7 @@
     .overlay.show { display: block; animation: fade 0.2s ease; }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
     .sheet { position: fixed; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(980px, calc(100% - 40px)); max-height: calc(100vh - 48px); background: var(--surface); border: 1px solid var(--line2); border-radius: 22px; overflow: hidden; display: none; }
-    .sheet.show { display: grid; grid-template-columns: 1.1fr 1fr; animation: pop 0.22s ease; }
+    .sheet.show { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: minmax(0, 1fr); animation: pop 0.22s ease; }
     @keyframes pop { from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%); } }
     .close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(13,13,15,0.75); border: 1px solid var(--line2); cursor: pointer; }
     /* Back / close bar: floats over the top of the sheet on desktop, sticks to the top while scrolling on mobile */
@@ -239,6 +239,7 @@
     .drawer-foot { border-top: 1px solid var(--line); padding: 16px 20px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; }
     .sum { display: flex; justify-content: space-between; font-size: 0.9rem; color: #cfccd4; }
     .sum.total { font-size: 1.05rem; font-weight: 700; color: var(--text); padding-top: 4px; }
+    .drawer-foot[hidden] { display: none; }
     .drawer-foot .btn { margin-top: 6px; width: 100%; }
     .fine { color: var(--muted); font-size: 0.75rem; line-height: 1.5; }
     .coupon { display: flex; gap: 8px; }

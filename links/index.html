@@ -172,6 +172,8 @@
     .expand-container { width: 100%; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
     .expand-container.open { grid-template-rows: 1fr; }
     .expand-inner { overflow: hidden; }
+    .show-none { color: var(--muted, #9a9aa3); font-size: 0.9rem; text-align: center; padding: 10px 6px; }
+    .show-none[hidden] { display: none; }
     .shows-list { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
     .show-card { background: var(--surface2); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); padding: 14px 18px; display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; transition: border-color 0.15s, transform 0.15s; }
     .show-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-1px); }
@@ -389,9 +391,10 @@
 
   <div class="expand-container" id="showsContainer">
     <div class="expand-inner">
-      <div class="shows-list">
+      <div class="shows-list" id="showsList">
+        <!-- Give every show card data-date="YYYY-MM-DD": past shows hide themselves. -->
 
-        <a href="https://www.ontreasure.com/events/apex-tcg-show-linthicum-heights-md-12062026" target="_blank" rel="noopener" class="show-card">
+        <a href="https://www.ontreasure.com/events/apex-tcg-show-linthicum-heights-md-12062026" target="_blank" rel="noopener" class="show-card" data-date="2026-12-06">
           <div class="show-date"><span class="month">Dec</span><span class="day">6</span></div>
           <div class="show-info">
             <div class="show-name">Apex TCG Show</div>
@@ -401,6 +404,7 @@
           <span class="show-tag">Vending</span>
         </a>
 
+        <div class="show-none" id="showsNone" hidden>No shows booked right now. Check back soon, or catch us live on Whatnot every Tuesday night.</div>
       </div>
     </div>
   </div>
@@ -452,6 +456,16 @@ document.addEventListener('DOMContentLoaded', function() {
   setInterval(updateCountdown, 1000);
 
   // ── Rest of page logic ──
+  // Hide card shows whose date has passed (local date), and say so when none are left.
+  (function () {
+    var d = new Date(), today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    var left = 0;
+    document.querySelectorAll('#showsList .show-card[data-date]').forEach(function (el) {
+      if (el.getAttribute('data-date') < today) el.remove(); else left++;
+    });
+    if (!left) document.getElementById('showsNone').hidden = false;
+  })();
+
   // dabirddy.com/links/#shows opens the card show list, and #sell (also the old
   // dabirddy.com/#sell) opens the Sell Your Collection form; both scroll to it.
   function openFromHash() {
