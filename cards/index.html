@@ -696,7 +696,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     ['dp', 'Diamond & Pearl 2007–10', ['diamond & pearl', 'mysterious treasures', 'secret wonders', 'great encounters', 'majestic dawn', 'legends awakened',
       'stormfront', 'platinum', 'rising rivals', 'supreme victors', 'arceus', 'dp black star promos', 'pop series 6', 'pop series 7', 'pop series 8', 'pop series 9',
       'pokémon rumble', 'pokemon rumble']],
-    ['hgss', 'HeartGold SoulSilver 2010–11', ['heartgold & soulsilver', 'heartgold soulsilver', 'hs', 'hs—unleashed', 'hs—undaunted', 'hs—triumphant',
+    ['hgss', 'HGSS 2010–11', ['heartgold & soulsilver', 'heartgold soulsilver', 'hs', 'hs—unleashed', 'hs—undaunted', 'hs—triumphant',
       'unleashed', 'undaunted', 'triumphant', 'call of legends', 'hgss black star promos']],
     // Modern names that would otherwise match an older one by their first word.
     ['modern', 'Modern 2011+', ['dragon majesty', 'dragon vault', 'dragons exalted', 'team up']]
@@ -890,13 +890,15 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     $('setWrap').hidden = setNames.length < 2 && state.set === 'all';
     // Eras and price ranges: only the ones that have cards, with counts.
     var eras = {};
-    cards.forEach(function (c) { var e = eraOf(c); if (e) eras[e] = (eras[e] || 0) + 1; });
+    // Each count follows the other filter: eras within the chosen price range, and the other way round.
+    var pb = priceBand(state.price);
+    cards.forEach(function (c) { var e = eraOf(c); if (e && (!pb || (c.price >= pb[2] && c.price < pb[3]))) eras[e] = (eras[e] || 0) + 1; });
     var eraKeys = ERAS.map(function (e) { return e[0]; }).filter(function (k) { return eras[k] || state.era === k; });
     $('era').innerHTML = '<option value="all">All eras</option>' +
       eraKeys.map(function (k) { return '<option value="' + k + '"' + (state.era === k ? ' selected' : '') + '>' + esc(ERA_NAME[k]) + ' (' + (eras[k] || 0) + ')</option>'; }).join('');
     $('eraWrap').hidden = eraKeys.length < 2 && state.era === 'all';
     var bands = {};
-    cards.forEach(function (c) { PRICES.forEach(function (p) { if (c.price >= p[2] && c.price < p[3]) bands[p[0]] = (bands[p[0]] || 0) + 1; }); });
+    cards.forEach(function (c) { if (state.era !== 'all' && eraOf(c) !== state.era) return; PRICES.forEach(function (p) { if (c.price >= p[2] && c.price < p[3]) bands[p[0]] = (bands[p[0]] || 0) + 1; }); });
     $('price').innerHTML = '<option value="all">Any price</option>' +
       PRICES.filter(function (p) { return bands[p[0]] || state.price === p[0]; }).map(function (p) { return '<option value="' + p[0] + '"' + (state.price === p[0] ? ' selected' : '') + '>' + p[1] + ' (' + (bands[p[0]] || 0) + ')</option>'; }).join('');
     $('chips').innerHTML = html;
