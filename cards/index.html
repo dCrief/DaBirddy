@@ -1306,7 +1306,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     return '';
   })();
   function buyNowHtml(short) {
-    return WALLET ? (short ? '' : 'Buy with ') + '<span class="wallet">' + (WALLET === 'Apple Pay' ? '\uf8ff Pay' : 'G Pay') + '</span>' : 'Buy now';
+    return WALLET ? (short ? '' : 'Buy with ') + '<span class="wallet">' + (WALLET === 'Apple Pay' ? '\uf8ff Pay' : 'Google Pay') + '</span>' : 'Buy now';
   }
   function updateBuyBtn() {
     if (!open) return;
