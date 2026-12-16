@@ -161,6 +161,12 @@
     .buy { display: flex; flex-direction: column; gap: 10px; }
     .buy-row { display: flex; gap: 10px; }
     .buy-row .btn { flex: 1; }
+    .btn.pay { background: #fff; color: #000; border: 0; }
+    .btn.pay:hover { background: #ececef; }
+    .btn.pay .wallet { font-weight: 800; letter-spacing: -0.2px; }
+    .pay-note { margin-top: -4px; color: var(--muted); font-size: 0.78rem; text-align: center; }
+    .pay-note[hidden] { display: none; }
+    .buybar { display: none; }
     .offer-form { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line2); border-radius: 14px; }
     .offer-form[hidden] { display: none; }
     .offer-form h3 { font-size: 0.95rem; }
@@ -315,6 +321,13 @@
       @keyframes slide { from { transform: translateY(100%); } to { transform: none; } }
       .slide img { max-height: 52vh; }
       .info { padding: 20px 18px calc(24px + env(safe-area-inset-bottom)); overflow: visible; }
+      .buybar { display: flex; align-items: center; gap: 8px; position: sticky; bottom: 0; z-index: 5; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        background: rgba(20,20,24,0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line2);
+        transform: translateY(110%); opacity: 0; visibility: hidden; transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s linear 0.2s; margin-top: -1px; }
+      .buybar.on { transform: none; opacity: 1; visibility: visible; transition: transform 0.2s ease, opacity 0.2s ease; }
+      .buybar .bb-price { flex: none; font-weight: 700; color: var(--accent2); font-size: 1.05rem; font-variant-numeric: tabular-nums; margin-right: 2px; }
+      .buybar .btn { flex: 1; min-height: 42px; padding: 0 10px; font-size: 0.86rem; white-space: nowrap; }
+      .buybar #bbAdd { background: linear-gradient(135deg, var(--accent), #e0284b); border: 0; color: #fff; }
       .nav-btn { display: none; }
     }
     /* Menu drawer + fading tiles (site menu for the whole of dabirddy.com) */
@@ -515,6 +528,8 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="filter-row">
       <div class="chips" id="chips" role="group" aria-label="Filter"></div>
       <div class="selects">
+        <div class="select" id="eraWrap" hidden><select id="era" aria-label="Era"></select></div>
+        <div class="select"><select id="price" aria-label="Price range"></select></div>
         <div class="select" id="setWrap" hidden><select id="set" aria-label="Set"></select></div>
         <div class="select"><select id="sort" aria-label="Sort">
         <option value="new">Newest</option>
@@ -568,6 +583,8 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="desc" id="cDesc"></div>
     <div class="buy">
       <button class="btn primary" id="buyBtn">Add to cart</button>
+      <button class="btn pay" id="buyNowBtn" type="button">Buy now</button>
+      <p class="pay-note" id="payNote" hidden></p>
       <button class="btn" id="offerBtn" hidden>Make an offer</button>
       <form class="offer-form" id="offerForm" hidden novalidate>
         <h3>Make an offer</h3>
@@ -606,6 +623,12 @@ document.addEventListener('DOMContentLoaded', function () {
       <a class="more" id="nMore" href="alerts.html">Only graded, sealed or under a price? Customize this alert</a>
     </form>
     <section class="related" id="related" hidden><h3 id="relTitle"></h3><div class="rgrid" id="relGrid"></div></section>
+  </div>
+  <!-- Phones: price and buy buttons stay on screen once the main ones scroll away -->
+  <div class="buybar" id="buybar" aria-hidden="true">
+    <div class="bb-price" id="bbPrice"></div>
+    <button class="btn" id="bbAdd" type="button" tabindex="-1">Add to cart</button>
+    <button class="btn pay" id="bbBuy" type="button" tabindex="-1">Buy now</button>
   </div>
 </div>
 
@@ -658,7 +681,44 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   var KIND = { single: 'Single', graded: 'Graded card', bundle: 'Bundle', sealed: 'Sealed product', other: 'Collectible' };
   var NEW_DAYS = 7;
   var cards = [];
-  var state = { q: '', cat: 'all', set: 'all', sort: 'new', sale: false, saved: false };
+  var state = { q: '', cat: 'all', set: 'all', era: 'all', price: 'all', sort: 'new', sale: false, saved: false };
+
+  // ── Eras and price ranges (filters) ──
+  // A set's era comes from its name. Sets not listed here count as Modern (2011 on).
+  var ERAS = [
+    ['wotc', 'WOTC 1999–03', ['base set', 'base', 'base (expansion)', 'base set 2', 'jungle', 'fossil', 'team rocket', 'gym heroes', 'gym challenge', 'gym 2', 'gym',
+      'neo genesis', 'neo discovery', 'neo revelation', 'neo destiny', 'legendary collection', 'expedition', 'aquapolis', 'skyridge', 'southern islands',
+      'wizards black star promos', 'vs', 'web', 'the town on no map', 'yamabuki city gym deck', 'leaders\' stadium', 'challenge from the darkness', 'e-card']],
+    ['ex', 'EX 2003–07', ['ruby & sapphire', 'sandstorm', 'dragon', 'team magma vs team aqua', 'hidden legends', 'firered & leafgreen', 'fire red & leaf green',
+      'team rocket returns', 'deoxys', 'emerald', 'unseen forces', 'delta species', 'legend maker', 'holon phantoms', 'crystal guardians', 'dragon frontiers',
+      'power keepers', 'pop series 1', 'pop series 2', 'pop series 3', 'pop series 4', 'pop series 5', 'nintendo black star promos', '2004 starter',
+      'double blaze', 'holon research tower', 'awakening legends', 'golden sky, silvery ocean', 'miracle crystal', 'offense and defense of the furthest ends', 'pcg']],
+    ['dp', 'Diamond & Pearl 2007–10', ['diamond & pearl', 'mysterious treasures', 'secret wonders', 'great encounters', 'majestic dawn', 'legends awakened',
+      'stormfront', 'platinum', 'rising rivals', 'supreme victors', 'arceus', 'dp black star promos', 'pop series 6', 'pop series 7', 'pop series 8', 'pop series 9',
+      'pokémon rumble', 'pokemon rumble']],
+    ['hgss', 'HeartGold SoulSilver 2010–11', ['heartgold & soulsilver', 'heartgold soulsilver', 'hs', 'hs—unleashed', 'hs—undaunted', 'hs—triumphant',
+      'unleashed', 'undaunted', 'triumphant', 'call of legends', 'hgss black star promos']],
+    // Modern names that would otherwise match an older one by their first word.
+    ['modern', 'Modern 2011+', ['dragon majesty', 'dragon vault', 'dragons exalted', 'team up']]
+  ];
+  var ERA_NAME = {}; ERAS.forEach(function (e) { ERA_NAME[e[0]] = e[1]; });
+  var eraCache = {};
+  function eraOf(c) {
+    var set = c.set || '';
+    if (!set || /^promos?$/i.test(set)) return '';
+    if (set in eraCache) return eraCache[set];
+    // "Expedition Expansion Pack (Japanese)" → "expedition expansion pack"; also try the first word(s).
+    var n = set.toLowerCase().replace(/\(.*?\)/g, '').replace(/[–-]/g, '—').replace(/\s+/g, ' ').trim();
+    n = n.replace(/^hs—\s*/, 'hs—').replace(/^ex /, '');
+    // The longest matching name wins ("Team Rocket Returns" over "Team Rocket").
+    var hit = 'modern', best = 0;
+    ERAS.forEach(function (e) {
+      e[2].forEach(function (k) { if ((n === k || n.indexOf(k + ' ') === 0) && k.length > best) { hit = e[0]; best = k.length; } });
+    });
+    return (eraCache[set] = hit);
+  }
+  var PRICES = [['u10', 'Under $10', 0, 1000], ['10-25', '$10–$25', 1000, 2500], ['25-50', '$25–$50', 2500, 5000], ['50-100', '$50–$100', 5000, 10000], ['100', '$100 & up', 10000, Infinity]];
+  function priceBand(k) { return PRICES.filter(function (p) { return p[0] === k; })[0]; }
   var DB = window.DaBirddy || { track: function () {}, post: function () { return Promise.reject(); }, reviews: function () { return Promise.resolve(null); }, stars: function () { return ''; } };
   var SALE = null, saleTimer = null;
   var open = null;   // card in the sheet
@@ -691,12 +751,16 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     state.cat = p.get('cat') || 'all';
     state.set = p.get('set') || 'all';
     state.sort = p.get('sort') || 'new';
+    state.era = ERA_NAME[p.get('era')] ? p.get('era') : 'all';
+    state.price = priceBand(p.get('price')) ? p.get('price') : 'all';
   }
   function writeUrl() {
     var p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
     if (state.cat !== 'all') p.set('cat', state.cat);
     if (state.set !== 'all') p.set('set', state.set);
+    if (state.era !== 'all') p.set('era', state.era);
+    if (state.price !== 'all') p.set('price', state.price);
     if (state.sort !== 'new') p.set('sort', state.sort);
     var qs = p.toString();
     history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
@@ -788,6 +852,8 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     var list = cards.filter(function (c) {
       if (state.cat !== 'all' && c.category !== state.cat) return false;
       if (state.set !== 'all' && (c.set || '') !== state.set) return false;
+      if (state.era !== 'all' && eraOf(c) !== state.era) return false;
+      if (state.price !== 'all') { var band = priceBand(state.price); if (c.price < band[2] || c.price >= band[3]) return false; }
       if (state.sale && !c.listPrice) return false;
       if (state.saved && !isSaved(c.id)) return false;
       if (!words.length) return true;
@@ -817,11 +883,22 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     if (nSaved || state.saved) html = '<button class="chip' + (state.saved ? ' on' : '') + '" data-saved>♥ Saved <span class="n">' + nSaved + '</span></button>' + html;
     // Sets, most-stocked first
     var sets = {};
-    cards.forEach(function (c) { if (c.set) sets[c.set] = (sets[c.set] || 0) + 1; });
+    cards.forEach(function (c) { if (c.set && (state.era === 'all' || eraOf(c) === state.era)) sets[c.set] = (sets[c.set] || 0) + 1; });
     var setNames = Object.keys(sets).sort(function (a, b) { return sets[b] - sets[a] || a.localeCompare(b); });
     $('set').innerHTML = '<option value="all">All sets</option>' +
       setNames.map(function (s) { return '<option value="' + esc(s) + '"' + (state.set === s ? ' selected' : '') + '>' + esc(s) + ' (' + sets[s] + ')</option>'; }).join('');
-    $('setWrap').hidden = setNames.length < 2;
+    $('setWrap').hidden = setNames.length < 2 && state.set === 'all';
+    // Eras and price ranges: only the ones that have cards, with counts.
+    var eras = {};
+    cards.forEach(function (c) { var e = eraOf(c); if (e) eras[e] = (eras[e] || 0) + 1; });
+    var eraKeys = ERAS.map(function (e) { return e[0]; }).filter(function (k) { return eras[k] || state.era === k; });
+    $('era').innerHTML = '<option value="all">All eras</option>' +
+      eraKeys.map(function (k) { return '<option value="' + k + '"' + (state.era === k ? ' selected' : '') + '>' + esc(ERA_NAME[k]) + ' (' + (eras[k] || 0) + ')</option>'; }).join('');
+    $('eraWrap').hidden = eraKeys.length < 2 && state.era === 'all';
+    var bands = {};
+    cards.forEach(function (c) { PRICES.forEach(function (p) { if (c.price >= p[2] && c.price < p[3]) bands[p[0]] = (bands[p[0]] || 0) + 1; }); });
+    $('price').innerHTML = '<option value="all">Any price</option>' +
+      PRICES.filter(function (p) { return bands[p[0]] || state.price === p[0]; }).map(function (p) { return '<option value="' + p[0] + '"' + (state.price === p[0] ? ' selected' : '') + '>' + p[1] + ' (' + (bands[p[0]] || 0) + ')</option>'; }).join('');
     $('chips').innerHTML = html;
     $('chips').hidden = !html;
   }
@@ -829,12 +906,12 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   function render() {
     renderChips();
     var list = filtered();
-    var filteredOn = state.q || state.cat !== 'all' || state.set !== 'all' || state.saved;
+    var filteredOn = state.q || state.cat !== 'all' || state.set !== 'all' || state.era !== 'all' || state.price !== 'all' || state.saved;
     $('resultLine').innerHTML = '<span>' + list.length + ' of ' + cards.length + ' item' + (cards.length === 1 ? '' : 's') + '</span>' +
       (filteredOn ? '<button id="clear">Clear filters</button>' : '');
     if (!list.length) {
       if (state.saved && !state.q) { show(stateBox('Nothing saved yet', 'Tap the ♡ on any card to save it here. If a saved card goes on sale, subscribers get an email.', '<button class="btn" data-clear>Show all cards</button>')); return; }
-      show(stateBox('No matches', 'Try a different name, set or number.', '<button class="btn" data-clear>Clear filters</button>') );
+      show(stateBox('No matches', 'Try a different name, set, era or price range.', '<button class="btn" data-clear>Clear filters</button>') );
       if (state.q.length >= 2) $('cards').querySelector('.state').insertAdjacentHTML('beforeend', notifyHtml('miss', state.q, 'Don’t see <b>' + esc(state.q) + '</b>? We’ll email you when it’s listed.'));
       return;
     }
@@ -874,7 +951,14 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   $('set').addEventListener('change', function (e) {
     state.set = e.target.value; writeUrl(); render();
   });
-  function clearFilters() { state.q = ''; state.cat = 'all'; state.set = 'all'; state.saved = false; $('q').value = ''; writeUrl(); render(); }
+  $('era').addEventListener('change', function (e) {
+    state.era = e.target.value;
+    // A set from another era would hide everything.
+    if (state.era !== 'all' && state.set !== 'all' && !cards.some(function (c) { return c.set === state.set && eraOf(c) === state.era; })) state.set = 'all';
+    writeUrl(); render();
+  });
+  $('price').addEventListener('change', function (e) { state.price = e.target.value; writeUrl(); render(); });
+  function clearFilters() { state.q = ''; state.cat = 'all'; state.set = 'all'; state.era = 'all'; state.price = 'all'; state.saved = false; $('q').value = ''; writeUrl(); render(); }
   $('resultLine').addEventListener('click', function (e) { if (e.target.id === 'clear') clearFilters(); });
   $('cards').addEventListener('click', function (e) {
     if (e.target.closest('[data-clear]')) return clearFilters();
@@ -1212,22 +1296,73 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     updateBuyBtn();
   }
   function inCart(id) { return cart.filter(function (l) { return l.id === id; })[0]; }
+  // Stripe's checkout page puts Apple Pay / Google Pay first on devices that have them, so name the wallet on the button.
+  var WALLET = (function () {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua))) return 'Apple Pay';
+    if (/Android/.test(ua)) return 'Google Pay';
+    return '';
+  })();
+  function buyNowHtml(short) {
+    return WALLET ? (short ? '' : 'Buy with ') + '<span class="wallet">' + (WALLET === 'Apple Pay' ? '\uf8ff Pay' : 'G Pay') + '</span>' : 'Buy now';
+  }
   function updateBuyBtn() {
     if (!open) return;
-    var l = inCart(open.id), b = $('buyBtn');
+    var l = inCart(open.id), b = $('buyBtn'), others = cart.filter(function (x) { return x.id !== open.id; }).length;
     if (l && (l.offer || l.qty >= open.quantity)) { b.textContent = 'In your cart · View cart'; b.dataset.mode = 'view'; }
     else { b.textContent = 'Add to cart · ' + money(open.price); b.dataset.mode = 'add'; }
+    if (!$('buyNowBtn').disabled) { $('buyNowBtn').innerHTML = buyNowHtml(false); $('bbBuy').innerHTML = buyNowHtml(true); }
+    var note = others ? 'Checks out your whole cart: this card and ' + others + ' more.' : (WALLET ? WALLET + ' or card' : 'Card, Apple Pay or Google Pay') + ' on Stripe’s secure checkout.';
+    $('payNote').textContent = note; $('payNote').hidden = false;
+    $('bbPrice').textContent = money(l && l.offer ? l.offer : open.price);
+    var view = b.dataset.mode === 'view';
+    $('bbAdd').textContent = view ? 'View cart' : 'Add to cart';
   }
-  $('buyBtn').addEventListener('click', function () {
-    if (!open) return;
-    if (this.dataset.mode === 'view') { closeCard(false); openCart(); return; }
+  function addOpenCard() {
     var l = inCart(open.id);
     if (l) l.qty = Math.min(open.quantity, l.qty + 1); else cart.push({ id: open.id, qty: 1 });
     cartNotice = '';
     saveCart();
     DB.track('add', open.id);
+  }
+  $('buyBtn').addEventListener('click', function () {
+    if (!open) return;
+    if (this.dataset.mode === 'view') { closeCard(false); openCart(); return; }
+    addOpenCard();
     toast('Added to cart');
   });
+  $('bbAdd').addEventListener('click', function () { $('buyBtn').click(); });
+  // Buy now: put the card in the cart (if it isn't) and go straight to Stripe with the cart.
+  function buyNow() {
+    if (!open || !cart) return;
+    if (!inCart(open.id)) addOpenCard();
+    var btns = [$('buyNowBtn'), $('bbBuy')];
+    btns.forEach(function (b) { b.disabled = true; b.textContent = 'Starting checkout…'; });
+    startCheckout(function () {
+      btns.forEach(function (b) { b.disabled = false; });
+      updateBuyBtn();
+      // Show what went wrong (sold, coupon, …) in the cart.
+      closeCard(false); openCart();
+    });
+  }
+  $('buyNowBtn').addEventListener('click', buyNow);
+  $('bbBuy').addEventListener('click', buyNow);
+  // Coming back from Stripe with the Back button restores the page as it was: free the buttons again.
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    [$('buyNowBtn'), $('bbBuy'), $('checkoutBtn')].forEach(function (b) { b.disabled = false; });
+    $('checkoutBtn').textContent = 'Checkout';
+    updateBuyBtn();
+  });
+  // Phones: show the bottom bar once the main buy buttons scroll out of view.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var gone = !es[0].isIntersecting && es[0].boundingClientRect.top < 0;
+      $('buybar').classList.toggle('on', gone);
+      $('buybar').setAttribute('aria-hidden', gone ? 'false' : 'true');
+      [$('bbAdd'), $('bbBuy')].forEach(function (b) { b.tabIndex = gone ? 0 : -1; });
+    }, { root: $('sheet'), threshold: 0 }).observe($('buyNowBtn'));
+  }
   $('lines').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var id = b.getAttribute('data-inc') || b.getAttribute('data-dec') || b.getAttribute('data-rm');
@@ -1256,6 +1391,10 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     if (!cart.length) return;
     btn.disabled = true;
     btn.textContent = 'Starting checkout…';
+    startCheckout(function () { btn.disabled = false; btn.textContent = 'Checkout'; });
+  });
+  // Starts a Stripe checkout for the whole cart. done() runs if it didn't start (the cart shows why).
+  function startCheckout(done) {
     var last = null;
     try { last = localStorage.getItem(LAST_KEY); } catch (e) {}
     fetch(SHOP_API + '/card-checkout', {
@@ -1273,7 +1412,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
           location.href = x.d.url;
           return;
         }
-        if (x.d.badCombine) { $('combineMsg').textContent = x.d.error; btn.disabled = false; btn.textContent = 'Checkout'; return; }
+        if (x.d.badCombine) { $('combineMsg').textContent = x.d.error; done(); return; }
         if (x.d.badCoupon) { setCoupon(null); $('couponMsg').textContent = x.d.error || 'That coupon code isn’t valid.'; }
         if (x.d.expiredOffers) cart.forEach(function (l) { if (x.d.expiredOffers.indexOf(l.id) !== -1) dropOffer(l); });
         if (x.d.unavailable) {
@@ -1283,16 +1422,14 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
         }
         cartNotice = x.d.error || 'Checkout didn’t start. Please try again.';
         saveCart();
-        btn.disabled = false;
-        btn.textContent = 'Checkout';
+        done();
       })
       .catch(function () {
         cartNotice = 'Checkout didn’t start. Check your connection and try again.';
         renderCart();
-        btn.disabled = false;
-        btn.textContent = 'Checkout';
+        done();
       });
-  });
+  }
 
 
   // ── Coupon ──
