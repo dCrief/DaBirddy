@@ -74,6 +74,92 @@ const CONDITION: Record<string, { id: string; label: string }> = {
   poor: { id: '400017', label: 'Heavily Played (Poor)' },
 };
 
+// ---- Graded cards (condition "Graded": eBay id 2750, LIKE_NEW in the Inventory API) ----
+// Descriptors: 27501 Professional Grader and 27502 Grade (both required), 27503 Certification Number
+// (free text, max 20, sent as additionalInfo). The ledger keeps the same lists in src/lib/graded.ts.
+// Professional graders eBay takes for graded cards (condition descriptor 27501), most common first.
+// From eBay's item condition policy for category 183454 (Sell Metadata API, 2026-12-16).
+const GRADERS: [code: string, ebayId: string, name: string][] = [
+  ['PSA', '275010', 'Professional Sports Authenticator (PSA)'],
+  ['CGC', '275015', 'Certified Guaranty Company (CGC)'],
+  ['BGS', '275013', 'Beckett Grading Services (BGS)'],
+  ['SGC', '275016', 'Sportscard Guaranty Corporation (SGC)'],
+  ['TAG', '2750115', 'Technical Authentication & Grading (TAG)'],
+  ['ACE', '2750119', 'Ace Grading (Ace)'],
+  ['AGS', '2750124', 'Automated Grading Systems (AGS)'],
+  ['ARK', '2750122', 'ARK Grading (ARK)'],
+  ['Arena Club', '2750128', 'Arena Club'],
+  ['AiGrading', '2750129', 'AiGrading'],
+  ['BCCG', '275011', 'Beckett Collectors Club Grading (BCCG)'],
+  ['BVG', '275012', 'Beckett Vintage Grading (BVG)'],
+  ['CGA', '2750120', 'Card Grading Australia (CGA)'],
+  ['DSG', '2750125', 'Diamond Service Grading (DSG)'],
+  ['GMA', '275018', 'Gem Mint Authentication (GMA)'],
+  ['GRAAD', '2750127', 'GRAAD'],
+  ['GSG', '2750112', 'Gold Standard Grading (GSG)'],
+  ['HGA', '275019', 'Hybrid Grading Approach (HGA)'],
+  ['ISA', '2750110', 'International Sports Authentication (ISA)'],
+  ['KSA', '275017', 'K Sportscard Authentication (KSA)'],
+  ['Majesty', '2750126', 'Majesty Grading Company'],
+  ['MNT', '2750114', 'MNT Grading (MNT)'],
+  ['PCA', '2750111', 'Professional Card Authenticator (PCA)'],
+  ['PCG', '2750118', 'Premier Card Grading (PCG)'],
+  ['PGS', '2750113', 'Platin Grading Service (PGS)'],
+  ['Rare Edition', '2750116', 'Rare Edition (Rare)'],
+  ['RCG', '2750117', 'Revolution Card Grading (RCG)'],
+  ['TCG', '2750121', 'Trading Card Grading (TCG)'],
+  ['Other', '2750123', 'Other'],
+]
+// Grades (descriptor 27502) and the graders eBay allows each with (null = every grader).
+const GRADES: [grade: string, ebayId: string, graders: { only: string[] } | { not: string[] } | null][] = [
+  ['10', '275020', null],
+  ['9.5', '275021', { not: ['PSA', 'TAG', 'ACE', 'GMA', 'ISA', 'Majesty', 'PCA', 'TCG'] }],
+  ['9', '275022', null],
+  ['8.5', '275023', { not: ['ACE', 'Majesty', 'PCA', 'TCG'] }],
+  ['8', '275024', null],
+  ['7.5', '275025', { not: ['ACE', 'Majesty', 'PCA', 'PCG', 'TCG'] }],
+  ['7', '275026', null],
+  ['6.5', '275027', { not: ['ACE', 'CGA', 'Majesty', 'PCA', 'PCG', 'TCG'] }],
+  ['6', '275028', null],
+  ['5.5', '275029', { not: ['ACE', 'CGA', 'GRAAD', 'KSA', 'Majesty', 'PCA', 'PCG', 'PGS', 'TCG'] }],
+  ['5', '2750210', null],
+  ['4.5', '2750211', { not: ['ACE', 'CGA', 'GRAAD', 'KSA', 'Majesty', 'PCA', 'PCG', 'PGS', 'TCG'] }],
+  ['4', '2750212', { not: ['PCG'] }],
+  ['3.5', '2750213', { not: ['ACE', 'CGA', 'GRAAD', 'KSA', 'Majesty', 'PCA', 'PCG', 'PGS', 'TCG'] }],
+  ['3', '2750214', { not: ['PCG'] }],
+  ['2.5', '2750215', { not: ['ACE', 'CGA', 'GRAAD', 'KSA', 'Majesty', 'PCA', 'PCG', 'PGS', 'TCG'] }],
+  ['2', '2750216', { not: ['PCG'] }],
+  ['1.5', '2750217', { not: ['ACE', 'CGA', 'GRAAD', 'KSA', 'Majesty', 'PCA', 'PCG', 'PGS', 'TCG'] }],
+  ['1', '2750218', { not: ['PCG'] }],
+  ['Authentic', '2750219', { not: ['TAG', 'ACE', 'ARK', 'BCCG', 'CGA', 'GSG', 'HGA', 'MNT', 'PCG', 'PGS', 'Rare Edition', 'RCG', 'TCG', 'Other'] }],
+  ['Authentic Altered', '2750220', { only: ['PSA', 'BVG', 'BGS', 'CGC', 'ISA', 'AGS', 'DSG', 'GRAAD', 'AiGrading'] }],
+  ['Authentic - Trimmed', '2750221', { only: ['KSA', 'DSG', 'AiGrading'] }],
+  ['Authentic - Colored', '2750222', { only: ['KSA', 'AiGrading'] }],
+  ['Sample', '2750223', { only: ['CGC'] }],
+]
+
+const graderRow = (code: string | null) => GRADERS.find(([c]) => c === code) ?? null;
+function gradeOk(grade: string | null, grader: string | null): boolean {
+  const row = GRADES.find(([g]) => g === grade);
+  if (!row || !graderRow(grader)) return false;
+  const rule = row[2];
+  return !rule || ('only' in rule ? rule.only.includes(grader!) : !rule.not.includes(grader!));
+}
+/** "PSA 10"; just the grade for an "Other" grader. */
+const gradeLabel = (l: Listing) => (l.grade ? (l.grader && l.grader !== 'Other' ? `${l.grader} ${l.grade}` : l.grade) : '');
+const isGraded = (l: Listing) => l.category === 'graded';
+const SWIRL_TAG = '💫SWIRL💫';
+/** The card's name without the grade the ledger saves at its end ("Charizard PSA 10" -> "Charizard"). */
+function bareName(l: Listing): string {
+  const label = isGraded(l) ? gradeLabel(l) : '';
+  if (!label) return l.title;
+  const swirl = l.title.trimEnd().endsWith(SWIRL_TAG);
+  const name = (swirl ? l.title.trimEnd().slice(0, -SWIRL_TAG.length) : l.title).trim();
+  const low = name.toLowerCase(), want = label.toLowerCase();
+  const bare = low.endsWith(' ' + want) ? name.slice(0, -want.length).trim() : name;
+  return swirl ? `${bare} ${SWIRL_TAG}` : bare;
+}
+
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -125,6 +211,9 @@ type Listing = {
   owner_id: string | null;
   ebay: boolean;
   ebay_condition: string | null;
+  grader: string | null;
+  grade: string | null;
+  cert_number: string | null;
   ebay_sku: string | null;
   ebay_offer_id: string | null;
   ebay_listing_id: string | null;
@@ -253,11 +342,14 @@ async function ensureLocation(a: Account): Promise<string> {
 
 const skuFor = (l: Listing) => l.ebay_sku ?? (l.inventory_no || l.id.slice(0, 8)).toUpperCase();
 
+/** "Charizard #4/102 Base Set 1st Edition Pokemon Card"; a graded card leads with its grade ("PSA 10 Charizard ..."), as buyers search. */
 function ebayTitle(l: Listing): string {
   const num = l.card_number ? (/^[0-9]/.test(l.card_number) ? `#${l.card_number}` : l.card_number) : null;
-  const full = [l.title, num, l.set_name, l.variant, 'Pokemon Card'].filter(Boolean).join(' ');
+  const grade = isGraded(l) ? gradeLabel(l) || null : null;
+  const name = bareName(l);
+  const full = [grade, name, num, l.set_name, l.variant, 'Pokemon Card'].filter(Boolean).join(' ');
   if (full.length <= 80) return full;
-  const short = [l.title, num, l.set_name, l.variant].filter(Boolean).join(' ');
+  const short = [grade, name, num, l.set_name, l.variant].filter(Boolean).join(' ');
   return short.length <= 80 ? short : short.slice(0, 80);
 }
 
@@ -275,26 +367,41 @@ const CONDITION_NOTE: Record<string, string> = {
  * The listing description: DaBirddy header, the card's details and condition, packaging, handling,
  * returns, and a link to the rest of our eBay listings. No outside links or web addresses (eBay rule).
  */
-function ebayDescription(l: Listing, seller?: string | null): string {
-  const cond = CONDITION[l.ebay_condition ?? ''];
-  const rows = [['Card', l.title], ['Set', l.set_name], ['Number', l.card_number], ['Printing', l.variant], ['Condition', cond?.label]]
+/** Card, set, number, printing and condition (or grader, grade and cert # for a slab). */
+function detailRows(l: Listing): string {
+  const cond = isGraded(l)
+    ? [['Grader', graderRow(l.grader)?.[2]], ['Grade', l.grade], ['Cert number', l.cert_number]]
+    : [['Condition', CONDITION[l.ebay_condition ?? '']?.label]];
+  return [['Card', bareName(l)], ['Set', l.set_name], ['Number', l.card_number], ['Printing', l.variant], ...cond]
     .filter(([, v]) => v)
     .map(([k, v]) => `<li><b>${k}:</b> ${esc(v!)}</li>`)
     .join('');
-  const note = l.ebay_condition && CONDITION_NOTE[l.ebay_condition] ? `<p><b>${esc(cond!.label)}:</b> ${CONDITION_NOTE[l.ebay_condition]}</p>` : '';
+}
+
+/** The description's heading: the name, after the grade for a slab ("PSA 10 Charizard"). */
+const headline = (l: Listing) => (isGraded(l) && gradeLabel(l) ? `${gradeLabel(l)} ${bareName(l)}` : l.title);
+
+function ebayDescription(l: Listing, seller?: string | null): string {
+  const cond = CONDITION[l.ebay_condition ?? ''];
+  const rows = detailRows(l);
+  const note = isGraded(l)
+    ? `<p><b>Professionally graded${l.grader && l.grader !== 'Other' ? ` by ${esc(l.grader)}` : ''}.</b> The slab in the photos is the one you will receive${l.cert_number ? `; its cert number (${esc(l.cert_number)}) can be checked with the grader` : ''}.</p>`
+    : l.ebay_condition && CONDITION_NOTE[l.ebay_condition] ? `<p><b>${esc(cond!.label)}:</b> ${CONDITION_NOTE[l.ebay_condition]}</p>` : '';
   const extra = l.description ? `<p>${esc(l.description).replace(/\n/g, '<br>')}</p>` : '';
   const more = seller
     ? `<p><a href="https://www.ebay.com/sch/i.html?_ssn=${encodeURIComponent(seller)}">See our other cards on eBay</a>. New cards added every week.</p>`
     : '<p>See our other listings. New cards added every week.</p>';
   const h3 = 'style="margin:18px 0 6px;font-size:16px"';
+  const packing = isGraded(l)
+    ? `<li><b>Graded slab:</b> ships in a padded package with tracking.</li>`
+    : `<li><b>Tracked envelope:</b> card in a sleeve, inside a semi-rigid card holder.</li>`
+      + `<li><b>Ground Advantage:</b> card in a sleeve and toploader, reinforced with extra toploaders, sealed in a team bag, inside a bubble mailer.</li>`;
   return `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222;max-width:800px">`
     + `<p style="margin:0 0 4px;font-size:13px;letter-spacing:2px;color:#e8455f"><b>DABIRDDY GAMING</b></p>`
     + `<p style="margin:0 0 12px;color:#555">Pokémon singles from a card show vendor. Every card photographed, packed with care.</p>`
-    + `<h2 style="margin:0 0 8px">${esc(l.title)}</h2><ul>${rows}</ul>${note}${extra}`
+    + `<h2 style="margin:0 0 8px">${esc(headline(l))}</h2><ul>${rows}</ul>${note}${extra}`
     + `<p><b>The photos are of the exact card you will receive.</b></p>`
-    + `<h3 ${h3}>Shipping &amp; packaging</h3><ul>`
-    + `<li><b>Tracked envelope:</b> card in a sleeve, inside a semi-rigid card holder.</li>`
-    + `<li><b>Ground Advantage:</b> card in a sleeve and toploader, reinforced with extra toploaders, sealed in a team bag, inside a bubble mailer.</li>`
+    + `<h3 ${h3}>Shipping &amp; packaging</h3><ul>${packing}`
     + `<li>Ships within 2 business days.</li>`
     + `<li>Buying more than one card? Ask us about combined shipping.</li></ul>`
     + `<h3 ${h3}>Returns</h3><p>30-day returns. Cards must come back in the same condition and packaging they were sent in.</p>`
@@ -304,17 +411,13 @@ function ebayDescription(l: Listing, seller?: string | null): string {
 
 /** Plain version for the inventory item (eBay caps it at 4000 characters; the listing shows the full one above). */
 function itemDescription(l: Listing): string {
-  const rows = [['Card', l.title], ['Set', l.set_name], ['Number', l.card_number], ['Printing', l.variant], ['Condition', CONDITION[l.ebay_condition ?? '']?.label]]
-    .filter(([, v]) => v)
-    .map(([k, v]) => `<li><b>${k}:</b> ${esc(v!)}</li>`)
-    .join('');
-  return `<h2>${esc(l.title)}</h2><ul>${rows}</ul><p>Photos are of the actual card you will receive.</p>`.slice(0, 4000);
+  return `<h2>${esc(headline(l))}</h2><ul>${detailRows(l)}</ul><p>Photos are of the actual card you will receive.</p>`.slice(0, 4000);
 }
 
 /** Envelope or package: the listing's own choice, else the shop's rule for a single item. */
 async function shipsIn(l: Listing): Promise<'envelope' | 'package'> {
   if (l.shipping === 'envelope' || l.shipping === 'package') return l.shipping;
-  if (l.category === 'sealed') return 'package';
+  if (l.category === 'sealed' || l.category === 'graded') return 'package';
   const s = await loadSettings();
   return Math.round(l.price * 100) < s.envelope_under_cents ? 'envelope' : 'package';
 }
@@ -330,8 +433,11 @@ function ebayCents(l: { price: number; ebay_round_half?: boolean }, a: Account):
 
 /** Why this listing can't go on eBay yet, or null. */
 function blocker(l: Listing, a: Account): string | null {
-  if (l.category !== 'single') return 'Only single (ungraded) cards can go on eBay for now';
-  if (!l.ebay_condition || !CONDITION[l.ebay_condition]) return 'Pick the card’s condition for eBay';
+  if (l.category !== 'single' && !isGraded(l)) return 'Only single and graded cards can go on eBay';
+  if (isGraded(l)) {
+    if (!graderRow(l.grader) || !l.grade) return 'Pick the grading company and grade for eBay';
+    if (!gradeOk(l.grade, l.grader)) return `eBay doesn’t take a ${l.grader} grade of ${l.grade}`;
+  } else if (!l.ebay_condition || !CONDITION[l.ebay_condition]) return 'Pick the card’s condition for eBay';
   if (!photosOf(l).length) return 'Add a photo';
   if (!a.envelope_policy_id || !a.package_policy_id || !a.payment_policy_id || !a.return_policy_id) return 'Pick the eBay shipping, payment and return policies in Shop settings';
   return null;
@@ -380,12 +486,12 @@ async function syncListing(id: string, a?: Account): Promise<{ ok: boolean; stat
     const why = blocker(l, a);
     if (why) throw new Error(why);
     const location = await ensureLocation(a);
-    const cond = CONDITION[l.ebay_condition!];
+    const graded = isGraded(l);
 
     const aspects: Record<string, string[]> = {
       Game: ['Pokémon TCG'],
-      'Card Name': [l.title.slice(0, 65)],
-      Graded: ['No'],
+      'Card Name': [bareName(l).slice(0, 65)],
+      Graded: [graded ? 'Yes' : 'No'],
       Language: [/japanese/i.test(`${l.set_name} ${l.variant} ${l.title}`) ? 'Japanese' : 'English'],
       Manufacturer: ['The Pokémon Company'],
     };
@@ -394,8 +500,17 @@ async function syncListing(id: string, a?: Account): Promise<{ ok: boolean; stat
 
     await ebay('PUT', `/sell/inventory/v1/inventory_item/${encodeURIComponent(sku)}`, {
       availability: { shipToLocationAvailability: { quantity: l.quantity } },
-      condition: 'USED_VERY_GOOD', // eBay's code for "Ungraded" in trading card categories
-      conditionDescriptors: [{ name: '40001', values: [cond.id] }],
+      // Trading card categories: LIKE_NEW is eBay's "Graded" (2750), USED_VERY_GOOD its "Ungraded" (4000).
+      ...(graded
+        ? {
+          condition: 'LIKE_NEW',
+          conditionDescriptors: [
+            { name: '27501', values: [graderRow(l.grader)![1]] },
+            { name: '27502', values: [GRADES.find(([g]) => g === l.grade)![1]] },
+            ...(l.cert_number ? [{ name: '27503', additionalInfo: l.cert_number.slice(0, 20) }] : []),
+          ],
+        }
+        : { condition: 'USED_VERY_GOOD', conditionDescriptors: [{ name: '40001', values: [CONDITION[l.ebay_condition!].id] }] }),
       product: { title: ebayTitle(l), description: itemDescription(l), aspects, imageUrls: ebayImages(l) },
     });
 
@@ -449,7 +564,7 @@ async function syncListing(id: string, a?: Account): Promise<{ ok: boolean; stat
     // Not connected yet, or eBay was down: leave it dirty for the next tick. Anything eBay
     // refused (or a missing condition/photo) waits for the listing to be edited.
     const status = (err as { status?: number }).status;
-    const retry = status == null ? !/condition|single|photo/i.test(msg) : status >= 500 || status === 429;
+    const retry = status == null ? !/condition|single|photo|grad/i.test(msg) : status >= 500 || status === 429;
     await db.from('shop_listings').update({ ebay_state: 'error', ebay_error: msg, ebay_dirty: retry }).eq('id', id);
     return { ok: false, state: 'error', error: msg };
   }
