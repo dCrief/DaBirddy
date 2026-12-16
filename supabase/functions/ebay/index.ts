@@ -21,6 +21,10 @@
  * sale shipped. Only when a partner taps Shipped in the ledger (shipped_at set) does a trigger post
  * { action: 'fulfill', id: order_id } here to send the tracking number and carrier to eBay, which
  * marks the order shipped there. The tick retries any shipped ones that didn't go through.
+ * After the sale the tick also leaves positive feedback for the buyer once eBay shows the order paid,
+ * and sends a thank-you message through eBay once the package is delivered (eBay's delivery scan or
+ * TCG Tracking; 7 days after shipping when neither shows one). Both can be turned off, and their
+ * text edited, in the ledger's eBay settings. Neither offers anything for feedback (eBay policy).
  *
  * Callers:
  *   x-hub-token (vault shop_sync_token): { action: 'sync' | 'offer_respond' | 'message_reply' | 'fulfill', id } | { action: 'tick' }
@@ -97,6 +101,11 @@ type Account = {
   orders_checked_at: string | null;
   messages_checked_at: string | null;
   connected_at: string | null;
+  thanks_enabled: boolean;
+  thanks_message: string;
+  feedback_enabled: boolean;
+  feedback_comment: string;
+  followups_since: string;
 };
 
 type Listing = {
@@ -1019,6 +1028,163 @@ async function replyMessage(id: string) {
   }
 }
 
+// ---- After the sale: feedback for the buyer, and a thank-you once it's delivered ----
+
+const arr = <T,>(v: T | T[] | undefined | null): T[] => (v == null ? [] : Array.isArray(v) ? v : [v]);
+const DAY_MS = 86400_000;
+/** No delivery scan by then: send the thank-you anyway (an envelope eBay can't track). */
+const THANKS_FALLBACK_DAYS = 7;
+/** A delivery scan this old means we missed the moment: don't send a late thank-you. */
+const THANKS_STALE_DAYS = 10;
+
+type TradingOrder = { lines: { itemId: string; transactionId: string; buyer: string }[]; deliveredAt: string | null };
+
+/** The order as the Trading API has it: item + transaction ids (for feedback) and eBay's delivery scan. */
+async function tradingOrder(orderId: string): Promise<TradingOrder> {
+  const r = await trading('GetOrders', `<OrderIDArray><OrderID>${esc(orderId)}</OrderID></OrderIDArray><DetailLevel>ReturnAll</DetailLevel>`);
+  const order = arr(r.OrderArray?.Order)[0] as any;
+  const lines: TradingOrder['lines'] = [];
+  let deliveredAt: string | null = null;
+  for (const t of arr(order?.TransactionArray?.Transaction) as any[]) {
+    const itemId = text(t.Item?.ItemID), transactionId = text(t.TransactionID);
+    if (itemId) lines.push({ itemId, transactionId, buyer: text(t.Buyer?.UserID) || text(order?.BuyerUserID) });
+    for (const pkg of arr(t.ShippingServiceSelected?.ShippingPackageInfo) as any[]) {
+      const at = text(pkg?.ActualDeliveryTime);
+      if (at && (!deliveredAt || at > deliveredAt)) deliveredAt = at;
+    }
+  }
+  return { lines, deliveredAt };
+}
+
+/** Delivered, per TCG Tracking, for an envelope label (by its TCG order number). */
+async function tcgDelivered(ref: string): Promise<string | null> {
+  const key = Deno.env.get('TCGTRACKING_API_KEY'), shipper = Deno.env.get('TCGTRACKING_SHIPPER_NUMBER');
+  if (!key || !shipper) return null;
+  const r = await fetch(`https://tcgtracking.com/api/v1/orders/track?order_number=${encodeURIComponent(ref)}`, { headers: { 'X-Shipper-Number': shipper, 'X-API-Key': key } });
+  if (!r.ok) return null;
+  const b = await r.json().catch(() => ({}));
+  const events = ((b.events ?? b.tracking?.events ?? []) as any[])
+    .map((e) => ({ at: String(e.scan_datetime ?? e.date ?? e.timestamp ?? ''), text: String(e.description ?? '') }));
+  const raw = String(b.status ?? b.tracking?.status ?? '');
+  const hit = events.find((e) => /delivered/i.test(e.text) && !/not delivered|undeliverable/i.test(e.text));
+  if (hit) {
+    const at = new Date(hit.at);
+    return Number.isNaN(at.getTime()) ? new Date().toISOString() : at.toISOString();
+  }
+  return /^delivered$/i.test(raw.trim()) ? new Date().toISOString() : null;
+}
+
+/** Positive feedback for the buyer on each item of the order. eBay saying it's already left counts as done. */
+async function leaveFeedback(orderId: string, comment: string) {
+  const save = (fields: Record<string, unknown>) => db.from('ebay_orders').update(fields).eq('order_id', orderId);
+  try {
+    const o = await tradingOrder(orderId);
+    if (!o.lines.length) throw Object.assign(new Error('eBay has no items on this order'), { status: 400 });
+    for (const l of o.lines) {
+      try {
+        await trading(
+          'LeaveFeedback',
+          `<ItemID>${esc(l.itemId)}</ItemID>${l.transactionId ? `<TransactionID>${esc(l.transactionId)}</TransactionID>` : ''}` +
+            `<TargetUser>${esc(l.buyer)}</TargetUser><CommentType>Positive</CommentType><CommentText>${esc(comment.slice(0, 80))}</CommentText>`,
+        );
+      } catch (err) {
+        if (!/already/i.test((err as Error).message)) throw err;
+      }
+    }
+    await save({ feedback_left_at: new Date().toISOString(), feedback_error: null });
+    return true;
+  } catch (err) {
+    const msg = (err instanceof Error ? err.message : String(err)).slice(0, 500);
+    const status = (err as { status?: number }).status ?? 0;
+    console.error('ebay feedback', orderId, msg);
+    // A refusal is kept (and not retried); a network or eBay outage is tried again next tick.
+    if (status && status < 500 && status !== 429) await save({ feedback_error: msg });
+    return false;
+  }
+}
+
+function thanksBody(template: string, row: { buyer: string | null; ship_to: { name?: string } | null; items: { title?: string }[] | null }) {
+  const first = (row.ship_to?.name ?? '').trim().split(/\s+/)[0];
+  const name = first ? first[0].toUpperCase() + first.slice(1).toLowerCase() : row.buyer ?? 'there';
+  const items = (row.items ?? []).filter((i) => i?.title);
+  const card = !items.length ? 'your cards' : items.length === 1 ? items[0].title! : `${items[0].title} and ${items.length - 1} more`;
+  return template.replaceAll('{name}', name).replaceAll('{card}', card).slice(0, 2000);
+}
+
+/** The thank-you message (Trading AddMemberMessageAAQToPartner: a message to the buyer of an order). */
+async function sendThanks(row: { order_id: string; buyer: string | null; ship_to: any; items: any }, template: string) {
+  const save = (fields: Record<string, unknown>) => db.from('ebay_orders').update(fields).eq('order_id', row.order_id);
+  try {
+    const o = await tradingOrder(row.order_id);
+    const line = o.lines[0];
+    if (!line) throw Object.assign(new Error('eBay has no items on this order'), { status: 400 });
+    await trading(
+      'AddMemberMessageAAQToPartner',
+      `<ItemID>${esc(line.itemId)}</ItemID><MemberMessage><Subject>Thank you for your order!</Subject>` +
+        `<Body>${esc(thanksBody(template, row))}</Body><QuestionType>General</QuestionType>` +
+        `<EmailCopyToSender>true</EmailCopyToSender><RecipientID>${esc(line.buyer || row.buyer || '')}</RecipientID></MemberMessage>`,
+    );
+    await save({ thanked_at: new Date().toISOString(), thanks_error: null });
+    return true;
+  } catch (err) {
+    const msg = (err instanceof Error ? err.message : String(err)).slice(0, 500);
+    const status = (err as { status?: number }).status ?? 0;
+    console.error('ebay thanks', row.order_id, msg);
+    if (status && status < 500 && status !== 429) await save({ thanks_error: msg });
+    return false;
+  }
+}
+
+/**
+ * Each tick: feedback for newly paid orders, then delivery checks (every 3 hours per order) and
+ * thank-yous for shipped ones. Only orders placed on or after followups_since; a few per tick.
+ */
+async function followUps(a: Account) {
+  const out = { feedback: 0, thanked: 0 };
+  const since = a.followups_since ?? new Date().toISOString();
+  if (a.feedback_enabled) {
+    const { data } = await db.from('ebay_orders').select('order_id')
+      .eq('payment_status', 'PAID').is('feedback_left_at', null).is('feedback_error', null)
+      .or('ebay_status.is.null,ebay_status.neq.CANCELED').gte('ordered_at', since).order('ordered_at').limit(5);
+    for (const r of data ?? []) if (await leaveFeedback(r.order_id, a.feedback_comment)) out.feedback++;
+  }
+  if (a.thanks_enabled) {
+    const now = Date.now();
+    const { data } = await db.from('ebay_orders').select('order_id, buyer, ship_to, items, tracking_number, shipped_at, delivered_at, delivery_checked_at, payment_status, refund_logged_cents')
+      .not('shipped_at', 'is', null).is('thanked_at', null).is('thanks_error', null)
+      .or('ebay_status.is.null,ebay_status.neq.CANCELED').gte('ordered_at', since).order('shipped_at').limit(10);
+    for (const r of data ?? []) {
+      // Refunded or coming back: no thank-you.
+      if ((r.refund_logged_cents ?? 0) > 0 || /REFUNDED/.test(r.payment_status ?? '')) {
+        await db.from('ebay_orders').update({ thanks_error: 'Skipped: the order was refunded' }).eq('order_id', r.order_id);
+        continue;
+      }
+      let delivered = r.delivered_at as string | null;
+      if (!delivered && (!r.delivery_checked_at || now - Date.parse(r.delivery_checked_at) > 3 * 3600_000)) {
+        try {
+          delivered = (await tradingOrder(r.order_id)).deliveredAt;
+          if (!delivered && r.tracking_number) {
+            const { data: l } = await db.from('shipping_labels').select('method, ref').eq('tracking_number', r.tracking_number)
+              .order('created_at', { ascending: false }).limit(1).maybeSingle();
+            if (l?.method === 'envelope' && l.ref) delivered = await tcgDelivered(l.ref).catch(() => null);
+          }
+        } catch (err) {
+          console.error('ebay delivery check', r.order_id, err);
+        }
+        await db.from('ebay_orders').update({ delivery_checked_at: new Date().toISOString(), ...(delivered ? { delivered_at: delivered } : {}) }).eq('order_id', r.order_id);
+      }
+      const shippedDays = (now - Date.parse(r.shipped_at)) / DAY_MS;
+      if (delivered && (now - Date.parse(delivered)) / DAY_MS > THANKS_STALE_DAYS) {
+        await db.from('ebay_orders').update({ thanks_error: 'Skipped: delivered too long ago' }).eq('order_id', r.order_id);
+        continue;
+      }
+      if (!delivered && shippedDays < THANKS_FALLBACK_DAYS) continue;
+      if (await sendThanks(r, a.thanks_message)) out.thanked++;
+    }
+  }
+  return out;
+}
+
 async function tick() {
   if (!configured()) return { skipped: 'not configured' };
   const a = await account();
@@ -1060,6 +1226,12 @@ async function tick() {
     console.error('ebay tracking retry', err);
     out.tracking_error = String(err);
   }
+  try {
+    Object.assign(out, await followUps(a));
+  } catch (err) {
+    console.error('ebay follow-ups', err);
+    out.followups_error = String(err);
+  }
   const { data: dirty } = await db.from('shop_listings').select('id').eq('ebay_dirty', true).order('updated_at').limit(40);
   let synced = 0;
   for (const d of dirty ?? []) if ((await syncListing(d.id, a)).ok) synced++;
@@ -1085,6 +1257,10 @@ async function status() {
     list_by_default: a.list_by_default,
     default_condition: a.default_condition,
     orders_checked_at: a.orders_checked_at,
+    thanks_enabled: a.thanks_enabled,
+    thanks_message: a.thanks_message,
+    feedback_enabled: a.feedback_enabled,
+    feedback_comment: a.feedback_comment,
     item_url: ITEM_URL,
   };
   if (!a.refresh_token) return base;
@@ -1131,6 +1307,20 @@ async function partnerAction(req: Request, b: Record<string, unknown>) {
     }
     if (typeof b.list_by_default === 'boolean') fields.list_by_default = b.list_by_default;
     if (typeof b.default_condition === 'string' && CONDITION[b.default_condition]) fields.default_condition = b.default_condition;
+    if (typeof b.thanks_enabled === 'boolean') fields.thanks_enabled = b.thanks_enabled;
+    if (typeof b.feedback_enabled === 'boolean') fields.feedback_enabled = b.feedback_enabled;
+    if (typeof b.thanks_message === 'string') {
+      const t = b.thanks_message.trim();
+      if (t.length < 10 || t.length > 2000) return json({ error: 'The thank-you message must be 10 to 2,000 characters' }, 400);
+      // eBay blocks links and contact details in member messages.
+      if (/https?:\/\/|www\.|\.com\b|@[a-z0-9-]+\./i.test(t)) return json({ error: 'eBay doesn’t allow links, websites or email addresses in messages to buyers' }, 400);
+      fields.thanks_message = t;
+    }
+    if (typeof b.feedback_comment === 'string') {
+      const t = b.feedback_comment.trim();
+      if (!t || t.length > 80) return json({ error: 'Feedback must be 1 to 80 characters' }, 400);
+      fields.feedback_comment = t;
+    }
     const { error } = await saveAccount(fields);
     if (error) return json({ error: error.message }, 500);
     // Price or policy changes reach every eBay listing.
