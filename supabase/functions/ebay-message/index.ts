@@ -7,7 +7,12 @@
  * (ebay_messages.followups: [{ id, text, media, at, by }]). Nothing is saved when eBay refuses it;
  * the reason goes back to the app, which keeps the draft.
  *
+ * A buyer who has only made an offer has no message to answer: then the app sends the offer's id, and
+ * it goes out as a message to someone with a Best Offer on the item (kept on shop_offers.followups).
+ * eBay takes those only while the item is listed, up to 1,000 characters, without photos.
+ *
  * Caller: signed-in partner: { id (ebay_messages.id), key (uuid, once per draft), text, media: [{ url, name }] }
+ *                         or { offer (shop_offers.id), key, text }
  * Secrets (shared with `ebay`): EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, optional EBAY_ENV=sandbox.
  */
 
@@ -22,6 +27,7 @@ const MEDIA_API = SANDBOX ? 'https://apim.sandbox.ebay.com' : 'https://apim.ebay
 const PHOTO_BASE = `${URL_BASE}/storage/v1/object/public/shop-photos/`;
 const MAX_PHOTOS = 5;
 const MAX_TEXT = 2000;
+const MAX_OFFER_TEXT = 1000;
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -78,6 +84,60 @@ async function trading(token: string, call: string, inner: string): Promise<void
     const errs = (out.Errors ?? []) as { LongMessage?: string; ShortMessage?: string; SeverityCode?: string }[];
     throw new Refused(errs.filter((e) => e.SeverityCode !== 'Warning').map((e) => e.LongMessage || e.ShortMessage).join(' ') || `${call} failed`);
   }
+  // The bidder call also answers for each message in it.
+  const each = out[`${call}ResponseContainer`];
+  if (each && ['Failure', 'PartialFailure'].includes((Array.isArray(each) ? each[0] : each).Ack)) throw new Refused('eBay refused the message without saying why');
+}
+
+/** Try each way in turn until eBay takes one. Returns why the first was refused when none is taken. */
+async function sendFirst(ref: string, ways: (() => Promise<void>)[]): Promise<string | null> {
+  let first: Refused | null = null;
+  for (const way of ways) {
+    try {
+      await way();
+      return null;
+    } catch (err) {
+      if (!(err instanceof Refused)) throw err;
+      console.error('ebay follow-up refused', ref, err.message);
+      first ??= err;
+    }
+  }
+  return first?.message ?? 'no way to send it';
+}
+
+const toPartner = (token: string, itemId: string, to: string, body: string, pics = '') =>
+  trading(token, 'AddMemberMessageAAQToPartner', `<ItemID>${esc(itemId)}</ItemID><MemberMessage><Subject>About your item</Subject><Body>${esc(body)}</Body><QuestionType>General</QuestionType><EmailCopyToSender>true</EmailCopyToSender>${pics}<RecipientID>${esc(to)}</RecipientID></MemberMessage>`);
+
+/** Add a sent message to its row. Re-reads: someone else may have added one while eBay was answering. */
+async function keep(table: 'ebay_messages' | 'shop_offers', id: string, f: Followup): Promise<Response> {
+  const { data: now, error: readError } = await db.from(table).select('followups').eq('id', id).single();
+  const { error } = readError ? { error: readError } : await db.from(table).update({ followups: [...((now.followups ?? []) as Followup[]), f] }).eq('id', id);
+  if (error) {
+    console.error('ebay follow-up save', id, error.message);
+    return json({ error: 'It went out on eBay but didn’t save here. Don’t send it again.' }, 500);
+  }
+  return json({ ok: true });
+}
+
+/** Write to a buyer who made an offer but never sent a message. */
+async function messageOfferer(id: string, key: string, body: string, by: string): Promise<Response> {
+  const { data: o } = await db.from('shop_offers').select('id, source, buyer_name, ebay_item_id, followups').eq('id', id).maybeSingle();
+  if (!o || o.source !== 'ebay' || !o.ebay_item_id) return json({ error: 'That offer isn’t here any more' }, 404);
+  if (((o.followups ?? []) as Followup[]).some((f) => f.id === key)) return json({ ok: true });
+  try {
+    const token = await accessToken();
+    const refused = await sendFirst(o.id, [
+      () => trading(token, 'AddMemberMessagesAAQToBidder', `<AddMemberMessagesAAQToBidderRequestContainer><CorrelationID>1</CorrelationID><ItemID>${esc(o.ebay_item_id)}</ItemID><MemberMessage><Body>${esc(body)}</Body><EmailCopyToSender>true</EmailCopyToSender><RecipientID>${esc(o.buyer_name)}</RecipientID></MemberMessage></AddMemberMessagesAAQToBidderRequestContainer>`),
+      // They bought it since: a message about their order.
+      () => toPartner(token, o.ebay_item_id, o.buyer_name, body),
+    ]);
+    if (refused) return json({ error: `eBay didn’t send it: ${refused}` }, 400);
+  } catch (err) {
+    const msg = (err instanceof Error ? err.message : String(err)).slice(0, 500);
+    console.error('ebay follow-up', o.id, msg);
+    return json({ error: msg }, 502);
+  }
+  return keep('shop_offers', o.id, { id: key, text: body, media: [], at: new Date().toISOString(), by });
 }
 
 /** A message can only carry eBay-hosted pictures: copy ours to eBay's picture servers. */
@@ -112,6 +172,10 @@ Deno.serve(async (req) => {
     .filter((p: Media) => typeof p?.url === 'string' && p.url.startsWith(PHOTO_BASE))
     .slice(0, MAX_PHOTOS)
     .map((p: Media) => ({ url: p.url, name: typeof p.name === 'string' ? p.name.slice(0, 100) : null }));
+  if (typeof b.offer === 'string' && key && body) {
+    if (body.length > MAX_OFFER_TEXT) return json({ error: `Keep it under ${MAX_OFFER_TEXT} characters` }, 400);
+    return messageOfferer(b.offer, key, body, me.id);
+  }
   if (typeof b.id !== 'string' || !key || !body) return json({ error: 'Write a message first' }, 400);
   if (body.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters` }, 400);
 
@@ -139,34 +203,15 @@ Deno.serve(async (req) => {
     const { data: open } = await q.order('received_at', { ascending: false }).limit(2);
     const ways: (() => Promise<void>)[] = [() => reply(m.id), ...(open ?? []).map((o) => () => reply(o.id))];
     if (m.item_id) {
-      ways.push(() => trading(token, 'AddMemberMessageAAQToPartner', `${item}<MemberMessage><Subject>About your item</Subject><Body>${esc(body)}</Body><QuestionType>General</QuestionType><EmailCopyToSender>true</EmailCopyToSender>${pics}${to}</MemberMessage>`));
+      ways.push(() => toPartner(token, m.item_id, m.sender, body, pics));
     }
-    let first: Refused | null = null, ok = false;
-    for (const way of ways) {
-      try {
-        await way();
-        ok = true;
-        break;
-      } catch (err) {
-        if (!(err instanceof Refused)) throw err;
-        console.error('ebay follow-up refused', m.id, err.message);
-        first ??= err;
-      }
-    }
-    if (!ok) return json({ error: `eBay didn’t send it: ${first?.message}` }, 400);
+    const refused = await sendFirst(m.id, ways);
+    if (refused) return json({ error: `eBay didn’t send it: ${refused}` }, 400);
   } catch (err) {
     const msg = (err instanceof Error ? err.message : String(err)).slice(0, 500);
     console.error('ebay follow-up', m.id, msg);
     return json({ error: msg }, 502);
   }
 
-  // Re-read: someone else may have added one while eBay was answering.
-  const { data: now } = await db.from('ebay_messages').select('followups').eq('id', m.id).maybeSingle();
-  const followups = [...((now?.followups ?? sent) as Followup[]), { id: key, text: body, media, at: new Date().toISOString(), by: me.id }];
-  const { error } = await db.from('ebay_messages').update({ followups }).eq('id', m.id);
-  if (error) {
-    console.error('ebay follow-up save', m.id, error.message);
-    return json({ error: 'It went out on eBay but didn’t save here. Don’t send it again.' }, 500);
-  }
-  return json({ ok: true });
+  return keep('ebay_messages', m.id, { id: key, text: body, media, at: new Date().toISOString(), by: me.id });
 });
