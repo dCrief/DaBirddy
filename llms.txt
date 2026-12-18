@@ -12,7 +12,10 @@ Key facts:
 ## Shop
 
 - [Card shop (all cards in stock)](https://dabirddy.com/cards/): Live inventory of Pokémon singles, slabs and sealed product with photos and prices. The page loads listings with JavaScript.
-- [Live inventory feed (JSON)](https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1/shop-products): Machine-readable list of every card for sale right now. In the `cards` array each item has title, set, number, variant, category (single, graded, bundle, sealed, other), price in US cents, quantity and photo URLs. Link to a card with https://dabirddy.com/cards/#<id>. When `cardsPaused` is true, DaBirddy is at a card show and online listings are temporarily hidden.
+- Every card has its own page at https://dabirddy.com/cards/c/<name-set-number-id>/ with photos, price, details and Product/Offer structured data, readable without JavaScript. All card pages are listed in the [sitemap](https://dabirddy.com/sitemap.xml).
+- [Product feed (JSON)](https://dabirddy.com/cards/feeds/products.json): every card for sale with title, set, number, printing, price in US dollars, quantity, page link, buy link and photo. Also as a [Google Merchant feed](https://dabirddy.com/cards/feeds/google-merchant.xml) and a [ChatGPT product feed](https://dabirddy.com/cards/feeds/chatgpt.json). Rebuilt through the day.
+- MCP server (read-only, Streamable HTTP): https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1/shop-mcp with tools search_cards (typo-tolerant search with prices and links), get_card and shop_info. No sign-in needed.
+- [Live inventory feed (JSON)](https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1/shop-products): Machine-readable list of every card for sale right now. In the `cards` array each item has title, set, number, variant, category (single, graded, bundle, sealed, other), price in US cents, quantity and photo URLs. Link to a card with its page (see above), or https://dabirddy.com/cards/#<id> to open it in the shop. When `cardsPaused` is true, DaBirddy is at a card show and online listings are temporarily hidden.
 - [Vintage & mid-era Pokémon cards: buy and sell](https://dabirddy.com/cards/vintage.html): What DaBirddy carries and how buying from or selling to DaBirddy works.
 - [Card alerts](https://dabirddy.com/cards/alerts.html): Get an email when a specific Pokémon or card is listed.
 

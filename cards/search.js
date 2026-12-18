@@ -193,5 +193,5 @@
 
   var api = { build: build, search: search, norm: norm, words: words, aliases: aliases, distance: distance, slug: slug, pageUrl: pageUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.CardSearch = api;
-})(this);
+  if (root) root.CardSearch = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
