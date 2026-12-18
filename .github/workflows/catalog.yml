@@ -1,0 +1,47 @@
+# Rebuilds the card pages, sitemap and product feeds from the live shop (scripts/build-catalog.mjs)
+# and commits them, which GitHub Pages then publishes. Runs every 20 minutes (GitHub may run
+# scheduled jobs a little late), by hand from the Actions tab, and when the builder itself changes.
+name: Card catalog
+
+on:
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/build-catalog.mjs
+      - cards/search.js
+      - .github/workflows/catalog.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build catalog
+        run: node scripts/build-catalog.mjs
+      - name: Commit changes
+        run: |
+          git add -A cards/c cards/feeds cards/index.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+            exit 0
+          fi
+          git -c user.name="DaBirddy catalog" -c user.email="d@crief.com" commit -m "Catalog: update card pages, sitemap and feeds"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1

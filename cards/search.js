@@ -174,11 +174,24 @@
     return out;
   }
 
+  /**
+   * A card's permanent page: /cards/c/<slug>/ ("pikachu-star-holon-phantoms-104-110-402a925b").
+   * The id's first 8 characters keep it unique; the words are for people and search engines.
+   * Same function on the site and in scripts/build-catalog.mjs, which writes the pages.
+   */
+  function slug(c) {
+    var words = [String(c.title || '').replace(/💫\s*swirl\s*💫/gi, ' swirl '), c.set, c.number, c.variant].filter(Boolean).join(' ');
+    var s = norm(words).replace(/\//g, ' ').replace(/\s+/g, '-').replace(/^-+|-+$/g, '');
+    if (s.length > 70) s = s.slice(0, 70).replace(/-[^-]*$/, '');
+    return (s ? s + '-' : '') + String(c.id).slice(0, 8).toLowerCase();
+  }
+  function pageUrl(c) { return 'https://dabirddy.com/cards/c/' + slug(c) + '/'; }
+
   function build(cards, categoryLabels) {
     return (cards || []).map(function (c) { return indexCard(c, (categoryLabels || {})[c.category] || ''); });
   }
 
-  var api = { build: build, search: search, norm: norm, words: words, aliases: aliases, distance: distance };
+  var api = { build: build, search: search, norm: norm, words: words, aliases: aliases, distance: distance, slug: slug, pageUrl: pageUrl };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CardSearch = api;
 })(this);

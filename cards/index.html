@@ -26,6 +26,7 @@
     "sameAs": ["https://www.whatnot.com/user/dabirddy", "https://instagram.com/dabirddygaming", "https://tiktok.com/@dabirddy0", "https://discord.gg/hkrHEWjZQA"]
   }
   </script>
+  <!--catalog-ld:start--><!--catalog-ld:end-->
   <meta name="theme-color" content="#0d0d0f">
   <link rel="icon" type="image/jpeg" href="../logo.jpg">
   <link rel="apple-touch-icon" href="../logo.jpg">
@@ -558,9 +559,12 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="result-line" id="resultLine" hidden></div>
 
 <main id="cards">
+  <!-- Filled by scripts/build-catalog.mjs: every card as a plain link to its own page, until the script below loads the live shop. -->
+  <!--catalog:start-->
   <div class="grid">
     <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
   </div>
+  <!--catalog:end-->
 </main>
 
 <section class="perks-foot" aria-label="Why buy from DaBirddy">
@@ -812,11 +816,12 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
         $('toolbar').hidden = false;
         $('resultLine').hidden = false;
         render();
-        addProductData();
         openScannedStock();
         openFromHash();
       })
       .catch(function () {
+        // The plain card links written into this page (scripts/build-catalog.mjs) still work: keep them.
+        if ($('cards').querySelector('a.tile')) return;
         show(stateBox('Cards unavailable', 'We couldn’t load the cards just now. Please try again in a minute.', '<button class="btn" onclick="location.reload()">Try again</button>'));
       });
   }
@@ -1087,40 +1092,9 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       toastTimer = setTimeout(function () { $('toast').classList.remove('show'); }, 4000);
     }
   }
-  // Product data for search engines and AI assistants (Google reads it after the page's
-  // JavaScript runs). Each card links to its own sheet with #<id>.
-  function addProductData() {
-    try {
-      var items = cards.map(function (c, i) {
-        var p = {
-          '@type': 'Product',
-          name: c.title,
-          url: 'https://dabirddy.com/cards/#' + c.id,
-          category: 'Pokemon Trading Cards > ' + (KIND[c.category] || 'Card'),
-          brand: { '@type': 'Brand', name: 'Pokémon' },
-          offers: {
-            '@type': 'Offer',
-            price: (c.price / 100).toFixed(2),
-            priceCurrency: 'USD',
-            availability: 'https://schema.org/InStock',
-            itemCondition: c.category === 'sealed' ? 'https://schema.org/NewCondition' : 'https://schema.org/UsedCondition',
-            url: 'https://dabirddy.com/cards/#' + c.id,
-            seller: { '@id': 'https://dabirddy.com/#store' }
-          }
-        };
-        var photo = (c.photos || []).filter(function (x) { return !isVid(x.full); })[0];
-        if (photo) p.image = photo.full;
-        if (c.description) p.description = c.description;
-        else p.description = [c.title, c.set, c.number ? '#' + c.number : '', c.variant].filter(Boolean).join(' · ');
-        if (c.stock) p.sku = c.stock;
-        return { '@type': 'ListItem', position: i + 1, item: p };
-      });
-      var el = document.createElement('script');
-      el.type = 'application/ld+json';
-      el.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'DaBirddy Pokemon cards for sale', itemListElement: items });
-      document.head.appendChild(el);
-    } catch (e) {}
-  }
+  // Product data for search engines and AI assistants: each card has its own page (cards/c/<slug>/)
+  // with Product and Offer data, and the ItemList at the top of this page, both written by
+  // scripts/build-catalog.mjs.
 
   function openFromHash() {
     var id = location.hash.slice(1);
