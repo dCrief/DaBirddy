@@ -70,6 +70,18 @@
     .search .i { color: var(--muted); }
     .search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; font-size: 16px; padding: 12px 0; }
     .search input::placeholder { color: var(--muted); }
+    .search-row { position: relative; }
+    .sugg { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 30; background: var(--surface); border: 1px solid var(--line2); border-radius: 14px; padding: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.45); max-height: min(70vh, 460px); overflow-y: auto; }
+    .sugg[hidden] { display: none; }
+    .sugg-item { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border-radius: 10px; text-align: left; color: inherit; background: none; border: 0; cursor: pointer; font: inherit; }
+    .sugg-item.on, .sugg-item:hover { background: var(--line); }
+    .sugg-item img, .sugg-item .ph { flex: none; width: 40px; height: 54px; object-fit: cover; border-radius: 6px; background: var(--line); }
+    .sugg-main { flex: 1; min-width: 0; }
+    .sugg-name { font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sugg-name mark { background: none; color: var(--accent3, inherit); }
+    .sugg-sub { color: var(--muted); font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sugg-price { flex: none; font-weight: 700; }
+    .sugg-all { display: block; width: 100%; padding: 10px 8px 6px; text-align: center; color: var(--muted); font-size: 0.85rem; background: none; border: 0; cursor: pointer; font: inherit; }
     .select { position: relative; }
     .search-row .select { flex: none; }
     .select select { appearance: none; -webkit-appearance: none; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; min-height: 46px; padding: 0 34px 0 14px; font-size: 0.9rem; font-weight: 600; cursor: pointer; max-width: 46vw; }
@@ -525,8 +537,9 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="search-row">
       <label class="search">
         <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="q" type="search" placeholder="Search Charizard, 151, 199/165…" autocomplete="off" aria-label="Search cards">
+        <input id="q" type="search" placeholder="Search Charizard, 151, 199/165…" autocomplete="off" aria-label="Search cards" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
       </label>
+      <div class="sugg" id="sugg" role="listbox" aria-label="Matching cards" hidden></div>
     </div>
     <div class="filter-row">
       <div class="chips" id="chips" role="group" aria-label="Filter"></div>
@@ -673,6 +686,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="toast" id="toast"></div>
 
 <script src="site.js"></script>
+<script src="search.js"></script>
 <script>
 // Base URL of the Supabase edge functions.
 var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
@@ -807,17 +821,28 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       });
   }
 
+  // Search (cards/search.js): typo-tolerant, with collector aliases, best match first.
+  var searchIndex = null, searchFor = null;
+  function matches(q) {
+    // Rebuilt whenever the card list is replaced (loaded, or sold cards dropped).
+    if (searchFor !== cards) { searchIndex = window.CardSearch.build(cards, CATEGORY); searchFor = cards; }
+    return window.CardSearch.search(searchIndex, q);
+  }
+  // "Fire Red & Leaf Green" and "FireRed & LeafGreen" are one set in the Set menu.
+  function setKey(s) { return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ''); }
   function filtered() {
-    var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+    var hits = state.q.trim() ? matches(state.q) : null;
+    var rank = {};
+    (hits || []).forEach(function (h, i) { rank[h.card.id] = i + 1; });
     var list = cards.filter(function (c) {
       if (state.cat !== 'all' && c.category !== state.cat) return false;
-      if (state.set !== 'all' && (c.set || '') !== state.set) return false;
+      if (state.set !== 'all' && setKey(c.set) !== setKey(state.set)) return false;
       if (state.sale && !c.listPrice) return false;
       if (state.saved && !isSaved(c.id)) return false;
-      if (!words.length) return true;
-      var hay = [c.title, c.variant, c.set, c.number, c.number ? '#' + c.number : '', CATEGORY[c.category], c.description].join(' ').toLowerCase();
-      return words.every(function (w) { return hay.indexOf(w) !== -1; });
+      return !hits || !!rank[c.id];
     });
+    // Searching: best match first, unless another order was picked.
+    if (hits && state.sort === 'new') return list.sort(function (a, b) { return rank[a.id] - rank[b.id]; });
     var by = {
       new: function (a, b) { return String(b.listedAt).localeCompare(String(a.listedAt)); },
       low: function (a, b) { return a.price - b.price; },
@@ -840,8 +865,19 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     var nSaved = cards.filter(function (c) { return isSaved(c.id); }).length;
     if (nSaved || state.saved) html = '<button class="chip' + (state.saved ? ' on' : '') + '" data-saved>♥ Saved <span class="n">' + nSaved + '</span></button>' + html;
     // Sets, most-stocked first
-    var sets = {};
-    cards.forEach(function (c) { if (c.set) sets[c.set] = (sets[c.set] || 0) + 1; });
+    // One entry per set however it's spelled, under its most used spelling.
+    var sets = {}, spell = {};
+    cards.forEach(function (c) {
+      if (!c.set) return;
+      var k = setKey(c.set);
+      spell[k] = spell[k] || {};
+      spell[k][c.set] = (spell[k][c.set] || 0) + 1;
+    });
+    Object.keys(spell).forEach(function (k) {
+      var names = Object.keys(spell[k]).sort(function (a, b) { return spell[k][b] - spell[k][a]; });
+      sets[names[0]] = names.reduce(function (n, x) { return n + spell[k][x]; }, 0);
+    });
+    if (state.set !== 'all') Object.keys(sets).forEach(function (x) { if (setKey(x) === setKey(state.set)) state.set = x; });
     var setNames = Object.keys(sets).sort(function (a, b) { return sets[b] - sets[a] || a.localeCompare(b); });
     $('set').innerHTML = '<option value="all">All sets</option>' +
       setNames.map(function (s) { return '<option value="' + esc(s) + '"' + (state.set === s ? ' selected' : '') + '>' + esc(s) + ' (' + sets[s] + ')</option>'; }).join('');
@@ -887,7 +923,71 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   $('q').addEventListener('input', function () {
     clearTimeout(typing);
     var v = this.value;
+    suggest(v);
     typing = setTimeout(function () { state.q = v.trim(); writeUrl(); render(); }, 120);
+  });
+
+  // ── Search as you type: the best matches under the box ──
+  var sugg = { list: [], at: -1 };
+  function hilite(title, q) {
+    var ws = window.CardSearch.words(q).filter(function (w) { return w.length > 1 && !/\d/.test(w); });
+    var out = esc(title);
+    ws.forEach(function (w) {
+      out = out.replace(new RegExp('(^|[^a-z0-9])(' + w.replace(/[^a-z0-9]/g, '') + ')', 'gi'), '$1<mark>$2</mark>');
+    });
+    return out;
+  }
+  function suggest(v) {
+    var box = $('sugg');
+    var q = String(v || '').trim();
+    if (!loaded || q.length < 2) return closeSugg();
+    var hits = matches(q);
+    sugg = { list: hits.slice(0, 6).map(function (h) { return h.card; }), at: -1, total: hits.length, q: q };
+    if (!sugg.list.length) return closeSugg();
+    box.innerHTML = sugg.list.map(function (c, i) {
+      var p = (c.photos || [])[0];
+      return '<button type="button" class="sugg-item" role="option" id="sugg' + i + '" data-sugg="' + c.id + '">' +
+        (p ? '<img src="' + esc(p.grid) + '" alt="" loading="lazy">' : '<span class="ph"></span>') +
+        '<span class="sugg-main"><span class="sugg-name">' + hilite(c.title, q) + '</span><span class="sugg-sub">' + esc(sub(c)) + '</span></span>' +
+        '<span class="sugg-price">' + money(c.price) + '</span></button>';
+    }).join('') + (hits.length > sugg.list.length ? '<button type="button" class="sugg-all" data-sugg-all>See all ' + hits.length + ' matches</button>' : '');
+    box.hidden = false;
+    $('q').setAttribute('aria-expanded', 'true');
+  }
+  function closeSugg() {
+    $('sugg').hidden = true;
+    $('q').setAttribute('aria-expanded', 'false');
+    $('q').removeAttribute('aria-activedescendant');
+    sugg.at = -1;
+  }
+  function moveSugg(d) {
+    if ($('sugg').hidden || !sugg.list.length) return;
+    sugg.at += d;
+    if (sugg.at >= sugg.list.length) sugg.at = -1;
+    else if (sugg.at < -1) sugg.at = sugg.list.length - 1;
+    Array.prototype.forEach.call($('sugg').querySelectorAll('.sugg-item'), function (el, i) { el.classList.toggle('on', i === sugg.at); });
+    if (sugg.at >= 0) $('q').setAttribute('aria-activedescendant', 'sugg' + sugg.at); else $('q').removeAttribute('aria-activedescendant');
+  }
+  $('q').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); moveSugg(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); moveSugg(-1); }
+    else if (e.key === 'Escape') closeSugg();
+    else if (e.key === 'Enter') {
+      var c = sugg.at >= 0 ? sugg.list[sugg.at] : null;
+      closeSugg();
+      clearTimeout(typing);
+      state.q = this.value.trim(); writeUrl(); render();
+      if (c) { e.preventDefault(); openCard(c.id, true); }
+      else this.blur();
+    }
+  });
+  $('q').addEventListener('focus', function () { if (this.value.trim().length >= 2) suggest(this.value); });
+  $('q').addEventListener('blur', function () { setTimeout(closeSugg, 150); });
+  // pointerdown so the pick lands before the box loses focus and closes the list.
+  $('sugg').addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('[data-sugg]');
+    if (b) { e.preventDefault(); var id = b.getAttribute('data-sugg'); closeSugg(); openCard(id, true); return; }
+    if (e.target.closest('[data-sugg-all]')) { e.preventDefault(); closeSugg(); $('q').blur(); }
   });
   $('sort').addEventListener('change', function () { state.sort = this.value; writeUrl(); render(); });
   $('chips').addEventListener('click', function (e) {
