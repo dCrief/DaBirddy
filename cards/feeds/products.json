@@ -3,6 +3,20 @@
  "updated": "2026-12-18",
  "cards": [
   {
+   "id": "00171dd9-6a40-4bc5-9c5e-cf1ffab46de6",
+   "stock": "S0534",
+   "title": "Shiftry",
+   "set": "Sandstorm",
+   "number": "12/100",
+   "variant": "Holo",
+   "category": "single",
+   "price": 31,
+   "quantity": 1,
+   "url": "https://dabirddy.com/cards/c/shiftry-sandstorm-12-100-holo-00171dd9/",
+   "buy": "https://dabirddy.com/cards/#00171dd9-6a40-4bc5-9c5e-cf1ffab46de6",
+   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c376aa82-5039-4ce0-96bb-ad89a1e0894d.jpg"
+  },
+  {
    "id": "7e238fcf-3d2b-4b0a-ad8b-d0f8b10f9a76",
    "stock": "S0533",
    "title": "Magmar",

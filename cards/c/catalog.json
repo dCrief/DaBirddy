@@ -1,6 +1,64 @@
 {
  "about": "Built by scripts/build-catalog.mjs; do not edit by hand.",
  "cards": {
+  "00171dd9-6a40-4bc5-9c5e-cf1ffab46de6": {
+   "firstSeen": "2026-12-18",
+   "updated": "2026-12-18",
+   "slug": "shiftry-sandstorm-12-100-holo-00171dd9",
+   "hash": "5d69ls",
+   "card": {
+    "id": "00171dd9-6a40-4bc5-9c5e-cf1ffab46de6",
+    "stock": "S0534",
+    "title": "Shiftry",
+    "set": "Sandstorm",
+    "number": "12/100",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 3100,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c376aa82-5039-4ce0-96bb-ad89a1e0894d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c376aa82-5039-4ce0-96bb-ad89a1e0894d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ac20278c-0a72-40b0-a8cc-543674d2bb80_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ac20278c-0a72-40b0-a8cc-543674d2bb80.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ea5ad53d-6a36-4571-80cb-d47ff760a454_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ea5ad53d-6a36-4571-80cb-d47ff760a454.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9e7a00e3-1f43-4e25-84bf-afe247df74ad_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9e7a00e3-1f43-4e25-84bf-afe247df74ad.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/96cc3b1c-beb7-4a12-9cfc-ea12e1d30f4a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/96cc3b1c-beb7-4a12-9cfc-ea12e1d30f4a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f200a8d0-d468-4296-b26c-8c366fc51648_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f200a8d0-d468-4296-b26c-8c366fc51648.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8210b362-6663-44f5-be55-960e29ec0e17_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8210b362-6663-44f5-be55-960e29ec0e17.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/73119cb9-075d-4611-9117-5827911bb75b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/73119cb9-075d-4611-9117-5827911bb75b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/86b8aa12-0a25-4d34-9924-faf37e8e8a0e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/86b8aa12-0a25-4d34-9924-faf37e8e8a0e.jpg"
+     }
+    ],
+    "listedAt": "2026-12-18T21:01:27.459822+00:00"
+   }
+  },
   "00c0f766-f057-42d4-b8ee-16b93b2c6979": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-18",
@@ -3647,7 +3705,7 @@
     ],
     "listedAt": "2026-12-05T16:52:27.577458+00:00"
    },
-   "missingSince": "2026-12-18T16:57:21.528Z"
+   "soldAt": "2026-12-18"
   },
   "28f6914b-c482-419a-a094-700433128c63": {
    "firstSeen": "2026-12-18",

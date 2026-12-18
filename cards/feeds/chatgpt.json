@@ -1,5 +1,37 @@
 [
  {
+  "id": "S0534",
+  "title": "Shiftry Sandstorm #12/100 Holo",
+  "description": "Shiftry from Sandstorm, #12/100 (Holo). A Pokémon card sold by DaBirddy, with real photos of the exact item. Ships tracked from Maryland, USA.",
+  "link": "https://dabirddy.com/cards/c/shiftry-sandstorm-12-100-holo-00171dd9/",
+  "product_category": "Toys & Games > Trading Cards > Pokémon",
+  "brand": "Pokémon",
+  "condition": "used",
+  "image_link": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c376aa82-5039-4ce0-96bb-ad89a1e0894d.jpg",
+  "additional_image_link": [
+   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ac20278c-0a72-40b0-a8cc-543674d2bb80.jpg",
+   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ea5ad53d-6a36-4571-80cb-d47ff760a454.jpg",
+   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9e7a00e3-1f43-4e25-84bf-afe247df74ad.jpg",
+   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/96cc3b1c-beb7-4a12-9cfc-ea12e1d30f4a.jpg",
+   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f200a8d0-d468-4296-b26c-8c366fc51648.jpg",
+   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8210b362-6663-44f5-be55-960e29ec0e17.jpg",
+   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/73119cb9-075d-4611-9117-5827911bb75b.jpg",
+   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/86b8aa12-0a25-4d34-9924-faf37e8e8a0e.jpg"
+  ],
+  "price": "31.00 USD",
+  "availability": "in_stock",
+  "inventory_quantity": 1,
+  "shipping": "US::Standard:8.00 USD",
+  "seller_name": "DaBirddy",
+  "seller_url": "https://dabirddy.com/cards/",
+  "seller_privacy_policy": "https://dabirddy.com/cards/policies.html",
+  "seller_tos": "https://dabirddy.com/cards/policies.html",
+  "return_policy": "https://dabirddy.com/cards/policies.html#returns",
+  "return_window": 14,
+  "enable_search": true,
+  "enable_checkout": false
+ },
+ {
   "id": "S0533",
   "title": "Magmar Team Rocket Returns #44/109 Reverse Holo",
   "description": "Magmar from Team Rocket Returns, #44/109 (Reverse Holo). A Pokémon card sold by DaBirddy, with real photos of the exact item. Ships tracked from Maryland, USA.",
