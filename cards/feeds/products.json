@@ -5673,6 +5673,20 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/424298bf-e679-48ca-9396-09e578e4e52e.jpg"
   },
   {
+   "id": "f86e6373-600f-4199-914d-121c0085e9ec",
+   "stock": "D0007",
+   "title": "Gyarados",
+   "set": "TCG Classic: Blastoise Deck",
+   "number": "7",
+   "variant": null,
+   "category": "single",
+   "price": 16,
+   "quantity": 1,
+   "url": "https://dabirddy.com/cards/c/gyarados-tcg-classic-blastoise-deck-7-f86e6373/",
+   "buy": "https://dabirddy.com/cards/#f86e6373-600f-4199-914d-121c0085e9ec",
+   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8d1a7fb6-4b45-4929-94f1-e0c745ce5a94.jpg"
+  },
+  {
    "id": "96891683-597f-44dd-af62-617f99621342",
    "stock": "D0006",
    "title": "Nincada",
