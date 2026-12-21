@@ -927,20 +927,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/81a5d1c2-92ae-4c27-9ee4-d955c0eb3afa.jpg"
   },
   {
-   "id": "159571b6-f3ab-41d3-88a2-ed1d041c9fb2",
-   "stock": "S0488",
-   "title": "Unown",
-   "set": "Unseen Forces",
-   "number": "V/28",
-   "variant": "Holo",
-   "category": "single",
-   "price": 37.89,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/unown-unseen-forces-v-28-holo-159571b6/",
-   "buy": "https://dabirddy.com/cards/#159571b6-f3ab-41d3-88a2-ed1d041c9fb2",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1c934f0a-8344-49aa-96c1-b0d5c3fa3bc1.jpg"
-  },
-  {
    "id": "b47af653-b4c5-416f-963f-efcd48747ad3",
    "stock": "S0487",
    "title": "Xatu",
@@ -995,20 +981,6 @@
    "url": "https://dabirddy.com/cards/c/chinchou-legend-maker-50-92-reverse-holo-8b32cd89/",
    "buy": "https://dabirddy.com/cards/#8b32cd89-9682-4765-886a-18ce27ca86d1",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/eb0d6b0f-3e2d-4914-8344-9d22e45bcecc.jpg"
-  },
-  {
-   "id": "aa4e415a-f508-4868-b8b4-66bf3c599314",
-   "stock": "S0483",
-   "title": "Minun",
-   "set": "Hidden Legends",
-   "number": "67/101",
-   "variant": null,
-   "category": "single",
-   "price": 33,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/minun-hidden-legends-67-101-aa4e415a/",
-   "buy": "https://dabirddy.com/cards/#aa4e415a-f508-4868-b8b4-66bf3c599314",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e210dfaa-33a0-4eea-856f-201cdafb222e.jpg"
   },
   {
    "id": "e7e742d8-d5cc-4ac8-907a-a53a570f1559",
@@ -1191,20 +1163,6 @@
    "url": "https://dabirddy.com/cards/c/incineroar-sun-and-moon-26-149-holo-e8fb22de/",
    "buy": "https://dabirddy.com/cards/#e8fb22de-c65f-4440-9004-f5ca2945ea03",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c68fa723-6da7-4751-8b1c-523d576c0e01.jpg"
-  },
-  {
-   "id": "427924ef-7901-48c4-807f-cbc189e93d85",
-   "stock": "S0468",
-   "title": "Light Togetic",
-   "set": "Neo Destiny",
-   "number": "15/105",
-   "variant": "Holo",
-   "category": "single",
-   "price": 30,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/light-togetic-neo-destiny-15-105-holo-427924ef/",
-   "buy": "https://dabirddy.com/cards/#427924ef-7901-48c4-807f-cbc189e93d85",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/985a9eee-6132-46ec-b841-11f700984ad7.jpg"
   },
   {
    "id": "80c126c5-2ce8-4309-bf26-4a2217f8a7bf",
@@ -1471,20 +1429,6 @@
    "url": "https://dabirddy.com/cards/c/whitneys-tm-02-vs-108-141-1st-edition-0afa5ccc/",
    "buy": "https://dabirddy.com/cards/#0afa5ccc-c929-4ab5-860d-030a7b00af34",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9f3f3e6c-35cf-44fb-b045-0a45f0e36bd9.jpg"
-  },
-  {
-   "id": "9ca5f979-65bf-49cb-92bb-f472332c5f6b",
-   "stock": "S0444",
-   "title": "Makuhita",
-   "set": "Ruby & Sapphire",
-   "number": "58/109",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 9,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/makuhita-ruby-and-sapphire-58-109-reverse-holo-9ca5f979/",
-   "buy": "https://dabirddy.com/cards/#9ca5f979-65bf-49cb-92bb-f472332c5f6b",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e25a8244-8747-4b1c-9bb2-4c37aff9ce28.jpg"
   },
   {
    "id": "a5545505-c3b6-434a-b048-0a86c47c72c1",
@@ -1893,20 +1837,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2e991385-02ae-4bbd-8f57-f957ddb69736.jpg"
   },
   {
-   "id": "3db2abf1-a72d-4127-9f66-2e1c9f133fda",
-   "stock": "S0411",
-   "title": "Whismur",
-   "set": "Crystal Guardians",
-   "number": "69/100",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 18,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/whismur-crystal-guardians-69-100-reverse-holo-3db2abf1/",
-   "buy": "https://dabirddy.com/cards/#3db2abf1-a72d-4127-9f66-2e1c9f133fda",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/874969ae-776b-4c22-bc01-0834784f81bf.jpg"
-  },
-  {
    "id": "8329d7d7-52a5-4102-babb-a7c990b499a2",
    "stock": "S0410",
    "title": "Turtwig",
@@ -2313,20 +2243,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c7ae77ee-852a-450d-b818-f235186a1aa4.jpg"
   },
   {
-   "id": "34bfe12c-ced9-415b-9e83-7ca8e339d3e2",
-   "stock": "S0375",
-   "title": "Dark Porygon2",
-   "set": "Neo Destiny",
-   "number": "8/105",
-   "variant": "Holo",
-   "category": "single",
-   "price": 72,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/dark-porygon2-neo-destiny-8-105-holo-34bfe12c/",
-   "buy": "https://dabirddy.com/cards/#34bfe12c-ced9-415b-9e83-7ca8e339d3e2",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7d3b999c-f7bf-4622-920a-3bfed99a5c86.jpg"
-  },
-  {
    "id": "4e34339f-3be8-4f40-810d-9b0c3ff7cfaa",
    "stock": "S0374",
    "title": "Dark Typhlosion",
@@ -2607,20 +2523,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ca3eae3f-4a8a-49eb-a0a6-a50b2f3860a6.jpg"
   },
   {
-   "id": "da6a70da-c100-49a8-afc7-b78c21b21ccc",
-   "stock": "S0352",
-   "title": "Koga",
-   "set": "Gym Challenge",
-   "number": "19/132",
-   "variant": "Holo",
-   "category": "single",
-   "price": 39,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/koga-gym-challenge-19-132-holo-da6a70da/",
-   "buy": "https://dabirddy.com/cards/#da6a70da-c100-49a8-afc7-b78c21b21ccc",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d8324ea6-779c-42d6-9084-309d6396e262.jpg"
-  },
-  {
    "id": "976105fd-4aa9-43f5-93a6-4196e659619d",
    "stock": "S0351",
    "title": "Erika's Vileplume",
@@ -2661,20 +2563,6 @@
    "url": "https://dabirddy.com/cards/c/erika-gym-heroes-16-132-holo-27c020fc/",
    "buy": "https://dabirddy.com/cards/#27c020fc-f0e4-46a0-b6f3-0f32cb88dab1",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b8c19806-a030-4872-b5de-e8bc9f983c5a.jpg"
-  },
-  {
-   "id": "33ae5c4c-2d89-4c53-a74a-466cbc760931",
-   "stock": "S0348",
-   "title": "Blaine",
-   "set": "Gym Challenge",
-   "number": "17/132",
-   "variant": null,
-   "category": "single",
-   "price": 36,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/blaine-gym-challenge-17-132-33ae5c4c/",
-   "buy": "https://dabirddy.com/cards/#33ae5c4c-2d89-4c53-a74a-466cbc760931",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3aabebab-6a48-4332-a339-dde339714d60.jpg"
   },
   {
    "id": "d8dcca49-8ff7-477d-b175-c85232f6adcc",
@@ -2745,20 +2633,6 @@
    "url": "https://dabirddy.com/cards/c/brocks-rhyhorn-gym-heroes-22-132-a278d099/",
    "buy": "https://dabirddy.com/cards/#a278d099-daf5-4b30-9bd0-d0172378c80e",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/93bd1a08-d63f-4ae9-8e74-a4362b76e99e.jpg"
-  },
-  {
-   "id": "ce2d3bf0-790a-4b33-996e-223b6665987a",
-   "stock": "S0340",
-   "title": "Blaine's Ninetales",
-   "set": "Gym Challenge",
-   "number": "21/132",
-   "variant": "Holo",
-   "category": "single",
-   "price": 22.22,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/blaines-ninetales-gym-challenge-21-132-holo-ce2d3bf0/",
-   "buy": "https://dabirddy.com/cards/#ce2d3bf0-790a-4b33-996e-223b6665987a",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/44bf871e-59e4-47fb-863a-a44668b103a9.jpg"
   },
   {
    "id": "2c5001b1-5ebb-4bce-be57-ce4371d40788",
@@ -2873,34 +2747,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fbdf1184-61ae-469d-98bb-192cafebd42d.jpg"
   },
   {
-   "id": "e7f4b2e6-7f6f-4571-b9bb-38a4d082350b",
-   "stock": "S0331",
-   "title": "Misty",
-   "set": "Gym Heroes",
-   "number": "18/132",
-   "variant": "Holo",
-   "category": "single",
-   "price": 77,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/misty-gym-heroes-18-132-holo-e7f4b2e6/",
-   "buy": "https://dabirddy.com/cards/#e7f4b2e6-7f6f-4571-b9bb-38a4d082350b",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3d5bdc36-04dc-4a24-b44b-c7315d179b12.jpg"
-  },
-  {
-   "id": "bd565d74-5c57-4269-998b-fe9e2b21d70e",
-   "stock": "S0330",
-   "title": "Giovanni's Persian",
-   "set": "Gym Challenge",
-   "number": "8/132",
-   "variant": "Holo",
-   "category": "single",
-   "price": 40,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/giovannis-persian-gym-challenge-8-132-holo-bd565d74/",
-   "buy": "https://dabirddy.com/cards/#bd565d74-5c57-4269-998b-fe9e2b21d70e",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4e358196-7521-443e-ab37-a6f6405dd312.jpg"
-  },
-  {
    "id": "a5bba778-9b8c-40fc-9cb5-8c38578c8900",
    "stock": "S0329",
    "title": "Rocket's Scyther",
@@ -2929,20 +2775,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dc386096-f053-4bac-9e09-460b06e94c99.jpg"
   },
   {
-   "id": "db0fca1f-d8c2-4059-bd48-438332f06de6",
-   "stock": "S0327",
-   "title": "Giovanni's Persian",
-   "set": "Gym Challenge",
-   "number": "8/132",
-   "variant": "Holo",
-   "category": "single",
-   "price": 66,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/giovannis-persian-gym-challenge-8-132-holo-db0fca1f/",
-   "buy": "https://dabirddy.com/cards/#db0fca1f-d8c2-4059-bd48-438332f06de6",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0e3d81d9-beda-4002-9522-35ff5e67c1d8.jpg"
-  },
-  {
    "id": "329ae019-da81-4708-8c8a-16f11af805c3",
    "stock": "S0326",
    "title": "Brock's Rhydon",
@@ -2955,20 +2787,6 @@
    "url": "https://dabirddy.com/cards/c/brocks-rhydon-gym-heroes-2-132-holo-329ae019/",
    "buy": "https://dabirddy.com/cards/#329ae019-da81-4708-8c8a-16f11af805c3",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/65e019e0-d866-4f38-96fd-1ae82893f20c.jpg"
-  },
-  {
-   "id": "f293449f-8954-47b9-adec-235d05253c75",
-   "stock": "S0325",
-   "title": "Brock's Rhydon",
-   "set": "Gym Heroes",
-   "number": "2/132",
-   "variant": "Holo",
-   "category": "single",
-   "price": 30,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/brocks-rhydon-gym-heroes-2-132-holo-f293449f/",
-   "buy": "https://dabirddy.com/cards/#f293449f-8954-47b9-adec-235d05253c75",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/edd88ba1-ce08-4c83-8ba0-47a14a5f2204.jpg"
   },
   {
    "id": "a082b3a1-bedf-48b5-9e12-36190253258a",
@@ -3193,20 +3011,6 @@
    "url": "https://dabirddy.com/cards/c/m-charizard-ex-evolutions-101-108-holo-e5a13b46/",
    "buy": "https://dabirddy.com/cards/#e5a13b46-a2cf-41d9-b229-b62f15d97f84",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c8399687-8577-4dee-8be3-df60fb59fc14.jpg"
-  },
-  {
-   "id": "d0fb84c2-ded9-45a6-a234-bf8fa2948fac",
-   "stock": "S0306",
-   "title": "Ghetsis",
-   "set": "Plasma Freeze",
-   "number": "115/116",
-   "variant": "Holo",
-   "category": "single",
-   "price": 63,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/ghetsis-plasma-freeze-115-116-holo-d0fb84c2/",
-   "buy": "https://dabirddy.com/cards/#d0fb84c2-ded9-45a6-a234-bf8fa2948fac",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/42eb320e-0ad6-4dfc-9933-0582bf8c7e89.jpg"
   },
   {
    "id": "34e8403e-7173-491e-9cb6-93c0151c62b2",
@@ -3867,20 +3671,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9f9d1483-9f46-4bbc-b647-dad8436f99b7.jpg"
   },
   {
-   "id": "871a33c5-689c-4607-9fb4-86bfec205390",
-   "stock": "S0244",
-   "title": "Electabuzz ex",
-   "set": "Ruby & Sapphire",
-   "number": "97/109",
-   "variant": "Holo",
-   "category": "single",
-   "price": 84,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/electabuzz-ex-ruby-and-sapphire-97-109-holo-871a33c5/",
-   "buy": "https://dabirddy.com/cards/#871a33c5-689c-4607-9fb4-86bfec205390",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ae1d2c42-f0a5-4567-bf9a-b1a1c3ce6d2b.jpg"
-  },
-  {
    "id": "8b244b66-b130-4aa5-88f3-377a1b41d374",
    "stock": "S0243",
    "title": "Togetic δ",
@@ -3907,20 +3697,6 @@
    "url": "https://dabirddy.com/cards/c/mareep-delta-dragon-frontiers-54-101-reverse-holo-fb8bd196/",
    "buy": "https://dabirddy.com/cards/#fb8bd196-2638-48e5-98bf-34a27b10c92f",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4a53c7d7-b766-4cc2-8c8e-58b1815bae8f.jpg"
-  },
-  {
-   "id": "43bb85a7-cb5e-4c4a-b523-bc6781382fb9",
-   "stock": "S0241",
-   "title": "Staryu",
-   "set": "Deoxys",
-   "number": "77/107",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 30,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/staryu-deoxys-77-107-reverse-holo-43bb85a7/",
-   "buy": "https://dabirddy.com/cards/#43bb85a7-cb5e-4c4a-b523-bc6781382fb9",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82c617bb-6cff-4f22-9930-e2ada449ed2a.jpg"
   },
   {
    "id": "bd8c5361-2e6f-4580-8519-a819af2a5c0d",
@@ -4203,20 +3979,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2b7eb429-058a-4bd7-94f9-fe95263edcb2.jpg"
   },
   {
-   "id": "4d10d12d-3d45-402a-ac4e-69b66d8d66d0",
-   "stock": "S0218",
-   "title": "Lanturn",
-   "set": "Power Keepers",
-   "number": "15/108",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 25,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/lanturn-power-keepers-15-108-reverse-holo-4d10d12d/",
-   "buy": "https://dabirddy.com/cards/#4d10d12d-3d45-402a-ac4e-69b66d8d66d0",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/89e771df-a535-47b8-93b5-98d56357a2a6.jpg"
-  },
-  {
    "id": "61b5c685-2ef9-4005-adfe-9b46cea66e62",
    "stock": "S0217",
    "title": "Vaporeon",
@@ -4313,20 +4075,6 @@
    "url": "https://dabirddy.com/cards/c/mudkip-crystal-guardians-57-100-reverse-holo-5fc34e1e/",
    "buy": "https://dabirddy.com/cards/#5fc34e1e-88d0-42a1-81aa-07ad8fd1cf41",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/09bd5ec3-ec1f-40e0-8c6e-e24129287472.jpg"
-  },
-  {
-   "id": "1ad9911c-9be4-453a-8a9d-1a4529395a35",
-   "stock": "S0207",
-   "title": "Chimchar",
-   "set": "Diamond & Pearl",
-   "number": "76/130",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 6,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/chimchar-diamond-and-pearl-76-130-reverse-holo-1ad9911c/",
-   "buy": "https://dabirddy.com/cards/#1ad9911c-9be4-453a-8a9d-1a4529395a35",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/32dfb4d4-4453-4d20-bfd5-1049b18c4a0d.jpg"
   },
   {
    "id": "fb0d928e-855c-48f2-becc-83687cc0bbc0",
@@ -4565,20 +4313,6 @@
    "url": "https://dabirddy.com/cards/c/moltres-supreme-victors-149-147-holo-0b8e11ae/",
    "buy": "https://dabirddy.com/cards/#0b8e11ae-238c-4fbd-95b7-07c8dc5b0d24",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3ad00f77-09e4-413c-b040-4724e4a28e50.jpg"
-  },
-  {
-   "id": "b04aee54-4f37-4f40-a556-fc537b68cb01",
-   "stock": "S0185",
-   "title": "Espeon δ",
-   "set": "Delta Species",
-   "number": "4/113",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 190,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/espeon-delta-delta-species-4-113-reverse-holo-b04aee54/",
-   "buy": "https://dabirddy.com/cards/#b04aee54-4f37-4f40-a556-fc537b68cb01",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7c20b0d0-8486-4733-9e07-d792db0d7562.jpg"
   },
   {
    "id": "35723ab4-9ea9-4a03-b23f-33d10bff3f62",
@@ -5043,48 +4777,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b4612f13-9e9a-49ea-93a2-fa9f8b268254.jpg"
   },
   {
-   "id": "ae5fa5d8-ed55-4d15-8d4e-e8dfaaad1798",
-   "stock": "S0139",
-   "title": "Shining Raichu",
-   "set": "Neo Destiny",
-   "number": "111",
-   "variant": null,
-   "category": "single",
-   "price": 345,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/shining-raichu-neo-destiny-111-ae5fa5d8/",
-   "buy": "https://dabirddy.com/cards/#ae5fa5d8-ed55-4d15-8d4e-e8dfaaad1798",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7a61e950-e784-4feb-9e51-1a5f1c4a7276.jpg"
-  },
-  {
-   "id": "aee94deb-c0a8-4657-a128-3530056c501c",
-   "stock": "S0135",
-   "title": "Sabrina’s Gengar Japanese",
-   "set": "Gym 2",
-   "number": "094",
-   "variant": null,
-   "category": "single",
-   "price": 355,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/sabrinas-gengar-japanese-gym-2-094-aee94deb/",
-   "buy": "https://dabirddy.com/cards/#aee94deb-c0a8-4657-a128-3530056c501c",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b81e74f2-6b68-4f5f-9a1a-b430095b34ff.jpg"
-  },
-  {
-   "id": "70eba48e-04cc-4492-a55d-a02d27fd9b8d",
-   "stock": "S0134",
-   "title": "Pokemon Houndoom Holo Neo 3 229 Japanese SWIRL💫",
-   "set": null,
-   "number": "229",
-   "variant": null,
-   "category": "single",
-   "price": 215,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/pokemon-houndoom-holo-neo-3-229-japanese-swirl-229-70eba48e/",
-   "buy": "https://dabirddy.com/cards/#70eba48e-04cc-4492-a55d-a02d27fd9b8d",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3c723963-1029-4e42-92d5-509193fbb9a7.jpg"
-  },
-  {
    "id": "6f8cde38-a328-4a86-88d4-0cabf6f8b7db",
    "stock": "S0133",
    "title": "2000 POKEMON JAPANESE PROMO TRAINER MAGAZINE #208 STEELIX-HOLO",
@@ -5125,20 +4817,6 @@
    "url": "https://dabirddy.com/cards/c/mudkip-ruby-and-sapphire-60-109-reverse-holo-f2bf6143/",
    "buy": "https://dabirddy.com/cards/#f2bf6143-9f08-4356-9845-1692b007d61c",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0f8e034e-c002-49a4-af6c-a47ec93cf0ad.jpg"
-  },
-  {
-   "id": "7edbea28-73e0-46af-bfd7-fb23fa47df40",
-   "stock": "S0130",
-   "title": "Charmander",
-   "set": "Crystal Guardians",
-   "number": "48/100",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 71,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/charmander-crystal-guardians-48-100-reverse-holo-7edbea28/",
-   "buy": "https://dabirddy.com/cards/#7edbea28-73e0-46af-bfd7-fb23fa47df40",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1610213e-0754-485c-8f6e-9af65b507917.jpg"
   },
   {
    "id": "335c5267-c415-488f-9f8f-5449906ea99c",
@@ -5223,34 +4901,6 @@
    "url": "https://dabirddy.com/cards/c/deoxys-delta-holon-phantoms-4-110-44ed5bb0/",
    "buy": "https://dabirddy.com/cards/#44ed5bb0-208e-4201-b22e-e23cc97852c5",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f9296427-73b5-4e74-a704-8ea2214a61f7.jpg"
-  },
-  {
-   "id": "cc70dd1e-fa98-4c84-ab4b-f90e91f51d58",
-   "stock": "S0119",
-   "title": "Groudon ex",
-   "set": "Crystal Guardians",
-   "number": "93",
-   "variant": null,
-   "category": "single",
-   "price": 180,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/groudon-ex-crystal-guardians-93-cc70dd1e/",
-   "buy": "https://dabirddy.com/cards/#cc70dd1e-fa98-4c84-ab4b-f90e91f51d58",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7f9495fb-361b-4ab6-929b-b24256faec91.jpg"
-  },
-  {
-   "id": "dbae20d1-6f01-4da2-9681-e41619ee5d80",
-   "stock": "S0117",
-   "title": "Mew",
-   "set": "Secret Wonders",
-   "number": "15/132",
-   "variant": null,
-   "category": "single",
-   "price": 555,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/mew-secret-wonders-15-132-dbae20d1/",
-   "buy": "https://dabirddy.com/cards/#dbae20d1-6f01-4da2-9681-e41619ee5d80",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2aed2d0-c06e-4171-8f86-3f425b94b3a2.jpg"
   },
   {
    "id": "d2a2a4c4-f83b-485f-b69d-be45ebcd2d19",
@@ -5379,20 +5029,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/64d949ec-b5e5-4838-bec2-3c1783f31b24.jpg"
   },
   {
-   "id": "0fb3de2e-9890-4dd9-920b-aba7305e9d53",
-   "stock": "S0098",
-   "title": "Quagsire",
-   "set": "Team Rocket Returns",
-   "number": "26",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 277,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/quagsire-team-rocket-returns-26-reverse-holo-0fb3de2e/",
-   "buy": "https://dabirddy.com/cards/#0fb3de2e-9890-4dd9-920b-aba7305e9d53",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3fdfd91e-2f72-44a4-a05f-ea1d79b8ce07.jpg"
-  },
-  {
    "id": "3b6924a9-c619-41b0-85a8-260e95c7e3ba",
    "stock": "S0096",
    "title": "Togetic",
@@ -5505,20 +5141,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/eddd8d45-6265-4fd2-b696-a391a6f8579b.jpg"
   },
   {
-   "id": "0e010054-b55e-48b1-bf99-34ea7e6f8b2f",
-   "stock": "S0085",
-   "title": "Gengar",
-   "set": "Fossil",
-   "number": "5",
-   "variant": null,
-   "category": "single",
-   "price": 170,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/gengar-fossil-5-0e010054/",
-   "buy": "https://dabirddy.com/cards/#0e010054-b55e-48b1-bf99-34ea7e6f8b2f",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/da8c866b-96e9-42be-93ac-96eecfe68673.jpg"
-  },
-  {
    "id": "900d343a-3663-43d3-a0b0-7789bf37f4f2",
    "stock": "S0084",
    "title": "Blastoise",
@@ -5559,20 +5181,6 @@
    "url": "https://dabirddy.com/cards/c/meowth-nintendo-black-star-promos-013-b43b7ee2/",
    "buy": "https://dabirddy.com/cards/#b43b7ee2-65c4-4565-9f6a-238692b43523",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/87fbbbce-8672-4065-b375-0c1587e6aab4.jpg"
-  },
-  {
-   "id": "08c507fa-ddd2-44b9-bf65-a6f71391e8de",
-   "stock": "S0080",
-   "title": "Zapdos",
-   "set": "Base Set",
-   "number": "16/102",
-   "variant": null,
-   "category": "single",
-   "price": 94,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/zapdos-base-set-16-102-08c507fa/",
-   "buy": "https://dabirddy.com/cards/#08c507fa-ddd2-44b9-bf65-a6f71391e8de",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1f2a3675-8698-4a20-ad0d-16cf6d91c6ab.jpg"
   },
   {
    "id": "fc88b8eb-f2bc-49d7-b438-ce46635f8d51",
@@ -5715,62 +5323,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/95c6a9c6-7920-4bda-8ed4-e60a636b1416.jpg"
   },
   {
-   "id": "cb04267d-1d25-463e-abfc-3ca1c067459c",
-   "stock": "S0066",
-   "title": "Carvanha",
-   "set": "Delta Species",
-   "number": "5",
-   "variant": null,
-   "category": "single",
-   "price": 33,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/carvanha-delta-species-5-cb04267d/",
-   "buy": "https://dabirddy.com/cards/#cb04267d-1d25-463e-abfc-3ca1c067459c",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bcab29d6-abd5-4ad8-a847-53dc89a68d87.jpg"
-  },
-  {
-   "id": "36bad87e-f5b6-48ba-a53c-247b6faad2d6",
-   "stock": "S0063",
-   "title": "Pidgeotto δ",
-   "set": "Holon Phantoms",
-   "number": "49/110",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 120,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/pidgeotto-delta-holon-phantoms-49-110-reverse-holo-36bad87e/",
-   "buy": "https://dabirddy.com/cards/#36bad87e-f5b6-48ba-a53c-247b6faad2d6",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b2042ad1-e879-48c0-a12f-7997b199654a.jpg"
-  },
-  {
-   "id": "761ae2ab-65ca-4a69-a6f0-eef90041b311",
-   "stock": "S0062",
-   "title": "Poliwrath",
-   "set": "Expedition Base Set",
-   "number": "24/102",
-   "variant": null,
-   "category": "single",
-   "price": 111,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/poliwrath-expedition-base-set-24-102-761ae2ab/",
-   "buy": "https://dabirddy.com/cards/#761ae2ab-65ca-4a69-a6f0-eef90041b311",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/051c687f-dc69-4149-9c7d-ee89632eabc1.jpg"
-  },
-  {
-   "id": "e942c778-4ab8-4dbb-a64f-e80a23d46f0d",
-   "stock": "S0061",
-   "title": "Ditto",
-   "set": "Delta Species",
-   "number": "35/113",
-   "variant": null,
-   "category": "single",
-   "price": 90,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/ditto-delta-species-35-113-e942c778/",
-   "buy": "https://dabirddy.com/cards/#e942c778-4ab8-4dbb-a64f-e80a23d46f0d",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9190b410-0ada-4f01-8d94-922e9743e12f.jpg"
-  },
-  {
    "id": "68fd8c6d-5468-488e-9872-ce3170d94cc9",
    "stock": "S0060",
    "title": "Ditto",
@@ -5799,34 +5351,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c95f3e61-9c26-44b0-bd27-97b5d30f1486.jpg"
   },
   {
-   "id": "60c88dc2-1db7-4579-a45d-b7293330eff9",
-   "stock": "S0058",
-   "title": "Blastoise",
-   "set": "Base Set",
-   "number": "2/102",
-   "variant": null,
-   "category": "single",
-   "price": 130,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/blastoise-base-set-2-102-60c88dc2/",
-   "buy": "https://dabirddy.com/cards/#60c88dc2-1db7-4579-a45d-b7293330eff9",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/09a0629c-c4db-4d34-ba8a-5236762eff8d.jpg"
-  },
-  {
-   "id": "073ed660-87b8-4c72-a3cc-90f70164fedf",
-   "stock": "S0057",
-   "title": "Clefairy",
-   "set": "Base Set",
-   "number": "5/102",
-   "variant": null,
-   "category": "single",
-   "price": 14,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/clefairy-base-set-5-102-073ed660/",
-   "buy": "https://dabirddy.com/cards/#073ed660-87b8-4c72-a3cc-90f70164fedf",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/64673267-8b3a-487f-b4f5-bb2b1d6a45c7.jpg"
-  },
-  {
    "id": "0b5f0504-8ece-431c-a759-042d711964d1",
    "stock": "S0055",
    "title": "Mid-Autum Festival Light Up Frame",
@@ -5853,20 +5377,6 @@
    "url": "https://dabirddy.com/cards/c/pokedex-storage-071ff46e/",
    "buy": "https://dabirddy.com/cards/#071ff46e-b7f2-456c-bfe4-bc4d575ac936",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f45a4c31-fa50-40eb-a6e9-0fb4266eb7ed.jpg"
-  },
-  {
-   "id": "6cb2e5ad-0c55-4be5-a392-6072bd31a13e",
-   "stock": "D0012",
-   "title": "PSA Slab Guards - Multi Pack",
-   "set": null,
-   "number": null,
-   "variant": null,
-   "category": "sealed",
-   "price": 13,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/psa-slab-guards-multi-pack-6cb2e5ad/",
-   "buy": "https://dabirddy.com/cards/#6cb2e5ad-0c55-4be5-a392-6072bd31a13e",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f6554065-7c92-40c8-a57e-14302d983db8.jpg"
   },
   {
    "id": "766db0cd-f3e1-481d-86c6-be0fa09c288c",
@@ -5925,34 +5435,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/65e30cbd-a7ee-4124-a277-47ebe84fa056.jpg"
   },
   {
-   "id": "348d18e1-0080-4678-85c1-8add81973261",
-   "stock": "S0043",
-   "title": "Snorlax",
-   "set": "Delta Species",
-   "number": "10/101",
-   "variant": null,
-   "category": "single",
-   "price": 222,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/snorlax-delta-species-10-101-348d18e1/",
-   "buy": "https://dabirddy.com/cards/#348d18e1-0080-4678-85c1-8add81973261",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/69bfb2cc-04a9-4a3b-a90f-f285ee66c015.jpg"
-  },
-  {
-   "id": "730a06e9-3f2b-4fc0-88c1-e9d91de43ceb",
-   "stock": "S0042",
-   "title": "Snorlax",
-   "set": "Supreme Victors",
-   "number": "81/111",
-   "variant": null,
-   "category": "single",
-   "price": 45,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/snorlax-supreme-victors-81-111-730a06e9/",
-   "buy": "https://dabirddy.com/cards/#730a06e9-3f2b-4fc0-88c1-e9d91de43ceb",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e537d13f-620f-4b93-99cb-76f8a587c19e.jpg"
-  },
-  {
    "id": "e53f3c5b-f9bf-4abe-b67f-d54576d36cda",
    "stock": "S0037",
    "title": "Flareon",
@@ -5993,48 +5475,6 @@
    "url": "https://dabirddy.com/cards/c/kabutops-neo-discovery-25-a6ad7995/",
    "buy": "https://dabirddy.com/cards/#a6ad7995-89e2-4ea9-83c5-937dc5f1f8ae",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/424298bf-e679-48ca-9396-09e578e4e52e.jpg"
-  },
-  {
-   "id": "f86e6373-600f-4199-914d-121c0085e9ec",
-   "stock": "D0007",
-   "title": "Gyarados",
-   "set": "TCG Classic: Blastoise Deck",
-   "number": "7",
-   "variant": null,
-   "category": "single",
-   "price": 16,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/gyarados-tcg-classic-blastoise-deck-7-f86e6373/",
-   "buy": "https://dabirddy.com/cards/#f86e6373-600f-4199-914d-121c0085e9ec",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8d1a7fb6-4b45-4929-94f1-e0c745ce5a94.jpg"
-  },
-  {
-   "id": "96891683-597f-44dd-af62-617f99621342",
-   "stock": "D0006",
-   "title": "Nincada",
-   "set": "Deoxys",
-   "number": "67",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 20,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/nincada-deoxys-67-reverse-holo-96891683/",
-   "buy": "https://dabirddy.com/cards/#96891683-597f-44dd-af62-617f99621342",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a5a0cd5b-231b-4500-bd4d-e950ba3aedd0.jpg"
-  },
-  {
-   "id": "950dfa16-e568-4e10-a0d4-a9e6453738ef",
-   "stock": "D0005",
-   "title": "Lombre",
-   "set": "Deoxys",
-   "number": "33",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 25,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/lombre-deoxys-33-reverse-holo-950dfa16/",
-   "buy": "https://dabirddy.com/cards/#950dfa16-e568-4e10-a0d4-a9e6453738ef",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3fd0a2fb-dd69-4961-b60c-e67b28d501eb.jpg"
   },
   {
    "id": "3f8d161f-c7d3-467c-a546-989be8b3c8d7",
