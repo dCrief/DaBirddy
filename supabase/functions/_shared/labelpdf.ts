@@ -199,15 +199,16 @@ export async function combinedPdf(kind: LabelKind, id: string): Promise<{ ok: tr
  * Every package with a label made that isn't marked shipped in the ledger yet, oldest first:
  * website orders (paid, label bought), Whatnot orders sold outside a show (label made by
  * Whatnot) and eBay sales (newest label made for the sale). Log-a-deal labels with no eBay
- * order have no Shipped button, so they aren't included.
+ * order have no Shipped button, so they aren't included. Nor are packages taken off To ship with
+ * Remove (removed_at, ledger migration 20261221220000).
  */
 export async function currentPackages(): Promise<{ kind: LabelKind; id: string; at: string }[]> {
   const since = new Date(Date.now() - 90 * 86400e3).toISOString();
   const [shop, wn, ebay] = await Promise.all([
-    db.from('shop_orders').select('id, paid_at, created_at').eq('status', 'paid').not('tracking_number', 'is', null),
-    db.from('whatnot_orders').select('order_id, ordered_at, label_path, label_url').eq('in_show', false).is('shipped_at', null)
+    db.from('shop_orders').select('id, paid_at, created_at').eq('status', 'paid').is('removed_at', null).not('tracking_number', 'is', null),
+    db.from('whatnot_orders').select('order_id, ordered_at, label_path, label_url').eq('in_show', false).is('shipped_at', null).is('removed_at', null)
       .not('status', 'in', '(failed,cancelled,canceled,refunded)'),
-    db.from('ebay_orders').select('order_id, ordered_at, ledger_entry_id, ebay_status').is('shipped_at', null)
+    db.from('ebay_orders').select('order_id, ordered_at, ledger_entry_id, ebay_status').is('shipped_at', null).is('removed_at', null)
       .gt('ordered_at', since).not('ledger_entry_id', 'is', null),
   ]);
   for (const r of [shop, wn, ebay]) if (r.error) throw new Error(r.error.message);
