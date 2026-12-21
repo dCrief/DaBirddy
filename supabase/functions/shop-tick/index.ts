@@ -12,8 +12,8 @@
  *   5. Wishlist sale — once per sale per subscriber, when their saved cards are in it.
  *   6. Late-shipping reminder to the partners (not customers) — paid orders not marked
  *      shipped 48 hours after payment, once per order per partner.
- *   7. Not-scanned reminder to the partners — a label made (or order marked shipped) 3 days
- *      ago whose tracking still shows no movement, once per shipment (see stuck.ts).
+ *   7. Not-scanned reminder to the partners — a package label made (or order marked shipped) 3 days
+ *      ago whose tracking still shows no movement, once per shipment (see stuck.ts). Envelopes are skipped.
  *
  * Every send is claimed first (a shop_email_log row or an order timestamp), so a slow or
  * overlapping run never emails anyone twice. Deploy with --no-verify-jwt.
