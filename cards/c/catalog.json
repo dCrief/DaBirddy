@@ -664,9 +664,9 @@
   },
   "08c507fa-ddd2-44b9-bf65-a6f71391e8de": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "zapdos-base-set-16-102-08c507fa",
-   "hash": "190kcin",
+   "hash": "17z95q0",
    "card": {
     "id": "08c507fa-ddd2-44b9-bf65-a6f71391e8de",
     "stock": "S0080",
@@ -676,7 +676,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 9900,
+    "price": 9400,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -1317,9 +1317,9 @@
   },
   "0e010054-b55e-48b1-bf99-34ea7e6f8b2f": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "gengar-fossil-5-0e010054",
-   "hash": "1mse9tq",
+   "hash": "dzj3vz",
    "card": {
     "id": "0e010054-b55e-48b1-bf99-34ea7e6f8b2f",
     "stock": "S0085",
@@ -1329,7 +1329,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 17700,
+    "price": 17000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -1819,9 +1819,9 @@
   },
   "1107cbb0-dc4d-47a9-8389-2c5765fb38bc": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "jirachi-ex-crystal-guardians-94-1107cbb0",
-   "hash": "1ibg8pw",
+   "hash": "13qoouq",
    "card": {
     "id": "1107cbb0-dc4d-47a9-8389-2c5765fb38bc",
     "stock": "S0108",
@@ -1831,7 +1831,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 22200,
+    "price": 21500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -3121,9 +3121,9 @@
   },
   "2261ae29-ebb8-4cf0-a220-69dda6f51007": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "voltorb-legend-maker-68-92-reverse-holo-2261ae29",
-   "hash": "kme0kh",
+   "hash": "1pp24zd",
    "card": {
     "id": "2261ae29-ebb8-4cf0-a220-69dda6f51007",
     "stock": "S0495",
@@ -3133,7 +3133,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 5500,
+    "price": 22200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -4618,9 +4618,9 @@
   },
   "31d27341-3e8f-47bd-9584-628032dde0c9": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "dragonite-fossil-4-62-31d27341",
-   "hash": "qqbjjz",
+   "hash": "by5w9q",
    "card": {
     "id": "31d27341-3e8f-47bd-9584-628032dde0c9",
     "stock": "S0072",
@@ -4630,7 +4630,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 8000,
+    "price": 7600,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -5216,9 +5216,9 @@
   },
   "36bad87e-f5b6-48ba-a53c-247b6faad2d6": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "pidgeotto-delta-holon-phantoms-49-110-reverse-holo-36bad87e",
-   "hash": "qpmvmn",
+   "hash": "moajdp",
    "card": {
     "id": "36bad87e-f5b6-48ba-a53c-247b6faad2d6",
     "stock": "S0063",
@@ -5228,7 +5228,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 12200,
+    "price": 12000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -5438,9 +5438,9 @@
   },
   "3ac147e4-0bdd-42b6-ab66-ee0d3f1d2c61": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "gengar-fossil-5-1st-edition-3ac147e4",
-   "hash": "1bjdt84",
+   "hash": "xjvyw4",
    "card": {
     "id": "3ac147e4-0bdd-42b6-ab66-ee0d3f1d2c61",
     "stock": "S0073",
@@ -5450,7 +5450,7 @@
     "variant": "1st Edition",
     "category": "single",
     "shipping": "auto",
-    "price": 40000,
+    "price": 39000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -5492,9 +5492,9 @@
   },
   "3b6924a9-c619-41b0-85a8-260e95c7e3ba": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "togetic-team-rocket-returns-14-reverse-holo-3b6924a9",
-   "hash": "4rhnj",
+   "hash": "o7ayfe",
    "card": {
     "id": "3b6924a9-c619-41b0-85a8-260e95c7e3ba",
     "stock": "S0096",
@@ -5504,7 +5504,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 37700,
+    "price": 37000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -6272,9 +6272,9 @@
   },
   "41c1b257-66b0-43e2-be0a-0ca09178b5a7": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "wailmer-legend-maker-69-92-reverse-holo-41c1b257",
-   "hash": "v939bf",
+   "hash": "459aao",
    "card": {
     "id": "41c1b257-66b0-43e2-be0a-0ca09178b5a7",
     "stock": "S0493",
@@ -6284,7 +6284,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 12000,
+    "price": 22200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -6538,9 +6538,9 @@
   },
   "44ed5bb0-208e-4201-b22e-e23cc97852c5": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "deoxys-delta-holon-phantoms-4-110-44ed5bb0",
-   "hash": "135gr8b",
+   "hash": "15iewse",
    "card": {
     "id": "44ed5bb0-208e-4201-b22e-e23cc97852c5",
     "stock": "S0122",
@@ -6550,7 +6550,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 26500,
+    "price": 25500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -6694,9 +6694,9 @@
   },
   "46dbdb5e-e7e1-4a13-9040-268bccfc4bae": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "cyndaquil-unseen-forces-54-115-reverse-holo-46dbdb5e",
-   "hash": "stfbgl",
+   "hash": "1gpbrc2",
    "card": {
     "id": "46dbdb5e-e7e1-4a13-9040-268bccfc4bae",
     "stock": "S0491",
@@ -6706,7 +6706,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 12000,
+    "price": 44400,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -6764,9 +6764,9 @@
   },
   "47000f17-a4f0-4b49-b2ac-0ec9abee3f39": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "dark-arbok-team-rocket-returns-29-reverse-holo-47000f17",
-   "hash": "5yp488",
+   "hash": "1l3kun4",
    "card": {
     "id": "47000f17-a4f0-4b49-b2ac-0ec9abee3f39",
     "stock": "S0101",
@@ -6776,7 +6776,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 18000,
+    "price": 17500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -7690,9 +7690,9 @@
   },
   "54f62d80-142a-42ad-a8c8-7b026edf5406": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "elekid-unseen-forces-23-115-reverse-holo-54f62d80",
-   "hash": "r8t09n",
+   "hash": "wbany9",
    "card": {
     "id": "54f62d80-142a-42ad-a8c8-7b026edf5406",
     "stock": "S0497",
@@ -7702,7 +7702,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 13000,
+    "price": 22200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -7921,9 +7921,9 @@
   },
   "56cdcfc3-26cf-4dc3-833c-e1a544a23542": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "ditto-delta-species-40-113-56cdcfc3",
-   "hash": "18kztq",
+   "hash": "10zk5id",
    "card": {
     "id": "56cdcfc3-26cf-4dc3-833c-e1a544a23542",
     "stock": "S0059",
@@ -7933,7 +7933,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 6500,
+    "price": 6200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -8281,9 +8281,9 @@
   },
   "5d8c7dd8-a9c1-4b3e-8fe8-8b0e992cf36f": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "ditto-delta-species-35-113-5d8c7dd8",
-   "hash": "pgdi7r",
+   "hash": "wuf8aj",
    "card": {
     "id": "5d8c7dd8-a9c1-4b3e-8fe8-8b0e992cf36f",
     "stock": "S0114",
@@ -8293,7 +8293,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 7500,
+    "price": 7100,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -8497,9 +8497,9 @@
   },
   "60c88dc2-1db7-4579-a45d-b7293330eff9": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "blastoise-base-set-2-102-60c88dc2",
-   "hash": "17n0rtd",
+   "hash": "rsozsw",
    "card": {
     "id": "60c88dc2-1db7-4579-a45d-b7293330eff9",
     "stock": "S0058",
@@ -8509,7 +8509,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 13500,
+    "price": 13000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -8627,9 +8627,9 @@
   },
   "61b6ed3e-2712-4995-ab7b-eddd40e3a0e7": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "clefable-unseen-forces-36-115-reverse-holo-61b6ed3e",
-   "hash": "zhsyb2",
+   "hash": "1k8o4a1",
    "card": {
     "id": "61b6ed3e-2712-4995-ab7b-eddd40e3a0e7",
     "stock": "S0494",
@@ -8639,7 +8639,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 8000,
+    "price": 33300,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -8801,9 +8801,9 @@
   },
   "63adbc28-43b8-4cea-9de0-2ca257dd07dc": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "gengar-fossil-5-63adbc28",
-   "hash": "1ho34sj",
+   "hash": "fbl6o2",
    "card": {
     "id": "63adbc28-43b8-4cea-9de0-2ca257dd07dc",
     "stock": "S0068",
@@ -8813,7 +8813,7 @@
     "variant": null,
     "category": "single",
     "shipping": "package",
-    "price": 10000,
+    "price": 9500,
     "quantity": 1,
     "description": "Fossil Gengar Holo",
     "photos": [
@@ -9185,9 +9185,9 @@
   },
   "68fd8c6d-5468-488e-9872-ce3170d94cc9": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "ditto-delta-species-64-113-68fd8c6d",
-   "hash": "1o82tf9",
+   "hash": "2qyj6n",
    "card": {
     "id": "68fd8c6d-5468-488e-9872-ce3170d94cc9",
     "stock": "S0060",
@@ -9197,7 +9197,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 75000,
+    "price": 73000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -9265,9 +9265,9 @@
   },
   "69d609c8-bcd4-4c4f-ac45-44c8e476661c": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "ditto-delta-species-61-115-69d609c8",
-   "hash": "xnochy",
+   "hash": "1hdygpa",
    "card": {
     "id": "69d609c8-bcd4-4c4f-ac45-44c8e476661c",
     "stock": "S0112",
@@ -9277,7 +9277,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 7000,
+    "price": 6700,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -9429,9 +9429,9 @@
   },
   "6b973b4d-82dd-4fee-aa58-ecded2ad0dc1": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "ditto-delta-species-64-113-6b973b4d",
-   "hash": "j78r5a",
+   "hash": "ivzvju",
    "card": {
     "id": "6b973b4d-82dd-4fee-aa58-ecded2ad0dc1",
     "stock": "S0124",
@@ -9441,7 +9441,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 7800,
+    "price": 7400,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -9459,9 +9459,9 @@
   },
   "6ba52a55-f48c-4c7f-99d3-b6d6b655adff": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "dark-dragonair-team-rocket-returns-32-reverse-holo-6ba52a55",
-   "hash": "1c2hlt4",
+   "hash": "axb96d",
    "card": {
     "id": "6ba52a55-f48c-4c7f-99d3-b6d6b655adff",
     "stock": "S0094",
@@ -9471,7 +9471,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 33300,
+    "price": 33000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -9739,9 +9739,9 @@
   },
   "6f8cde38-a328-4a86-88d4-0cabf6f8b7db": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "2000-pokemon-japanese-promo-trainer-magazine-208-steelix-holo-208-6f8cde38",
-   "hash": "1yny5sl",
+   "hash": "13mihpa",
    "card": {
     "id": "6f8cde38-a328-4a86-88d4-0cabf6f8b7db",
     "stock": "S0133",
@@ -9751,7 +9751,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 27500,
+    "price": 27000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -9769,9 +9769,9 @@
   },
   "6fc5d84d-0cde-4d28-86fa-004af741cea4": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "sabrinas-gengar-yamabuki-yamabuki-city-gym-deck-094-6fc5d84d",
-   "hash": "kf8a5q",
+   "hash": "1f9x6of",
    "card": {
     "id": "6fc5d84d-0cde-4d28-86fa-004af741cea4",
     "stock": "S0088",
@@ -9781,7 +9781,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 23000,
+    "price": 22200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -9973,9 +9973,9 @@
   },
   "70eba48e-04cc-4492-a55d-a02d27fd9b8d": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "pokemon-houndoom-holo-neo-3-229-japanese-swirl-229-70eba48e",
-   "hash": "tgt3l",
+   "hash": "11jbu2r",
    "card": {
     "id": "70eba48e-04cc-4492-a55d-a02d27fd9b8d",
     "stock": "S0134",
@@ -9985,7 +9985,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 22200,
+    "price": 21500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -10053,9 +10053,9 @@
   },
   "718259c9-231e-4342-a5ad-975fd9c1f1ca": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "flareon-jungle-3-718259c9",
-   "hash": "aafdnf",
+   "hash": "15r9mgj",
    "card": {
     "id": "718259c9-231e-4342-a5ad-975fd9c1f1ca",
     "stock": "S0070",
@@ -10065,7 +10065,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 7000,
+    "price": 6700,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -10393,9 +10393,9 @@
   },
   "761ae2ab-65ca-4a69-a6f0-eef90041b311": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "poliwrath-expedition-base-set-24-102-761ae2ab",
-   "hash": "1ih5z9f",
+   "hash": "vuw1nz",
    "card": {
     "id": "761ae2ab-65ca-4a69-a6f0-eef90041b311",
     "stock": "S0062",
@@ -10405,7 +10405,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 11500,
+    "price": 11100,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -10955,9 +10955,9 @@
   },
   "7e201423-b931-40d6-8074-39d56b003dac": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "jolteon-jungle-4-1st-edition-7e201423",
-   "hash": "t0l5va",
+   "hash": "1e78mod",
    "card": {
     "id": "7e201423-b931-40d6-8074-39d56b003dac",
     "stock": "S0089",
@@ -10967,7 +10967,7 @@
     "variant": "1st Edition",
     "category": "single",
     "shipping": "auto",
-    "price": 24000,
+    "price": 23000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -11133,9 +11133,9 @@
   },
   "7edbea28-73e0-46af-bfd7-fb23fa47df40": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "charmander-crystal-guardians-48-100-reverse-holo-7edbea28",
-   "hash": "fqf199",
+   "hash": "200ea9",
    "card": {
     "id": "7edbea28-73e0-46af-bfd7-fb23fa47df40",
     "stock": "S0130",
@@ -11145,7 +11145,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 7500,
+    "price": 7100,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -11489,9 +11489,9 @@
   },
   "848595ff-15d2-4a40-81bc-b94736b474c3": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "togepi-team-rocket-returns-50-reverse-holo-848595ff",
-   "hash": "176823z",
+   "hash": "a647qf",
    "card": {
     "id": "848595ff-15d2-4a40-81bc-b94736b474c3",
     "stock": "S0095",
@@ -11501,7 +11501,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 28800,
+    "price": 28000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -12586,9 +12586,9 @@
   },
   "8f9948ec-27b5-4311-b6ae-98dd02f74e4a": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "charizard-ex-flashfire-100-8f9948ec",
-   "hash": "1otilu5",
+   "hash": "1hclcam",
    "card": {
     "id": "8f9948ec-27b5-4311-b6ae-98dd02f74e4a",
     "stock": "S0071",
@@ -12598,7 +12598,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 15500,
+    "price": 15000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -12632,9 +12632,9 @@
   },
   "900d343a-3663-43d3-a0b0-7789bf37f4f2": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "blastoise-base-set-2-102-holo-900d343a",
-   "hash": "1wweov9",
+   "hash": "jy9pnj",
    "card": {
     "id": "900d343a-3663-43d3-a0b0-7789bf37f4f2",
     "stock": "S0084",
@@ -12644,7 +12644,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 11000,
+    "price": 10500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -12766,9 +12766,9 @@
   },
   "93cd97ba-fc85-4c50-8c09-46eddd18cd1f": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "vaporeon-sandstorm-25-100-reverse-holo-93cd97ba",
-   "hash": "1ia80xm",
+   "hash": "9iokc4",
    "card": {
     "id": "93cd97ba-fc85-4c50-8c09-46eddd18cd1f",
     "stock": "S0152",
@@ -12778,7 +12778,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 22200,
+    "price": 21500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -12876,9 +12876,9 @@
   },
   "9595c76b-2985-44c6-be84-ac086c642d62": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "gyarados-base-expansion-130-holofoil-9595c76b",
-   "hash": "izwhbr",
+   "hash": "1v8bb30",
    "card": {
     "id": "9595c76b-2985-44c6-be84-ac086c642d62",
     "stock": "S0083",
@@ -12888,7 +12888,7 @@
     "variant": "Holofoil",
     "category": "single",
     "shipping": "auto",
-    "price": 15500,
+    "price": 15000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -13316,9 +13316,9 @@
   },
   "9ce2ab55-a9f1-4dba-b202-657c4f8e4adc": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "seadra-team-rocket-returns-48-reverse-holo-9ce2ab55",
-   "hash": "1cvf146",
+   "hash": "13ccb6h",
    "card": {
     "id": "9ce2ab55-a9f1-4dba-b202-657c4f8e4adc",
     "stock": "S0103",
@@ -13328,7 +13328,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 5900,
+    "price": 5600,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -14566,9 +14566,9 @@
   },
   "aed1ebbe-2891-431e-a8d8-f204b0b11830": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "wooper-unseen-forces-79-reverse-holo-aed1ebbe",
-   "hash": "15s8cd5",
+   "hash": "14bx6dx",
    "card": {
     "id": "aed1ebbe-2891-431e-a8d8-f204b0b11830",
     "stock": "S0492",
@@ -14578,7 +14578,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 13000,
+    "price": 44400,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -14728,9 +14728,9 @@
   },
   "b038488b-44f3-402e-83b6-3c245836883b": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "typhlosion-neo-genesis-18-111-1st-edition-b038488b",
-   "hash": "plueg5",
+   "hash": "eo4isp",
    "card": {
     "id": "b038488b-44f3-402e-83b6-3c245836883b",
     "stock": "S0123",
@@ -14740,7 +14740,7 @@
     "variant": "1st Edition",
     "category": "single",
     "shipping": "auto",
-    "price": 40000,
+    "price": 39000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -15278,9 +15278,9 @@
   },
   "b43b7ee2-65c4-4565-9f6a-238692b43523": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "meowth-nintendo-black-star-promos-013-b43b7ee2",
-   "hash": "x2wyci",
+   "hash": "mb93q5",
    "card": {
     "id": "b43b7ee2-65c4-4565-9f6a-238692b43523",
     "stock": "S0081",
@@ -15290,7 +15290,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 18800,
+    "price": 18100,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -15386,9 +15386,9 @@
   },
   "b52eaa4a-f694-4ce3-9f91-1f37b24092db": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "venusaur-base-set-15-102-b52eaa4a",
-   "hash": "cly5jp",
+   "hash": "u6nnv4",
    "card": {
     "id": "b52eaa4a-f694-4ce3-9f91-1f37b24092db",
     "stock": "S0069",
@@ -15398,7 +15398,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 9900,
+    "price": 9400,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -16220,9 +16220,9 @@
   },
   "bf7c4f61-94fc-42a4-b4c6-f5c9e569868d": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "swampert-ruby-and-sapphire-13-109-bf7c4f61",
-   "hash": "1v3kq2c",
+   "hash": "1uc8vru",
    "card": {
     "id": "bf7c4f61-94fc-42a4-b4c6-f5c9e569868d",
     "stock": "S0127",
@@ -16232,7 +16232,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 15000,
+    "price": 14500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -16378,9 +16378,9 @@
   },
   "c3fc3680-fee3-44a3-8052-3832ea580636": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "umbreon-call-of-legends-22-95-c3fc3680",
-   "hash": "16phvvl",
+   "hash": "113ug9e",
    "card": {
     "id": "c3fc3680-fee3-44a3-8052-3832ea580636",
     "stock": "S0111",
@@ -16390,7 +16390,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 20000,
+    "price": 19500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -16668,9 +16668,9 @@
   },
   "cc70dd1e-fa98-4c84-ab4b-f90e91f51d58": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "groudon-ex-crystal-guardians-93-cc70dd1e",
-   "hash": "1w758ir",
+   "hash": "1r3vvjf",
    "card": {
     "id": "cc70dd1e-fa98-4c84-ab4b-f90e91f51d58",
     "stock": "S0119",
@@ -16680,7 +16680,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 18800,
+    "price": 18000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -16960,9 +16960,9 @@
   },
   "d00f266a-b32c-4c3a-a990-4da977bc351b": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "jigglypuff-crystal-guardians-53-100-reverse-holo-d00f266a",
-   "hash": "m5slow",
+   "hash": "tofne2",
    "card": {
     "id": "d00f266a-b32c-4c3a-a990-4da977bc351b",
     "stock": "S0480",
@@ -16972,7 +16972,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 5500,
+    "price": 44400,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -17182,9 +17182,9 @@
   },
   "d2a2a4c4-f83b-485f-b69d-be45ebcd2d19": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "ditto-delta-species-35-113-d2a2a4c4",
-   "hash": "igpsah",
+   "hash": "vmwfaw",
    "card": {
     "id": "d2a2a4c4-f83b-485f-b69d-be45ebcd2d19",
     "stock": "S0115",
@@ -17194,7 +17194,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 8000,
+    "price": 7600,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -17732,9 +17732,9 @@
   },
   "d7f1774b-f717-4852-a4a0-425a7f277145": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "meowth-jungle-56-64-d7f1774b",
-   "hash": "1nam0ei",
+   "hash": "1t0wuc8",
    "card": {
     "id": "d7f1774b-f717-4852-a4a0-425a7f277145",
     "stock": "S0077",
@@ -17744,7 +17744,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 6200,
+    "price": 5900,
     "quantity": 1,
     "description": "Fruit Rollup Meowth",
     "photos": [
@@ -19295,9 +19295,9 @@
   },
   "e942c778-4ab8-4dbb-a64f-e80a23d46f0d": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "ditto-delta-species-35-113-e942c778",
-   "hash": "d4ufpi",
+   "hash": "x6sg4l",
    "card": {
     "id": "e942c778-4ab8-4dbb-a64f-e80a23d46f0d",
     "stock": "S0061",
@@ -19307,7 +19307,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 9500,
+    "price": 9000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -19433,9 +19433,9 @@
   },
   "ea154b1c-0ba2-4f5b-b4e6-165b65cf0962": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "muk-ex-dragon-96-ea154b1c",
-   "hash": "10e6zyy",
+   "hash": "1w9xajz",
    "card": {
     "id": "ea154b1c-0ba2-4f5b-b4e6-165b65cf0962",
     "stock": "S0151",
@@ -19445,7 +19445,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 6800,
+    "price": 6500,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -19721,9 +19721,9 @@
   },
   "ef48d844-7026-4d1c-8af6-34cb250b3527": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "entei-neo-genesis-244-ef48d844",
-   "hash": "u9tda8",
+   "hash": "bginpr",
    "card": {
     "id": "ef48d844-7026-4d1c-8af6-34cb250b3527",
     "stock": "S0132",
@@ -19733,7 +19733,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 9500,
+    "price": 9000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -19933,9 +19933,9 @@
   },
   "f2bf6143-9f08-4356-9845-1692b007d61c": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "mudkip-ruby-and-sapphire-60-109-reverse-holo-f2bf6143",
-   "hash": "ynuyzy",
+   "hash": "uqzw8v",
    "card": {
     "id": "f2bf6143-9f08-4356-9845-1692b007d61c",
     "stock": "S0131",
@@ -19945,7 +19945,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 5500,
+    "price": 5200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -20885,9 +20885,9 @@
   },
   "fc88b8eb-f2bc-49d7-b438-ce46635f8d51": {
    "firstSeen": "2026-12-18",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "slug": "meowth-wizards-black-star-promos-10-fc88b8eb",
-   "hash": "1ohmv9x",
+   "hash": "1tbmekq",
    "card": {
     "id": "fc88b8eb-f2bc-49d7-b438-ce46635f8d51",
     "stock": "S0079",
@@ -20897,7 +20897,7 @@
     "variant": null,
     "category": "single",
     "shipping": "auto",
-    "price": 5500,
+    "price": 5200,
     "quantity": 1,
     "description": null,
     "photos": [
