@@ -657,7 +657,7 @@
     ],
     "listedAt": "2026-11-12T03:42:29.628964+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "0757b0b6-489f-45dd-8498-b18f53094a0b": {
    "firstSeen": "2026-12-18",
@@ -816,7 +816,7 @@
     ],
     "listedAt": "2026-11-19T23:45:21.299203+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "0a2d7155-951f-4a5e-a070-31c3b5d06b62": {
    "firstSeen": "2026-12-18",
@@ -1478,7 +1478,7 @@
     ],
     "listedAt": "2026-11-20T00:18:49.655148+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "0e3900c6-d3ad-4a1b-962d-cc8479510de4": {
    "firstSeen": "2026-12-18",
@@ -1866,7 +1866,7 @@
     ],
     "listedAt": "2026-11-25T00:41:39.031332+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "103b83d6-04b3-462b-847a-2693bb5dac06": {
    "firstSeen": "2026-12-18",
@@ -2221,7 +2221,7 @@
     ],
     "listedAt": "2026-12-15T01:44:01.630175+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "16052c9f-59ca-4dfe-943c-e17a0eb18937": {
    "firstSeen": "2026-12-18",
@@ -2902,7 +2902,7 @@
     ],
     "listedAt": "2026-12-04T02:08:11.80623+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "1c8a747e-9a75-4b09-9e15-c16ddeb71610": {
    "firstSeen": "2026-12-18",
@@ -5352,7 +5352,7 @@
     ],
     "listedAt": "2026-12-05T01:22:29.461929+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "342f8a27-4205-40b6-9ecb-2f1b22a0c1ee": {
    "firstSeen": "2026-12-18",
@@ -5437,7 +5437,7 @@
     ],
     "listedAt": "2026-11-02T19:21:30.396613+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "34bfe12c-ced9-415b-9e83-7ca8e339d3e2": {
    "firstSeen": "2026-12-18",
@@ -5488,7 +5488,7 @@
     ],
     "listedAt": "2026-12-05T02:09:01.440952+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "34e8403e-7173-491e-9cb6-93c0151c62b2": {
    "firstSeen": "2026-12-18",
@@ -5703,7 +5703,7 @@
     ],
     "listedAt": "2026-11-12T03:57:26.162404+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "37bb1509-a280-4056-b181-efacdb9cc510": {
    "firstSeen": "2026-12-18",
@@ -6296,7 +6296,7 @@
     ],
     "listedAt": "2026-12-12T00:57:31.527947+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "3e409fa2-7745-4628-97d2-061c594448a2": {
    "firstSeen": "2026-12-18",
@@ -6906,7 +6906,7 @@
     ],
     "listedAt": "2026-12-14T21:55:01.945485+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "42e19f7e-abda-4479-84ec-19935d4ba810": {
    "firstSeen": "2026-12-18",
@@ -7007,7 +7007,7 @@
     ],
     "listedAt": "2026-12-04T15:39:37.296782+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "4484f95b-4984-4966-9cad-857026a2feaf": {
    "firstSeen": "2026-12-18",
@@ -7892,7 +7892,7 @@
     ],
     "listedAt": "2026-12-04T12:59:18.212051+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "4da0e50e-cd15-400d-8969-8c2be0007fbc": {
    "firstSeen": "2026-12-18",
@@ -9148,7 +9148,7 @@
     ],
     "listedAt": "2026-11-12T03:46:25.018451+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "618a3615-ebb6-424f-9a47-ebf987f926c3": {
    "firstSeen": "2026-12-18",
@@ -10269,7 +10269,7 @@
     ],
     "listedAt": "2026-11-07T15:34:01.893531+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "6cf41484-be17-4fc4-b6ce-4d2d25aa61d4": {
    "firstSeen": "2026-12-21",
@@ -10832,7 +10832,7 @@
     ],
     "listedAt": "2026-11-25T21:56:57.075479+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "711a4fa7-4b3b-4bd8-a2be-3d56d75b4359": {
    "firstSeen": "2026-12-18",
@@ -11067,7 +11067,7 @@
     ],
     "listedAt": "2026-11-02T19:19:15.035749+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "735df027-d41d-44ce-ad07-6a01f864bde6": {
    "firstSeen": "2026-12-18",
@@ -11262,7 +11262,7 @@
     ],
     "listedAt": "2026-11-12T03:55:36.683595+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "7665c291-c8eb-4d92-b82e-eb46a87c6fca": {
    "firstSeen": "2026-12-18",
@@ -11999,7 +11999,7 @@
     ],
     "listedAt": "2026-11-25T21:29:41.916202+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "7f8a2cc8-7075-4b23-89de-740ff300212e": {
    "firstSeen": "2026-12-18",
@@ -12642,7 +12642,7 @@
     ],
     "listedAt": "2026-12-04T15:57:33.274876+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "871b1330-7fc1-42ee-a6ec-6eda00d529fb": {
    "firstSeen": "2026-12-18",
@@ -13002,6 +13002,72 @@
      }
     ],
     "listedAt": "2026-12-21T06:25:25.595029+00:00"
+   }
+  },
+  "89a4dd2a-ef1d-4855-bfcb-9a013611329c": {
+   "firstSeen": "2026-12-22",
+   "updated": "2026-12-22",
+   "slug": "gym-hero-lot-89a4dd2a",
+   "hash": "13rdfxs",
+   "card": {
+    "id": "89a4dd2a-ef1d-4855-bfcb-9a013611329c",
+    "stock": "S0562",
+    "title": "gym hero lot",
+    "set": null,
+    "number": null,
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 6000,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b634c9cc-b691-40e5-8969-0120a627cced_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b634c9cc-b691-40e5-8969-0120a627cced.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/54b8aaa8-1649-400d-9c7e-f1dd0e59e026_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/54b8aaa8-1649-400d-9c7e-f1dd0e59e026.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0ed16dd1-be32-4d4e-b9f8-141067b81c89_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0ed16dd1-be32-4d4e-b9f8-141067b81c89.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/290325e1-223f-4d19-a0f7-bcbbd89679d3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/290325e1-223f-4d19-a0f7-bcbbd89679d3.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b777485-4650-4757-828a-7dd7f6e082ec_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b777485-4650-4757-828a-7dd7f6e082ec.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ac804c26-7cc8-443f-a04c-d676f02aa730_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ac804c26-7cc8-443f-a04c-d676f02aa730.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0351e134-8344-40ef-8e74-d90d4ac3f2c9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0351e134-8344-40ef-8e74-d90d4ac3f2c9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6b5f3611-249f-47e5-b68a-3afb19ebd00b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6b5f3611-249f-47e5-b68a-3afb19ebd00b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f2fff66-cc06-4e4d-bee2-1784497a6d5c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f2fff66-cc06-4e4d-bee2-1784497a6d5c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ec5c9978-e328-424c-a1db-9cf4a6808a8f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ec5c9978-e328-424c-a1db-9cf4a6808a8f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/440d81bb-2191-422e-bcc9-5982202d0f32_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/440d81bb-2191-422e-bcc9-5982202d0f32.jpg"
+     }
+    ],
+    "listedAt": "2026-12-22T02:19:46.789693+00:00"
    }
   },
   "8b244b66-b130-4aa5-88f3-377a1b41d374": {
@@ -13772,7 +13838,7 @@
     ],
     "listedAt": "2026-11-01T15:42:16.692835+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "9595c76b-2985-44c6-be84-ac086c642d62": {
    "firstSeen": "2026-12-18",
@@ -13879,7 +13945,7 @@
     ],
     "listedAt": "2026-11-01T15:45:06.384943+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "96ad438c-5ec3-4a33-989b-6abf8537ae82": {
    "firstSeen": "2026-12-18",
@@ -14214,7 +14280,7 @@
     ],
     "listedAt": "2026-12-12T03:45:01.897184+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "9ce2ab55-a9f1-4dba-b202-657c4f8e4adc": {
    "firstSeen": "2026-12-18",
@@ -15443,7 +15509,7 @@
     ],
     "listedAt": "2026-12-15T01:21:04.40541+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "ac7589fa-6638-4a54-b040-c79991cf1807": {
    "firstSeen": "2026-12-18",
@@ -15644,7 +15710,7 @@
     ],
     "listedAt": "2026-11-28T03:38:48.42674+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "aeb0d7be-e376-4eec-9c97-556dbe13a00d": {
    "firstSeen": "2026-12-18",
@@ -15787,7 +15853,7 @@
     ],
     "listedAt": "2026-11-25T22:40:08.380773+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "b019d00e-0d4d-4296-bbd4-ade454b8f0d9": {
    "firstSeen": "2026-12-18",
@@ -15946,7 +16012,7 @@
     ],
     "listedAt": "2026-12-02T23:14:40.891763+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "b0995628-e6a4-452b-bd9d-b69eb3f8ee4e": {
    "firstSeen": "2026-12-18",
@@ -16981,7 +17047,7 @@
     ],
     "listedAt": "2026-12-05T00:50:33.172602+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "bd859c8d-67ed-4ff4-be5a-e7cd113f9134": {
    "firstSeen": "2026-12-18",
@@ -17795,7 +17861,8 @@
      }
     ],
     "listedAt": "2026-12-21T06:37:31.80557+00:00"
-   }
+   },
+   "missingSince": "2026-12-22T04:24:07.585Z"
   },
   "ca5c2697-724a-4326-8ec3-0eb3dda919ec": {
    "firstSeen": "2026-12-18",
@@ -17984,7 +18051,7 @@
     ],
     "listedAt": "2026-11-12T04:06:14.313287+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "cc6dafac-ec09-491c-9d31-b5e929fe4226": {
    "firstSeen": "2026-12-18",
@@ -18049,7 +18116,7 @@
     ],
     "listedAt": "2026-11-25T19:29:17.666899+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "ce061169-0e49-4c7e-893d-4e4230a4f753": {
    "firstSeen": "2026-12-18",
@@ -18118,7 +18185,7 @@
     ],
     "listedAt": "2026-12-05T01:09:33.885435+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "ce6b7e33-8a12-4b68-a10a-7eeb3f77b92e": {
    "firstSeen": "2026-12-18",
@@ -18571,7 +18638,7 @@
     ],
     "listedAt": "2026-12-04T22:25:44.055786+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "d197742f-ebf1-4f88-9b01-2284606b577c": {
    "firstSeen": "2026-12-18",
@@ -19461,7 +19528,7 @@
     ],
     "listedAt": "2026-12-05T01:27:43.560017+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "db0fca1f-d8c2-4059-bd48-438332f06de6": {
    "firstSeen": "2026-12-18",
@@ -19512,7 +19579,7 @@
     ],
     "listedAt": "2026-12-05T00:44:24.550004+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "db13eee5-5d32-4927-9421-3ca26b782fa4": {
    "firstSeen": "2026-12-18",
@@ -19689,7 +19756,7 @@
     ],
     "listedAt": "2026-11-25T19:25:04.793651+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "dbaf3df5-c269-4580-9780-b6f7fa7f7ea6": {
    "firstSeen": "2026-12-18",
@@ -20768,7 +20835,7 @@
     ],
     "listedAt": "2026-12-05T00:54:24.932628+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "e84c708b-fb97-4f5f-acde-b56e2fc304d7": {
    "firstSeen": "2026-12-18",
@@ -20979,7 +21046,7 @@
     ],
     "listedAt": "2026-11-12T03:51:09.814548+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "e9ba1ab9-4bcc-4911-b974-c661dc80f9a1": {
    "firstSeen": "2026-12-18",
@@ -21588,7 +21655,7 @@
     ],
     "listedAt": "2026-12-05T00:41:08.067486+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "f2bf6143-9f08-4356-9845-1692b007d61c": {
    "firstSeen": "2026-12-18",
@@ -22394,7 +22461,7 @@
     ],
     "listedAt": "2026-11-01T15:47:52.444314+00:00"
    },
-   "missingSince": "2026-12-21T23:44:20.951Z"
+   "soldAt": "2026-12-22"
   },
   "f90290ff-e522-49ec-903d-19d461ad40d9": {
    "firstSeen": "2026-12-18",
