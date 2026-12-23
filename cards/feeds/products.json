@@ -3069,20 +3069,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a8a0a698-d0e6-4fba-bff8-34c929ca6dc4.jpg"
   },
   {
-   "id": "79ac35fc-3c4e-4744-9c75-c41d7196c8c8",
-   "stock": "S0294",
-   "title": "Brock's Steelix",
-   "set": "VS",
-   "number": "084/141",
-   "variant": "1st Edition",
-   "category": "single",
-   "price": 248,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/brocks-steelix-vs-084-141-1st-edition-79ac35fc/",
-   "buy": "https://dabirddy.com/cards/#79ac35fc-3c4e-4744-9c75-c41d7196c8c8",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/61c52764-a665-46c3-9490-7422e1610bd3.jpg"
-  },
-  {
    "id": "b10bf512-0e25-43af-be7b-53e3e29a6216",
    "stock": "S0293",
    "title": "Lugia",
@@ -3113,14 +3099,14 @@
   {
    "id": "db6127d8-e10d-4fe8-9b6e-aea22f249a84",
    "stock": "S0290",
-   "title": "Celebi",
+   "title": "Celebi DOUBLE HOLO ERROR",
    "set": "Neo Revelation",
    "number": "3",
    "variant": "Holo",
    "category": "single",
    "price": 1500,
    "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/celebi-neo-revelation-3-holo-db6127d8/",
+   "url": "https://dabirddy.com/cards/c/celebi-double-holo-error-neo-revelation-3-holo-db6127d8/",
    "buy": "https://dabirddy.com/cards/#db6127d8-e10d-4fe8-9b6e-aea22f249a84",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/082df023-82d5-4e57-85db-4066662dbaef.jpg"
   },

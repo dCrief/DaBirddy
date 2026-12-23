@@ -11779,7 +11779,8 @@
      }
     ],
     "listedAt": "2026-12-04T21:18:35.508758+00:00"
-   }
+   },
+   "missingSince": "2026-12-23T23:52:24.405Z"
   },
   "7a790e68-bf9f-4cbc-91a4-dd60638632b1": {
    "firstSeen": "2026-12-18",
@@ -19687,12 +19688,12 @@
   "db6127d8-e10d-4fe8-9b6e-aea22f249a84": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
-   "slug": "celebi-neo-revelation-3-holo-db6127d8",
-   "hash": "e9ml81",
+   "slug": "celebi-double-holo-error-neo-revelation-3-holo-db6127d8",
+   "hash": "19jwmbf",
    "card": {
     "id": "db6127d8-e10d-4fe8-9b6e-aea22f249a84",
     "stock": "S0290",
-    "title": "Celebi",
+    "title": "Celebi DOUBLE HOLO ERROR",
     "set": "Neo Revelation",
     "number": "3",
     "variant": "Holo",
@@ -19744,6 +19745,10 @@
    "moved": [
     {
      "slug": "celebi-neo-revelation-3-64-holo-db6127d8",
+     "until": "2027-03-23"
+    },
+    {
+     "slug": "celebi-neo-revelation-3-holo-db6127d8",
      "until": "2027-03-23"
     }
    ]
