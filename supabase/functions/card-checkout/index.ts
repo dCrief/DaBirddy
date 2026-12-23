@@ -154,7 +154,8 @@ Deno.serve(async (req) => {
     // Combined with an earlier order: no shipping charge, and it goes out as a package.
     if (combine) Object.assign(ship, { cents: 0, method: 'package' as const, free: true });
 
-    // Coupons come off the cards at their listed price only, never off an accepted or countered offer.
+    // Coupons come off the cards at their listed price only, never off an accepted or countered offer
+    // and never on top of a flash sale price.
     let discount = 0;
     let limited = false;
     if (couponCode) {
@@ -167,10 +168,13 @@ Deno.serve(async (req) => {
         const { data: used } = await db.rpc('shop_coupon_uses', { p_code: c.code });
         if ((used ?? 0) >= c.max_uses) return json(req, { error: 'That coupon has been used up.', badCoupon: true }, 409);
       }
-      const eligible = items.filter((it) => !offerPrice.has(it.listing_id)).reduce((n, it) => n + it.price_cents * it.qty, 0);
-      if (!eligible) return json(req, { error: 'Coupons can’t be used on accepted offers.', badCoupon: true }, 409);
+      const eligible = items.filter((it) => !offerPrice.has(it.listing_id) && !it.sale).reduce((n, it) => n + it.price_cents * it.qty, 0);
+      if (!eligible) {
+        const onSaleOnly = items.some((it) => it.sale);
+        return json(req, { error: onSaleOnly ? 'Coupons can’t be used on flash sale cards.' : 'Coupons can’t be used on accepted offers.', badCoupon: true }, 409);
+      }
       if (c.min_subtotal_cents && eligible < c.min_subtotal_cents) {
-        return json(req, { error: `${c.code} needs $${(c.min_subtotal_cents / 100).toFixed(2).replace(/\.00$/, '')} of cards (not counting offer cards).`, badCoupon: true }, 409);
+        return json(req, { error: `${c.code} needs $${(c.min_subtotal_cents / 100).toFixed(2).replace(/\.00$/, '')} of cards (not counting sale or offer cards).`, badCoupon: true }, 409);
       }
       discount = c.amount_off_cents
         ? Math.min(c.amount_off_cents, eligible)
