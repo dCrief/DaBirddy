@@ -109,7 +109,7 @@
 <g:title>Charizard Base Set #4/102 Holo</g:title>
 <g:description>Charizard from Base Set, #4/102 (Holo). A Pokémon card sold by DaBirddy, with real photos of the exact item. Ships tracked from Maryland, USA.</g:description>
 <g:link>https://dabirddy.com/cards/c/charizard-base-set-4-102-holo-04806dbd/</g:link>
-<g:image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2228cc27-4978-4282-9091-3278b6aaa954.jpg</g:image_link>
+<g:image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2228cc27-4978-4282-9091-3278b6aaa954_o.jpg</g:image_link>
 <g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fbb04915-1305-4dbb-bade-03823f48488f.jpg</g:additional_image_link>
 <g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/587d1ee9-3f3e-4017-92da-d09cf0a80971.jpg</g:additional_image_link>
 <g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5e384064-5d5c-4e09-8449-0406a3024b3c.jpg</g:additional_image_link>
@@ -1260,31 +1260,6 @@
 <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles &gt; Collectible Trading Cards</g:google_product_category>
 <g:product_type>Pokémon cards &gt; Singles &gt; Deoxys</g:product_type>
 <g:shipping><g:country>US</g:country><g:price>8.00 USD</g:price></g:shipping>
-</item>
-<item>
-<g:id>S0518</g:id>
-<g:title>Hariyama Delta Species #44/113 Reverse Holo</g:title>
-<g:description>Hariyama from Delta Species, #44/113 (Reverse Holo). A Pokémon card sold by DaBirddy, with real photos of the exact item. Ships tracked from Maryland, USA.</g:description>
-<g:link>https://dabirddy.com/cards/c/hariyama-delta-species-44-113-reverse-holo-1658c990/</g:link>
-<g:image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a5d195e7-8afd-4aac-bb12-c50c07e4e37b.jpg</g:image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/238d333b-8de6-49ca-b4d9-0a213b44c237.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7482fab3-4128-40f2-a0ef-197c75845f3e.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cffd0adf-411e-4228-884b-e535e6f2e983.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/78313892-74a0-4909-bb33-ab1691fe0482.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a1b5c5a6-1e42-4baf-87e5-a519393c0530.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5a598911-a2d9-43bb-b24d-e031f64cd123.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d6614952-2a5a-4b3d-a3af-411b835b0f8d.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/eea78a7f-6003-4667-9c16-5b1d73467696.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dff9ab9e-a614-4408-9235-1c71a1d8aadc.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/85608f15-8b5e-4a38-8a24-f9256a00220b.jpg</g:additional_image_link>
-<g:availability>in_stock</g:availability>
-<g:price>13.00 USD</g:price>
-<g:condition>used</g:condition>
-<g:brand>Pokémon</g:brand>
-<g:identifier_exists>no</g:identifier_exists>
-<g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles &gt; Collectible Trading Cards</g:google_product_category>
-<g:product_type>Pokémon cards &gt; Singles &gt; Delta Species</g:product_type>
-<g:shipping><g:country>US</g:country><g:price>1.50 USD</g:price></g:shipping>
 </item>
 <item>
 <g:id>S0517</g:id>
@@ -2646,28 +2621,6 @@
 <g:identifier_exists>no</g:identifier_exists>
 <g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles &gt; Collectible Trading Cards</g:google_product_category>
 <g:product_type>Pokémon cards &gt; Singles &gt; VS</g:product_type>
-<g:shipping><g:country>US</g:country><g:price>1.50 USD</g:price></g:shipping>
-</item>
-<item>
-<g:id>S0443</g:id>
-<g:title>Fearow Sandstorm #37/100 Reverse Holo</g:title>
-<g:description>Fearow from Sandstorm, #37/100 (Reverse Holo). A Pokémon card sold by DaBirddy, with real photos of the exact item. Ships tracked from Maryland, USA.</g:description>
-<g:link>https://dabirddy.com/cards/c/fearow-sandstorm-37-100-reverse-holo-a5545505/</g:link>
-<g:image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bf75248b-4268-4a63-aa7f-4fa45bf627b7.jpg</g:image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/abfa9d79-4c9b-4c54-9fac-9ca564956227.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3f24cfa3-b321-49f2-9f3d-e3e0d5d1643b.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1171a78e-23fd-415e-8858-75af2240ef5b.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/edf0be98-8352-4f9b-860f-776bd6c4def1.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ae26f375-90ee-4c18-8158-32548925f74d.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b3b2f426-011a-4d82-ba95-68f53d6b33c9.jpg</g:additional_image_link>
-<g:additional_image_link>https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/252e6aa2-0607-48e8-bacb-adcd8e07ba08.jpg</g:additional_image_link>
-<g:availability>in_stock</g:availability>
-<g:price>10.00 USD</g:price>
-<g:condition>used</g:condition>
-<g:brand>Pokémon</g:brand>
-<g:identifier_exists>no</g:identifier_exists>
-<g:google_product_category>Arts &amp; Entertainment &gt; Hobbies &amp; Creative Arts &gt; Collectibles &gt; Collectible Trading Cards</g:google_product_category>
-<g:product_type>Pokémon cards &gt; Singles &gt; Sandstorm</g:product_type>
 <g:shipping><g:country>US</g:country><g:price>1.50 USD</g:price></g:shipping>
 </item>
 <item>

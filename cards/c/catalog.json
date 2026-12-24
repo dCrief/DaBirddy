@@ -448,7 +448,7 @@
    "firstSeen": "2026-12-24",
    "updated": "2026-12-24",
    "slug": "charizard-base-set-4-102-holo-04806dbd",
-   "hash": "okoa0g",
+   "hash": "syfm6u",
    "card": {
     "id": "04806dbd-6b70-468b-a963-a78e77f3e00c",
     "stock": "S0574",
@@ -463,8 +463,8 @@
     "description": null,
     "photos": [
      {
-      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2228cc27-4978-4282-9091-3278b6aaa954_m.jpg",
-      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2228cc27-4978-4282-9091-3278b6aaa954.jpg"
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2228cc27-4978-4282-9091-3278b6aaa954_o_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2228cc27-4978-4282-9091-3278b6aaa954_o.jpg"
      },
      {
       "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fbb04915-1305-4dbb-bade-03823f48488f_m.jpg",
@@ -2577,7 +2577,8 @@
      }
     ],
     "listedAt": "2026-12-16T06:10:40.98582+00:00"
-   }
+   },
+   "missingSince": "2026-12-24T23:48:42.057Z"
   },
   "16c5e956-88df-4e29-9185-c5df5d730750": {
    "firstSeen": "2026-12-18",
@@ -15986,7 +15987,8 @@
      }
     ],
     "listedAt": "2026-12-12T03:32:51.131489+00:00"
-   }
+   },
+   "missingSince": "2026-12-24T23:48:42.057Z"
   },
   "a5bba778-9b8c-40fc-9cb5-8c38578c8900": {
    "firstSeen": "2026-12-18",
@@ -20947,7 +20949,7 @@
     ],
     "listedAt": "2026-11-01T15:24:32.047634+00:00"
    },
-   "missingSince": "2026-12-24T19:41:33.377Z"
+   "soldAt": "2026-12-24"
   },
   "dbf9551c-ab1a-4b58-aeeb-f4bcaf82b1e3": {
    "firstSeen": "2026-12-18",

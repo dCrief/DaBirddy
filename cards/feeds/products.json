@@ -70,7 +70,7 @@
    "quantity": 1,
    "url": "https://dabirddy.com/cards/c/charizard-base-set-4-102-holo-04806dbd/",
    "buy": "https://dabirddy.com/cards/#04806dbd-6b70-468b-a963-a78e77f3e00c",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2228cc27-4978-4282-9091-3278b6aaa954.jpg"
+   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2228cc27-4978-4282-9091-3278b6aaa954_o.jpg"
   },
   {
    "id": "27f6fb40-d8ae-4635-be3f-8b48f6eb8f72",
@@ -743,20 +743,6 @@
    "url": "https://dabirddy.com/cards/c/master-ball-deoxys-88-reverse-holo-5443f074/",
    "buy": "https://dabirddy.com/cards/#5443f074-f7ff-4913-a5cb-0aff2858bff9",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fd5580d6-cb08-488f-8368-1584fcf5e07e.jpg"
-  },
-  {
-   "id": "1658c990-e3be-40ab-803c-3822e717283b",
-   "stock": "S0518",
-   "title": "Hariyama",
-   "set": "Delta Species",
-   "number": "44/113",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 13,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/hariyama-delta-species-44-113-reverse-holo-1658c990/",
-   "buy": "https://dabirddy.com/cards/#1658c990-e3be-40ab-803c-3822e717283b",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a5d195e7-8afd-4aac-bb12-c50c07e4e37b.jpg"
   },
   {
    "id": "6d8d1aeb-cbcc-4877-95dd-754fabf894ed",
@@ -1583,20 +1569,6 @@
    "url": "https://dabirddy.com/cards/c/whitneys-tm-02-vs-108-141-1st-edition-0afa5ccc/",
    "buy": "https://dabirddy.com/cards/#0afa5ccc-c929-4ab5-860d-030a7b00af34",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9f3f3e6c-35cf-44fb-b045-0a45f0e36bd9.jpg"
-  },
-  {
-   "id": "a5545505-c3b6-434a-b048-0a86c47c72c1",
-   "stock": "S0443",
-   "title": "Fearow",
-   "set": "Sandstorm",
-   "number": "37/100",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 10,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/fearow-sandstorm-37-100-reverse-holo-a5545505/",
-   "buy": "https://dabirddy.com/cards/#a5545505-c3b6-434a-b048-0a86c47c72c1",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bf75248b-4268-4a63-aa7f-4fa45bf627b7.jpg"
   },
   {
    "id": "75a7cf53-47ad-456d-b1de-1382c4bd5459",
