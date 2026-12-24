@@ -2607,20 +2607,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d723d6d2-3e00-45ed-85e2-b98494a8f1d8.jpg"
   },
   {
-   "id": "84a6e8ae-3cde-4961-b9bb-193f9924b0c3",
-   "stock": "S0337",
-   "title": "Brock's Rhydon",
-   "set": "Gym Heroes",
-   "number": "2/132",
-   "variant": "1st Edition",
-   "category": "single",
-   "price": 110,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/brocks-rhydon-gym-heroes-2-132-1st-edition-84a6e8ae/",
-   "buy": "https://dabirddy.com/cards/#84a6e8ae-3cde-4961-b9bb-193f9924b0c3",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8607630c-aae6-4fbe-8c7a-e1055c6cc2d9.jpg"
-  },
-  {
    "id": "e42c241e-36e3-4730-8f96-5ac7f6e2964a",
    "stock": "S0336",
    "title": "Brock's Rhydon",
@@ -3263,20 +3249,6 @@
    "url": "https://dabirddy.com/cards/c/brocks-rhydon-gym-heroes-2-132-holo-2e2ec32f/",
    "buy": "https://dabirddy.com/cards/#2e2ec32f-299d-43b9-9791-69f12d9ec2de",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/96907c96-4aa6-423f-ad9d-31782091fb75.jpg"
-  },
-  {
-   "id": "3e409fa2-7745-4628-97d2-061c594448a2",
-   "stock": "S0275",
-   "title": "Rocket's Scyther",
-   "set": "Gym Heroes",
-   "number": "13/132",
-   "variant": "Holo",
-   "category": "single",
-   "price": 89,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/rockets-scyther-gym-heroes-13-132-holo-3e409fa2/",
-   "buy": "https://dabirddy.com/cards/#3e409fa2-7745-4628-97d2-061c594448a2",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d929f8ac-bc65-4d2f-97e1-3d8aea08c694.jpg"
   },
   {
    "id": "94248ddd-e068-4717-a52a-9ab65c95deb7",
