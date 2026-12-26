@@ -86,7 +86,7 @@ const orderLink = (o: OrderForMail) => (o.stripe_session_id ? `${SITE}/order.htm
 const itemsText = (o: OrderForMail) => o.items.map((it) => (it.qty > 1 ? `${it.qty} × ${it.title}` : it.title)).join(', ');
 
 export async function shipped(o: OrderForMail) {
-  const usps = o.tracking_number && /^\d{20,22}$/.test(o.tracking_number) ? `https://tools.usps.com/go/TrackConfirmAction?tLabels=${o.tracking_number}` : null;
+  const usps = o.method !== 'envelope' && o.tracking_number && /^\d{20,22}$/.test(o.tracking_number) ? `https://tools.usps.com/go/TrackConfirmAction?tLabels=${o.tracking_number}` : null;
   const html = page(`Your order is on its way, ${firstName(o.buyer_name)}!`,
     para(`We just shipped order <b>${esc(o.order_number)}</b>: ${esc(itemsText(o))}.`) +
     para(o.method === 'envelope' ? 'It’s coming in a protected, tracked envelope. Most arrive in 3–7 business days.' : 'It’s coming by USPS Ground Advantage. Most arrive in 2–6 business days.') +

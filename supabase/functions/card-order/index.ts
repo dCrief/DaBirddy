@@ -11,6 +11,7 @@
 
 import { corsHeaders, json } from '../_shared/shop.ts';
 import { db } from '../_shared/cards.ts';
+import { isTcgNumber, letterTracking } from '../_shared/postage.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders(req) });
@@ -29,10 +30,21 @@ Deno.serve(async (req) => {
   }
   if (!o) return json(req, { error: 'Not found' }, 404);
 
-  // Envelope tracking lives with TCG Tracking; ask it for the latest scan.
+  // Envelope tracking: EasyPost for letters since 2026-12-26, TCG Tracking for older envelopes.
   let progress: { status: string; events: { date: string; description: string }[] } | null = null;
+  let envelopeUrl: string | null = null;
   const key = Deno.env.get('TCGTRACKING_API_KEY'), shipper = Deno.env.get('TCGTRACKING_SHIPPER_NUMBER');
-  if (o.method === 'envelope' && o.tracking_number && o.shipped_at && key && shipper) {
+  if (o.method === 'envelope' && o.tracking_number && o.shipped_at && !isTcgNumber(o.tracking_number)) {
+    try {
+      const t = await letterTracking(o.tracking_number);
+      if (t) {
+        envelopeUrl = t.public_url;
+        progress = { status: t.status, events: t.events.slice(0, 8).map((e) => ({ date: e.at, description: [e.text, e.where].filter(Boolean).join(' · ') })) };
+      }
+    } catch {
+      // Tracking is a nice-to-have on this page.
+    }
+  } else if (o.method === 'envelope' && o.tracking_number && o.shipped_at && key && shipper) {
     try {
       const r = await fetch(`https://tcgtracking.com/api/v1/orders/track?order_number=${encodeURIComponent(o.order_number)}`, {
         headers: { 'X-Shipper-Number': shipper, 'X-API-Key': key },
@@ -63,7 +75,7 @@ Deno.serve(async (req) => {
     tracking: o.tracking_number,
     trackUrl: o.method === 'package' && o.tracking_number
       ? `https://tools.usps.com/go/TrackConfirmAction?tLabels=${encodeURIComponent(o.tracking_number)}`
-      : null,
+      : envelopeUrl,
     shipped: !!o.shipped_at,
     shippedAt: o.shipped_at,
     reviewUrl: o.status === 'shipped' && o.paid_at && o.review_token

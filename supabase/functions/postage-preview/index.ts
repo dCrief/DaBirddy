@@ -6,7 +6,8 @@
  * Body (all optional): { crop?: Box, spot?: Box, oz?: number, fresh?: boolean }
  *   crop/spot override POSTAGE_CROP/POSTAGE_SPOT (fractions of the page from the bottom-left).
  *   fresh buys a new test label instead of reusing the last one.
- * Returns signed links to the sample sticker, the raw EasyPost test label and the TCG label used.
+ * Returns signed links to the sample sticker, the raw EasyPost test label (the whole envelope label since
+ * 2026-12-26) and the TCG label used; with fresh, also the test label's tracking code and tracker page.
  *
  * Needs header x-hub-token matching vault secret shop_sync_token. Deploy with verify_jwt off.
  */
@@ -48,6 +49,8 @@ Deno.serve(async (req) => {
       if (data) postage = new Uint8Array(await data.arrayBuffer());
     }
     let cost_cents: number | null = null;
+    let tracking: string | null = null;
+    let tracker_url: string | null = null;
     if (!postage) {
       const s = await loadSettings();
       const t = row.ship_to;
@@ -61,6 +64,8 @@ Deno.serve(async (req) => {
       });
       postage = p.pdf;
       cost_cents = p.cost_cents;
+      tracking = p.tracking;
+      tracker_url = p.tracker_url ?? null;
       await db.storage.from('shop-labels').upload('previews/easypost-test.pdf', postage, { contentType: 'application/pdf', upsert: true });
     }
 
@@ -70,6 +75,8 @@ Deno.serve(async (req) => {
       ok: true,
       from_label: row.ref,
       cost_cents,
+      tracking,
+      tracker_url,
       sample: await link('previews/postage-preview.pdf'),
       easypost: await link('previews/easypost-test.pdf'),
       tcg: await link(row.label_path),

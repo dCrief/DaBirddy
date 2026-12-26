@@ -43,7 +43,8 @@ export async function sendThanks(orderId: string): Promise<boolean> {
     const total = o.total_cents ?? o.subtotal_cents + o.shipping_cents;
     const coupon = o.subtotal_cents + o.shipping_cents - total;
     const t = o.ship_to as { name: string; line1: string; line2: string | null; city: string; state: string; postal_code: string } | null;
-    const track = o.tracking_number ? trackingUrl(o.tracking_number) : null;
+    // USPS.com can't show an envelope's letter (IMb) number; the order page has its tracking.
+    const track = o.tracking_number && o.method !== 'envelope' ? trackingUrl(o.tracking_number) : null;
 
     const rows = items.map((it) => {
       const meta = [it.set, it.number ? `#${it.number}` : null].filter(Boolean).join(' · ');

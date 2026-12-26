@@ -13,13 +13,12 @@
  * Invites:
  *   { action: 'invite', helper_id }  signed in as a partner, or with { token } from private.label_helper_invites.
  *
- * The label is bought exactly like an envelope label from Log a deal (TCG Tracking + EasyPost postage when
- * envelope postage is on). It's made for the helper's partner; the postage is logged as an expense paid by the
+ * The label is bought exactly like an envelope label from Log a deal (an EasyPost USPS letter label). It's made for the helper's partner; the postage is logged as an expense paid by the
  * payout partner (David's accounts) and charged to the helper's owner_id (null = shared 50/50).
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { db, loadSettings, postageHow, postagePlatform, tcgTrackingLabel, verifyAddress, type Order } from '../_shared/cards.ts';
+import { db, loadSettings, postageHow, postagePlatform, envelopeLabel, verifyAddress, type Order } from '../_shared/cards.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -222,7 +221,7 @@ Deno.serve(async (req) => {
       stripe_fee_cents: null,
       ledger_entry_id: null,
     } satisfies Order;
-    const label = await tcgTrackingLabel(order, s, cards, oz ?? undefined);
+    const label = await envelopeLabel(order, s, cards, oz ?? undefined);
     const cost = label.label_cost_cents ?? s.envelope_cost_cents;
 
     let expense_entry_id: string | null = null;

@@ -1,10 +1,9 @@
 /**
- * USPS letter postage for envelope labels, bought from EasyPost and printed on the TCG Tracking sticker.
+ * USPS letter postage for envelope labels, bought from EasyPost.
  *
- * TCG Tracking makes the tracked label (address + its Intelligent Mail barcode) but sells no postage
- * through its API. EasyPost sells First-Class letter postage on a 6x4 label. We keep TCG Tracking's
- * label (so its scan history keeps working) and draw the postage block from EasyPost's label in the
- * stamp corner, so one sticker carries both.
+ * Since 2026-12-26 EasyPost's own 6x4 letter label (address, postage, Intelligent Mail barcode) is the
+ * whole envelope label (envelopeLabel in cards.ts). Before that the postage block was cropped onto TCG
+ * Tracking's label (stampLabel, still used by the postage-preview function).
  *
  * Env: EASYPOST_API_KEY (live). EASYPOST_TEST_KEY makes free sample labels for previews.
  */
@@ -22,7 +21,7 @@ export const POSTAGE_SPOT: Box = { x: 0.4, y: 0.64, w: 0.59, h: 0.35 };
 /** The letter we mail: a card in a semi-rigid holder in an envelope. EasyPost needs dimensions. */
 const LETTER = { length: 6.5, width: 3.625, height: 0.25 };
 
-export type Postage = { cost_cents: number; tracking: string | null; shipment_id: string; pdf: Uint8Array };
+export type Postage = { cost_cents: number; tracking: string | null; tracker_url?: string | null; shipment_id: string; pdf: Uint8Array };
 
 type Addr = { name: string; street1: string; street2?: string | null; city: string; state: string; zip: string; phone?: string | null };
 
@@ -75,6 +74,7 @@ export async function buyLetterPostage(opts: { to: Addr; from: Addr; oz: number;
   return {
     cost_cents: Math.round(Number(bought.selected_rate?.rate ?? rate.rate) * 100),
     tracking: bought.tracking_code ?? null,
+    tracker_url: bought.tracker?.public_url ?? null,
     shipment_id: shipment.id,
     pdf: new Uint8Array(await r.arrayBuffer()),
   };
@@ -98,4 +98,26 @@ export async function stampLabel(label: Uint8Array, postage: Uint8Array, crop: B
   page.drawRectangle({ x, y, width: w, height: h, color: rgb(1, 1, 1) });
   page.drawPage(block, { x, y, width: w, height: h });
   return await out.save();
+}
+
+/** A TCG Tracking envelope number (like AC121735): envelopes sent before 2026-12-26. */
+export const isTcgNumber = (tn: string) => /^[A-Z]{2}\d{6}$/i.test(tn.trim());
+
+export type LetterTracking = { status: string; public_url: string | null; events: { at: string; text: string; where: string | null }[] };
+
+/**
+ * Tracking for an EasyPost letter, newest scan first. Reads the tracker EasyPost made when the postage was
+ * bought (no new tracker is created, so nothing is charged). Null when EasyPost has no tracker for it.
+ */
+export async function letterTracking(code: string): Promise<LetterTracking | null> {
+  const key = Deno.env.get('EASYPOST_API_KEY');
+  if (!key) return null;
+  const b = await ep(key, `/trackers?tracking_code=${encodeURIComponent(code.trim())}&page_size=1`);
+  const t = (b.trackers ?? [])[0];
+  if (!t) return null;
+  const place = (l: any) => [l?.city, l?.state].filter(Boolean).join(', ') || null;
+  const events = ((t.tracking_details ?? []) as any[])
+    .map((d) => ({ at: String(d.datetime ?? ''), text: String(d.message ?? d.description ?? d.status ?? ''), where: place(d.tracking_location) }))
+    .sort((a, b2) => b2.at.localeCompare(a.at));
+  return { status: String(t.status ?? ''), public_url: t.public_url ?? null, events };
 }
