@@ -173,7 +173,17 @@ export async function tcgTrackingLabel(o: Order, s?: Settings, cards?: number, o
       items: o.items.map((it) => ({ name: it.title.slice(0, 80), quantity: it.qty, price: it.price_cents / 100 })),
     }),
   });
-  const body = await res.json().catch(() => ({}));
+  const text = await res.text();
+  let body: any = {};
+  try {
+    body = JSON.parse(text);
+  } catch {
+    // TCG Tracking's host sometimes puts its "One moment, please..." bot check in front of the API,
+    // which answers 200 with a web page. Say so instead of "no tracking number".
+    if (/<html/i.test(text)) {
+      throw new Error('TCG Tracking’s website answered with its “One moment, please” bot check instead of the API, so no label was made. Try again later, or make this envelope by hand in TCG Tracking.');
+    }
+  }
   if (!res.ok && !(res.status === 500 && body.order_id)) {
     throw new Error(`TCG Tracking: ${body.message ?? res.status}`);
   }
