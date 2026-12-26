@@ -1319,20 +1319,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8f9406e1-959d-499c-aa24-780c2d93d8f4.jpg"
   },
   {
-   "id": "871b1330-7fc1-42ee-a6ec-6eda00d529fb",
-   "stock": "S0461",
-   "title": "Manectric",
-   "set": "Emerald",
-   "number": "7/106",
-   "variant": "Holo",
-   "category": "single",
-   "price": 5.61,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/manectric-emerald-7-106-holo-871b1330/",
-   "buy": "https://dabirddy.com/cards/#871b1330-7fc1-42ee-a6ec-6eda00d529fb",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b102177f-57a0-4e74-bdf8-924420d24a1e.jpg"
-  },
-  {
    "id": "bd859c8d-67ed-4ff4-be5a-e7cd113f9134",
    "stock": "S0460",
    "title": "Balloon Berry",
@@ -1443,20 +1429,6 @@
    "url": "https://dabirddy.com/cards/c/pikachu-emerald-60-106-9089a50a/",
    "buy": "https://dabirddy.com/cards/#9089a50a-cfff-4a54-aa61-b295d5edbed8",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0f21faa1-d214-44b9-8942-9edda76d1911.jpg"
-  },
-  {
-   "id": "912b3595-bbcb-4590-9266-7a0fe3bfe016",
-   "stock": "S0450",
-   "title": "Pikachu",
-   "set": "Emerald",
-   "number": "60/106",
-   "variant": null,
-   "category": "single",
-   "price": 8.81,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/pikachu-emerald-60-106-912b3595/",
-   "buy": "https://dabirddy.com/cards/#912b3595-bbcb-4590-9266-7a0fe3bfe016",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d8b2702a-e46d-491e-96fe-69148b467e08.jpg"
   },
   {
    "id": "31fa2155-7375-4520-9392-03f7d921a3ad",
