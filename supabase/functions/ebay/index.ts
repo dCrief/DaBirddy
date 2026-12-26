@@ -43,6 +43,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { XMLParser } from 'npm:fast-xml-parser@4.5.0';
 import { p256 } from 'npm:@noble/curves@1.4.0/p256';
 import { db, loadSettings } from '../_shared/cards.ts';
+import { isTcgNumber, letterTracking } from '../_shared/postage.ts';
 import { money, notifyLedger } from '../_shared/push.ts';
 import { logRefund, recordReturns, type ReturnLine } from '../_shared/returns.ts';
 
@@ -804,14 +805,16 @@ async function checkRefunds() {
 
 /**
  * The carrier eBay is told for a tracking number. Shippo packages are USPS; a TCG Tracking envelope
- * number (like AB962460) isn't a USPS number, so it goes up as carrier "Other" with the TCG Tracking name.
+ * number (like AB962460) isn't a USPS number, so it goes up as carrier "Other". An EasyPost letter
+ * (envelopes since 2026-12-26) is a USPS letter number. eBay may refuse either (envelope: true), and then
+ * the order is marked shipped without tracking.
  */
-async function carrierFor(tracking: string): Promise<{ code: string; tcg: boolean }> {
+async function carrierFor(tracking: string): Promise<{ code: string; envelope: boolean }> {
   const { data: l } = await db.from('shipping_labels').select('method').eq('tracking_number', tracking)
     .order('created_at', { ascending: false }).limit(1).maybeSingle();
-  if (l?.method === 'envelope') return { code: 'Other', tcg: true };
-  if (l?.method === 'package' || /^9\d{21}$|^9\d{25}$|^(EA|EC|LZ|RR)\d{9}US$/i.test(tracking)) return { code: 'USPS', tcg: false };
-  return { code: 'Other', tcg: false };
+  if (l?.method === 'envelope') return { code: isTcgNumber(tracking) ? 'Other' : 'USPS', envelope: true };
+  if (l?.method === 'package' || /^9\d{21}$|^9\d{25}$|^(EA|EC|LZ|RR)\d{9}US$/i.test(tracking)) return { code: 'USPS', envelope: false };
+  return { code: 'Other', envelope: false };
 }
 
 /**
@@ -850,10 +853,10 @@ async function sendTracking(orderId: string) {
       id = await post({ shippingCarrierCode: carrier.code, trackingNumber: tracking });
     } catch (err) {
       const status = (err as { status?: number }).status ?? 0;
-      if (!carrier.tcg || status < 400 || status >= 500 || status === 429) throw err;
-      // eBay doesn't know TCG Tracking numbers: still mark it shipped so it isn't late.
+      if (!carrier.envelope || status < 400 || status >= 500 || status === 429) throw err;
+      // eBay didn't take the envelope's number: still mark it shipped so it isn't late.
       id = await post({});
-      note = `Marked shipped on eBay without tracking: eBay didn't take the TCG Tracking number (${(err as Error).message.slice(0, 300)})`;
+      note = `Marked shipped on eBay without tracking: eBay didn't take the envelope tracking number (${(err as Error).message.slice(0, 300)})`;
     }
     await save({ ebay_tracking_sent_at: new Date().toISOString(), ebay_tracking_error: note, ebay_fulfillment_id: id, ebay_status: 'FULFILLED' });
     return { ok: true, carrier: carrier.code, note };
@@ -1171,6 +1174,18 @@ async function tradingOrder(orderId: string): Promise<TradingOrder> {
   return { lines, deliveredAt };
 }
 
+/** Delivered, per EasyPost's tracker, for an EasyPost letter (envelopes since 2026-12-26). */
+async function letterDelivered(code: string): Promise<string | null> {
+  const t = await letterTracking(code);
+  if (!t) return null;
+  const hit = t.events.find((e) => /delivered/i.test(e.text) && !/not delivered|undeliverable/i.test(e.text));
+  if (hit) {
+    const at = new Date(hit.at);
+    return Number.isNaN(at.getTime()) ? new Date().toISOString() : at.toISOString();
+  }
+  return t.status === 'delivered' ? new Date().toISOString() : null;
+}
+
 /** Delivered, per TCG Tracking, for an envelope label (by its TCG order number). */
 async function tcgDelivered(ref: string): Promise<string | null> {
   const key = Deno.env.get('TCGTRACKING_API_KEY'), shipper = Deno.env.get('TCGTRACKING_SHIPPER_NUMBER');
@@ -1281,7 +1296,8 @@ async function followUps(a: Account) {
           if (!delivered && r.tracking_number) {
             const { data: l } = await db.from('shipping_labels').select('method, ref').eq('tracking_number', r.tracking_number)
               .order('created_at', { ascending: false }).limit(1).maybeSingle();
-            if (l?.method === 'envelope' && l.ref) delivered = await tcgDelivered(l.ref).catch(() => null);
+            if (l?.method === 'envelope' && !isTcgNumber(r.tracking_number)) delivered = await letterDelivered(r.tracking_number).catch(() => null);
+            else if (l?.method === 'envelope' && l.ref) delivered = await tcgDelivered(l.ref).catch(() => null);
           }
         } catch (err) {
           console.error('ebay delivery check', r.order_id, err);

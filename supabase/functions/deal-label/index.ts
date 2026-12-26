@@ -1,6 +1,6 @@
 /**
  * POST /deal-label — a shipping label for a deal logged in the ledger
- * (Whatnot, eBay, in person...), made with the shop's TCG Tracking (envelope)
+ * (Whatnot, eBay, in person...), made with the shop's EasyPost (envelope: USPS letter)
  * or Shippo (package) account. David's accounts pay the label cost
  * (the payout partner); it is charged to the cards' owners, split by sale price.
  *
@@ -20,7 +20,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { db, defaultTemplate, loadSettings, parcelTemplates, postageHow, postagePlatform, shippoLabel, splitPostage, tcgTrackingLabel, verifyAddress, type Order } from '../_shared/cards.ts';
+import { db, defaultTemplate, loadSettings, parcelTemplates, postageHow, postagePlatform, shippoLabel, splitPostage, envelopeLabel, verifyAddress, type Order } from '../_shared/cards.ts';
 
 const cors = {
   'Access-Control-Allow-Origin': '*',
@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
       stripe_fee_cents: null,
       ledger_entry_id: null,
     } satisfies Order;
-    const label = method === 'envelope' ? await tcgTrackingLabel(order, s, cards, oz) : await shippoLabel(order, s, typeof b.template_id === 'string' ? b.template_id : null);
+    const label = method === 'envelope' ? await envelopeLabel(order, s, cards, oz) : await shippoLabel(order, s, typeof b.template_id === 'string' ? b.template_id : null);
     const cost = label.label_cost_cents ?? (method === 'envelope' ? s.envelope_cost_cents : 0);
 
     // David's accounts pay for the label; the cost goes to the cards' owners, split by sale price.

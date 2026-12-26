@@ -2,9 +2,9 @@
  * Card orders: shipping rule, labels and logging the sale in the partner ledger.
  *
  * Env vars (set as Supabase secrets):
- *   TCGTRACKING_API_KEY, TCGTRACKING_SHIPPER_NUMBER — envelope labels (tcgtracking.com)
+ *   TCGTRACKING_API_KEY, TCGTRACKING_SHIPPER_NUMBER — tracking for envelopes sent before 2026-12-26 (tcgtracking.com)
  *   SHIPPO_API_KEY                                   — package labels (goshippo.com)
- *   EASYPOST_API_KEY (EASYPOST_TEST_KEY for previews) — postage printed on envelope labels (easypost.com)
+ *   EASYPOST_API_KEY (EASYPOST_TEST_KEY for previews) — envelope labels: USPS letter postage (easypost.com)
  *   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY          — provided automatically
  *
  * The return address, default package and shipping prices live in the
@@ -12,7 +12,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { buyLetterPostage, stampLabel, type Postage } from './postage.ts';
+import { buyLetterPostage, type Postage } from './postage.ts';
 
 export const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
@@ -144,77 +144,26 @@ export type LabelResult = {
   label_cost_cents?: number;
   carrier: string;
   postage_oz?: number; // envelope postage bought from EasyPost, at this weight
+  tracking_url?: string; // EasyPost's public tracking page (envelopes)
 };
 
 /**
- * Envelope label from TCG Tracking. Re-sending the same order number returns the existing label.
- * With envelope postage on in settings, USPS letter postage for the order's weight (by card count)
- * is bought from EasyPost and printed in the label's stamp corner; its price is the label cost.
+ * Envelope label: EasyPost's own 6x4 USPS First-Class letter label (address, postage and the Intelligent
+ * Mail barcode USPS scans). Since 2026-12-26 TCG Tracking isn't used to make labels: its site started
+ * answering API calls with a bot-check page. The weight comes from a weight typed in by hand, else the card
+ * count and the weight tiers in settings. The postage is bought once per order number (see envelopePostage),
+ * so a retry never pays twice. Its tracking code is a USPS IMb number that USPS.com can't show, so buyers
+ * get EasyPost's tracking page (tracking_url) instead.
  */
-export async function tcgTrackingLabel(o: Order, s?: Settings, cards?: number, oz?: number): Promise<LabelResult> {
-  const key = Deno.env.get('TCGTRACKING_API_KEY');
-  const shipper = Deno.env.get('TCGTRACKING_SHIPPER_NUMBER');
-  if (!key || !shipper) throw new Error('TCG Tracking isn’t connected yet (add TCGTRACKING_API_KEY and TCGTRACKING_SHIPPER_NUMBER)');
-  const t = o.ship_to!;
-  const headers = { 'Content-Type': 'application/json', 'X-Shipper-Number': shipper, 'X-API-Key': key };
-  const res = await fetch('https://tcgtracking.com/api/v1/orders/', { // trailing slash: the bare path redirects and drops the POST
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      source_order_id: o.order_number,
-      customer_name: t.name || o.buyer_name,
-      address_line1: t.line1,
-      address_line2: t.line2 || undefined,
-      customer_city: t.city,
-      customer_state: t.state,
-      zipcode: t.postal_code,
-      customer_country: t.country === 'CA' ? 'CA' : 'US',
-      envelope_size: 'L64', // 6x4 sticker for the Rollo
-      items: o.items.map((it) => ({ name: it.title.slice(0, 80), quantity: it.qty, price: it.price_cents / 100 })),
-    }),
-  });
-  const text = await res.text();
-  let body: any = {};
-  try {
-    body = JSON.parse(text);
-  } catch {
-    // TCG Tracking's host sometimes puts its "One moment, please..." bot check in front of the API,
-    // which answers 200 with a web page. Say so instead of "no tracking number".
-    if (/<html/i.test(text)) {
-      throw new Error('TCG Tracking’s website answered with its “One moment, please” bot check instead of the API, so no label was made. Try again later, or make this envelope by hand in TCG Tracking.');
-    }
-  }
-  if (!res.ok && !(res.status === 500 && body.order_id)) {
-    throw new Error(`TCG Tracking: ${body.message ?? res.status}`);
-  }
-  let pdf: string | undefined = body.pdf_base64;
-  if (!pdf && body.order_id) {
-    // Duplicate (a retry) or the PDF step failed: fetch the PDF separately.
-    const r = await fetch(`https://tcgtracking.com/api/v1/orders/${body.order_id}/pdf?size=L64`, { headers });
-    const b = await r.json().catch(() => ({}));
-    pdf = b.pdf_base64;
-  }
-  if (!body.tracking_number) throw new Error('TCG Tracking didn’t return a tracking number');
-  let label_path: string | undefined;
-  let label_cost_cents: number | undefined;
-  let postage_oz: number | undefined;
-  if (pdf) {
-    label_path = `${o.order_number}.pdf`;
-    let bytes: Uint8Array = Uint8Array.from(atob(pdf), (c) => c.charCodeAt(0));
-    if (s?.envelope_postage) {
-      // A weight typed in by hand wins; otherwise the card count picks it from the weight tiers.
-      const count = cards ?? o.items.reduce((n, it) => n + it.qty, 0);
-      postage_oz = oz && oz > 0 ? Math.min(3.5, oz) : envelopeOunces(count, s.envelope_weight_tiers);
-      const p = await envelopePostage(o, s, postage_oz);
-      bytes = await stampLabel(bytes, p.pdf);
-      label_cost_cents = p.cost_cents;
-    }
-    const { error } = await db.storage.from('shop-labels').upload(label_path, bytes, { contentType: 'application/pdf', upsert: true });
-    if (error) throw new Error(`Saving the label: ${error.message}`);
-  } else if (s?.envelope_postage) {
-    throw new Error('TCG Tracking didn’t return the label PDF, so no postage was bought. Try again.');
-  }
-  return { tracking_number: body.tracking_number, label_path, label_cost_cents, postage_oz, carrier: 'TCG Tracking' };
+export async function envelopeLabel(o: Order, s: Settings, cards?: number, oz?: number): Promise<LabelResult> {
+  const count = cards ?? o.items.reduce((n, it) => n + it.qty, 0);
+  const postage_oz = oz && oz > 0 ? Math.min(3.5, oz) : envelopeOunces(count, s.envelope_weight_tiers);
+  const p = await envelopePostage(o, s, postage_oz);
+  if (!p.tracking) throw new Error('EasyPost didn’t return a tracking number for this letter');
+  const label_path = `${o.order_number}.pdf`;
+  const { error } = await db.storage.from('shop-labels').upload(label_path, p.pdf, { contentType: 'application/pdf', upsert: true });
+  if (error) throw new Error(`Saving the label: ${error.message}`);
+  return { tracking_number: p.tracking, label_path, label_cost_cents: p.cost_cents, postage_oz, carrier: 'USPS', tracking_url: p.tracker_url ?? undefined };
 }
 
 /**
@@ -241,7 +190,7 @@ async function envelopePostage(o: Order, s: Settings, oz: number): Promise<Posta
     from: { name: s.from_name ?? 'DaBirddy', street1: s.from_street1, street2: s.from_street2, city: s.from_city, state: s.from_state, zip: s.from_zip, phone: s.from_phone },
   });
   await db.storage.from('shop-labels').upload(`${base}.pdf`, p.pdf, { contentType: 'application/pdf', upsert: true });
-  await db.storage.from('shop-labels').upload(`${base}.json`, JSON.stringify({ cost_cents: p.cost_cents, tracking: p.tracking, shipment_id: p.shipment_id, oz }), { contentType: 'application/json', upsert: true });
+  await db.storage.from('shop-labels').upload(`${base}.json`, JSON.stringify({ cost_cents: p.cost_cents, tracking: p.tracking, tracker_url: p.tracker_url, shipment_id: p.shipment_id, oz }), { contentType: 'application/json', upsert: true });
   return p;
 }
 
@@ -407,7 +356,7 @@ export async function makeLabel(orderId: string): Promise<{ ok: boolean; error?:
         address_warning: check.valid ? null : `USPS couldn’t confirm this address${check.messages[0] ? `: ${check.messages[0]}` : ''}. Check it with the buyer.`,
       }).eq('id', o.id);
     }
-    const label = o.method === 'envelope' ? await tcgTrackingLabel(o, s) : await shippoLabel(o, s);
+    const label = o.method === 'envelope' ? await envelopeLabel(o, s) : await shippoLabel(o, s);
     const cost = label.label_cost_cents ?? (o.method === 'envelope' ? s.envelope_cost_cents : null);
     await db.from('shop_orders').update({
       tracking_number: label.tracking_number,
@@ -566,7 +515,7 @@ const dollars = (c: number) => (c / 100).toFixed(2);
 
 /** "Tracked envelope · 2 oz USPS letter postage (EasyPost)" when we bought the postage. */
 export const postageHow = (label: LabelResult) =>
-  label.postage_oz ? `Tracked envelope · ${label.postage_oz} oz USPS letter postage (EasyPost)` : 'Tracked envelope';
+  label.postage_oz ? `Tracked envelope · ${label.postage_oz} oz USPS letter (EasyPost)` : 'Tracked envelope';
 
 /** Who was paid for the label: EasyPost for envelope postage, else TCG Tracking (envelope) or Shippo (package). */
 export const postagePlatform = (method: 'envelope' | 'package', label: LabelResult) =>
