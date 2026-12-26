@@ -210,6 +210,7 @@ Deno.serve(async (req) => {
   } catch (err) {
     // Nothing was bought: drop the row so it doesn't linger.
     await db.from('shipping_labels').delete().eq('id', row.id);
+    console.error('label failed', row.ref, method, err instanceof Error ? err.message : String(err));
     return json({ error: err instanceof Error ? err.message : String(err) }, 502);
   }
 });
