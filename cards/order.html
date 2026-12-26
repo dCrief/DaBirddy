@@ -116,7 +116,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     if (o.tracking) {
       html += '<div class="track"><h2>Tracking</h2><div class="tn">' + esc(o.tracking) + '</div>' +
         '<p class="muted" style="margin-top:6px">' + (o.shipped ? 'On its way.' : 'Your label is ready. Tracking updates start once it’s in the mail, usually within 1–2 business days.') + '</p>' +
-        (o.trackUrl ? '<p style="margin-top:8px"><a href="' + esc(o.trackUrl) + '" target="_blank" rel="noopener">Track on USPS.com</a></p>' : '');
+        (o.trackUrl ? '<p style="margin-top:8px"><a href="' + esc(o.trackUrl) + '" target="_blank" rel="noopener">' + (o.method === 'envelope' ? 'Track your envelope' : 'Track on USPS.com') + '</a></p>' : '');
       if (o.progress && o.progress.events && o.progress.events.length) {
         html += '<ul class="events">' + o.progress.events.map(function (e) { return '<li>' + esc(e.description) + '<span>' + esc(e.date) + '</span></li>'; }).join('') + '</ul>';
       }

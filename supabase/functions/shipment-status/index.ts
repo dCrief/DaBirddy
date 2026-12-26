@@ -3,7 +3,7 @@
  * the Shipments panel at the top of the ledger's Reports tab. Nothing is stored:
  * the app keeps the last result and asks again when it's over 4 hours old.
  *
- *   Outgoing: website orders and Log-a-deal labels (TCG Tracking envelopes, USPS packages via Shippo)
+ *   Outgoing: website orders and Log-a-deal labels (EasyPost letters, older TCG Tracking envelopes, USPS packages via Shippo)
  *   Incoming: ledger buys marked "awaiting delivery" with a tracking number (carrier guessed from the number)
  *
  * Returns { rows, checked_at }. Shipments drop off once they're 45 days old (outgoing)
@@ -13,6 +13,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { isTcgNumber, letterTracking } from '../_shared/postage.ts';
 
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
 const cors = {
@@ -92,6 +93,23 @@ async function tcg(order: string): Promise<Check> {
   };
 }
 
+/** An EasyPost letter (envelopes since 2026-12-26), from the tracker EasyPost made when the postage was bought. */
+async function letter(tn: string): Promise<Check & { url: string | null }> {
+  const t = await letterTracking(tn);
+  if (!t) return { status: 'pre_transit', detail: 'No scans yet', location: null, eta: null, last_event_at: null, url: null };
+  const top = t.events[0];
+  const at = top?.at ? new Date(top.at) : null;
+  const map: Record<string, Status> = { pre_transit: 'pre_transit', in_transit: 'in_transit', out_for_delivery: 'out_for_delivery', delivered: 'delivered', return_to_sender: 'problem', failure: 'problem', error: 'problem' };
+  return {
+    status: map[t.status] ?? fromText(top?.text ?? '', t.events.length > 0),
+    detail: top?.text || null,
+    location: top?.where ?? null,
+    eta: null,
+    last_event_at: at && !Number.isNaN(at.getTime()) ? at.toISOString() : null,
+    url: t.public_url,
+  };
+}
+
 async function shipments(): Promise<Shipment[]> {
   const since = new Date(Date.now() - 45 * DAY).toISOString();
   const [orders, labels, buys, settings, sells] = await Promise.all([
@@ -115,7 +133,7 @@ async function shipments(): Promise<Shipment[]> {
     out.push({
       key: `order:${o.id}`, direction: 'out', tracking: o.tracking_number, started_at: o.created_at,
       label: `${o.buyer_name ?? 'Website order'} · ${first}${n > 1 ? ` +${n - 1}` : ''}`,
-      carrier: o.method === 'envelope' ? 'tcg' : 'usps', tcg_order: o.method === 'envelope' ? o.order_number : undefined,
+      carrier: o.method !== 'envelope' ? 'usps' : isTcgNumber(o.tracking_number) ? 'tcg' : 'letter', tcg_order: o.method === 'envelope' ? o.order_number : undefined,
       from: home, to: spot(o.ship_to as Place),
     });
   }
@@ -123,7 +141,7 @@ async function shipments(): Promise<Shipment[]> {
     out.push({
       key: `label:${l.id}`, direction: 'out', tracking: l.tracking_number, started_at: l.created_at,
       label: [(l.ship_to as { name?: string } | null)?.name, l.description].filter(Boolean).join(' · ') || `Label ${l.ref}`,
-      carrier: l.method === 'envelope' ? 'tcg' : 'usps', tcg_order: l.method === 'envelope' ? l.ref : undefined,
+      carrier: l.method !== 'envelope' ? 'usps' : isTcgNumber(l.tracking_number) ? 'tcg' : 'letter', tcg_order: l.method === 'envelope' ? l.ref : undefined,
       from: home, to: spot(l.ship_to as Place),
     });
   }
@@ -159,8 +177,12 @@ Deno.serve(async (req) => {
   const list = await shipments();
   const now = new Date().toISOString();
   const rows = await Promise.all(list.map(async (s) => {
-    const base = { key: s.key, direction: s.direction, label: s.label.slice(0, 200), carrier: s.carrier, tracking: s.tracking, url: s.carrier === 'tcg' ? null : trackUrl(s.carrier, s.tracking), started_at: s.started_at, checked_at: now }
+    const base = { key: s.key, direction: s.direction, label: s.label.slice(0, 200), carrier: s.carrier, tracking: s.tracking, url: s.carrier === 'tcg' || s.carrier === 'letter' ? null : trackUrl(s.carrier, s.tracking), started_at: s.started_at, checked_at: now }
     try {
+      if (s.carrier === 'letter') {
+        const { url, ...c } = await letter(s.tracking)
+        return { ...base, ...c, url, from: s.from, to: s.to, error: null }
+      }
       const c = s.carrier === 'tcg' ? await tcg(s.tcg_order!) : await shippo(s.carrier, s.tracking)
       // Our own records know the ends best; the carrier fills in what we don't have.
       return { ...base, ...c, from: s.from ?? c.from ?? null, to: s.to ?? c.to ?? null, error: null }
