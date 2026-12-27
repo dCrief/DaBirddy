@@ -176,9 +176,9 @@
   },
   "01b47c6a-9520-4eec-b7f4-39395c0321cd": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "black-kyurem-ex-boundaries-crossed-145-149-holo-01b47c6a",
-   "hash": "1v5ae3z",
+   "hash": "1p7qxor",
    "card": {
     "id": "01b47c6a-9520-4eec-b7f4-39395c0321cd",
     "stock": "S0569",
@@ -188,7 +188,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 99900,
+    "price": 199800,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -446,9 +446,9 @@
   },
   "04806dbd-6b70-468b-a963-a78e77f3e00c": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "charizard-base-set-4-102-holo-04806dbd",
-   "hash": "syfm6u",
+   "hash": "18hv7y8",
    "card": {
     "id": "04806dbd-6b70-468b-a963-a78e77f3e00c",
     "stock": "S0574",
@@ -458,7 +458,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 111100,
+    "price": 222200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -3944,9 +3944,9 @@
   },
   "26356864-0430-4fe5-8aad-48860b973ad1": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "rayquaza-ex-roaring-skies-104-108-holo-26356864",
-   "hash": "c55c1r",
+   "hash": "bm3qc7",
    "card": {
     "id": "26356864-0430-4fe5-8aad-48860b973ad1",
     "stock": "S0575",
@@ -3956,7 +3956,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 55500,
+    "price": 111000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -4072,9 +4072,9 @@
   },
   "27472ef3-4b49-4461-a8d7-33eb5d6d2375": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "politoed-neo-discovery-8-75-holo-27472ef3",
-   "hash": "11fomxc",
+   "hash": "19owegd",
    "card": {
     "id": "27472ef3-4b49-4461-a8d7-33eb5d6d2375",
     "stock": "S0572",
@@ -4084,7 +4084,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 11100,
+    "price": 22200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -8134,9 +8134,9 @@
   },
   "4b85771f-46da-49f2-90cf-66e3be08b424": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "espeon-hs-undaunted-81-90-holo-4b85771f",
-   "hash": "1828v86",
+   "hash": "q9ft58",
    "card": {
     "id": "4b85771f-46da-49f2-90cf-66e3be08b424",
     "stock": "S0567",
@@ -8146,7 +8146,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 55500,
+    "price": 111000,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -8200,9 +8200,9 @@
   },
   "4bc1acd2-4451-4c81-a998-e6e17cca4cbf": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "mew-ex-legendary-treasures-rc24-rc25-holo-4bc1acd2",
-   "hash": "1mv9dip",
+   "hash": "x4shqt",
    "card": {
     "id": "4bc1acd2-4451-4c81-a998-e6e17cca4cbf",
     "stock": "S0568",
@@ -8212,7 +8212,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 44400,
+    "price": 88800,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -9953,7 +9953,7 @@
     ],
     "listedAt": "2026-12-12T03:09:42.753124+00:00"
    },
-   "missingSince": "2026-12-27T06:17:19.931Z"
+   "soldAt": "2026-12-27"
   },
   "63adbc28-43b8-4cea-9de0-2ca257dd07dc": {
    "firstSeen": "2026-12-18",
@@ -10910,9 +10910,9 @@
   },
   "6d2dc5e0-f3e9-4511-8392-2dfbb604ec4d": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "lugia-holo-bleed-swirl-secret-wonders-14-132-holo-6d2dc5e0",
-   "hash": "19zqzkk",
+   "hash": "12rkmli",
    "card": {
     "id": "6d2dc5e0-f3e9-4511-8392-2dfbb604ec4d",
     "stock": "S0570",
@@ -10922,7 +10922,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 111100,
+    "price": 222200,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -13576,7 +13576,7 @@
     ],
     "listedAt": "2026-12-24T19:38:24.96161+00:00"
    },
-   "missingSince": "2026-12-27T06:17:19.931Z"
+   "soldAt": "2026-12-27"
   },
   "87eecbac-873e-4bbd-bdb0-bf364c43e652": {
    "firstSeen": "2026-12-18",
@@ -14634,9 +14634,9 @@
   },
   "9440980c-e17a-4e1c-a6b6-10b1b06a7aaf": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "lucario-lv-x-dp-black-star-promos-dp12-holo-9440980c",
-   "hash": "1t6r9v8",
+   "hash": "1fgi31n",
    "card": {
     "id": "9440980c-e17a-4e1c-a6b6-10b1b06a7aaf",
     "stock": "S0576",
@@ -14646,7 +14646,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 33300,
+    "price": 66600,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -16052,9 +16052,9 @@
   },
   "a5dd9774-fcc7-43e4-b9d4-e3df6acae060": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "shining-gyarados-neo-revelation-65-64-holo-a5dd9774",
-   "hash": "r9tctb",
+   "hash": "3kabx7",
    "card": {
     "id": "a5dd9774-fcc7-43e4-b9d4-e3df6acae060",
     "stock": "S0564",
@@ -16064,7 +16064,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 133300,
+    "price": 266600,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -18460,9 +18460,9 @@
   },
   "c1b9125e-e67b-4dc4-b92e-afceb7ca5589": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "rayquaza-delta-holon-phantoms-16-110-holo-c1b9125e",
-   "hash": "1tp4i04",
+   "hash": "1ssepyh",
    "card": {
     "id": "c1b9125e-e67b-4dc4-b92e-afceb7ca5589",
     "stock": "S0577",
@@ -18472,7 +18472,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 59600,
+    "price": 119800,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -22551,9 +22551,9 @@
   },
   "ee3add26-1919-4833-8380-4d85c441a8c0": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "lugia-ex-ancient-origins-94-98-holo-ee3add26",
-   "hash": "18gqm0w",
+   "hash": "1ve2y0y",
    "card": {
     "id": "ee3add26-1919-4833-8380-4d85c441a8c0",
     "stock": "S0566",
@@ -22563,7 +22563,7 @@
     "variant": "Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 29900,
+    "price": 59800,
     "quantity": 1,
     "description": null,
     "photos": [
@@ -24164,9 +24164,9 @@
   },
   "fdd3f93f-f083-404a-ae07-cc78d0d91c7d": {
    "firstSeen": "2026-12-24",
-   "updated": "2026-12-24",
+   "updated": "2026-12-27",
    "slug": "magikarp-team-rocket-returns-65-109-reverse-holo-fdd3f93f",
-   "hash": "xsu6x6",
+   "hash": "1ibutp0",
    "card": {
     "id": "fdd3f93f-f083-404a-ae07-cc78d0d91c7d",
     "stock": "S0565",
@@ -24176,7 +24176,7 @@
     "variant": "Reverse Holo",
     "category": "single",
     "shipping": "auto",
-    "price": 77700,
+    "price": 155400,
     "quantity": 1,
     "description": null,
     "photos": [
