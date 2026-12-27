@@ -3,20 +3,6 @@
  "updated": "2026-12-24",
  "cards": [
   {
-   "id": "87939c7c-a871-4681-802b-a93552c50a8a",
-   "stock": "S0578",
-   "title": "Deoxys",
-   "set": "Deoxys",
-   "number": "17/107",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 696,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/deoxys-deoxys-17-107-reverse-holo-87939c7c/",
-   "buy": "https://dabirddy.com/cards/#87939c7c-a871-4681-802b-a93552c50a8a",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/14124900-82e9-4caf-bc0f-25ee6c119485.jpg"
-  },
-  {
    "id": "c1b9125e-e67b-4dc4-b92e-afceb7ca5589",
    "stock": "S0577",
    "title": "Rayquaza δ",
@@ -1513,20 +1499,6 @@
    "url": "https://dabirddy.com/cards/c/suicune-wizards-black-star-promos-53-holo-7a790e68/",
    "buy": "https://dabirddy.com/cards/#7a790e68-bf9f-4cbc-91a4-dd60638632b1",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/713a2ffd-f63e-4244-998f-c88ee36ffa1a.jpg"
-  },
-  {
-   "id": "637fb976-fa69-4ba0-9d24-f8cddeed6abc",
-   "stock": "S0439",
-   "title": "Sudowoodo",
-   "set": "Aquapolis",
-   "number": "36/147",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 40,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/sudowoodo-aquapolis-36-147-reverse-holo-637fb976/",
-   "buy": "https://dabirddy.com/cards/#637fb976-fa69-4ba0-9d24-f8cddeed6abc",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/17c357ba-d186-4d00-9295-65c50b638fea.jpg"
   },
   {
    "id": "05b4c924-c7d3-4bc7-a609-a4a58a85cb50",
