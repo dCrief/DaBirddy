@@ -30,6 +30,8 @@ Deno.serve(async (req) => {
   if (!order) return json({ error: 'Order not found' }, 404);
   if (order.status !== 'paid') return json({ error: 'Only paid, unshipped orders get labels' }, 409);
 
-  const r = await makeLabel(order_id);
+  // A partner with David's Rollo off (partners.uses_rollo) gets the label without it printing.
+  const { data: rollo } = await asUser.rpc('can_print_rollo');
+  const r = await makeLabel(order_id, { print: rollo !== false });
   return json(r, r.ok ? 200 : 502);
 });

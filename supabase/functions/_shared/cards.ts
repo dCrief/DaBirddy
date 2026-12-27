@@ -330,7 +330,9 @@ export async function verifyAddress(t: ShipTo): Promise<Verified> {
  * Make the label for an order (if it hasn't got one) and save the result or
  * the error on the order. Never throws: a failed label is retried from the ledger.
  */
-export async function makeLabel(orderId: string): Promise<{ ok: boolean; error?: string }> {
+export async function makeLabel(orderId: string, opts: { print?: boolean } = {}): Promise<{ ok: boolean; error?: string }> {
+  // print: false = whoever asked doesn't use David's Rollo (partners.uses_rollo off): never queue it.
+  const mayPrint = opts.print !== false;
   const { data, error } = await db.from('shop_orders').select('*').eq('id', orderId).single();
   if (error) return { ok: false, error: error.message };
   const o = data as Order;
@@ -339,7 +341,7 @@ export async function makeLabel(orderId: string): Promise<{ ok: boolean; error?:
   // The packing slip still prints; "Ship separately" in the ledger clears the flag and makes a label.
   if (o.combine_shipping) {
     const s = await loadSettings();
-    if (s.auto_print && !o.print_requested_at) {
+    if (s.auto_print && mayPrint && !o.print_requested_at) {
       await db.from('shop_orders').update({ print_requested_at: new Date().toISOString() }).eq('id', o.id);
     }
     return { ok: true };
@@ -365,7 +367,7 @@ export async function makeLabel(orderId: string): Promise<{ ok: boolean; error?:
       label_cost_cents: cost,
       label_error: null,
       // The Rollo listener prints it now, or when someone taps Print in the ledger.
-      ...(s.auto_print ? { print_requested_at: new Date().toISOString() } : {}),
+      ...(s.auto_print && mayPrint ? { print_requested_at: new Date().toISOString() } : {}),
     }).eq('id', o.id);
     // David's accounts pay for the label; the cost goes to the cards' owners.
     if (cost && s.payout_partner_id) await logPostage(o, cost, s.payout_partner_id, label);

@@ -77,6 +77,9 @@ Deno.serve(async (req) => {
   if (!user?.email) return json({ error: 'Sign in first' }, 401);
   const { data: me } = await db.from('partners').select('id').ilike('email', user.email).maybeSingle();
   if (!me) return json({ error: 'Not a partner' }, 403);
+  // Partners with David's Rollo off (partners.uses_rollo) never auto print; they open the PDF.
+  const { data: rollo } = await asUser.rpc('can_print_rollo');
+  const mayPrint = rollo !== false;
 
   const b = await req.json().catch(() => ({}));
   const method = b.method === 'package' ? 'package' : b.method === 'envelope' ? 'envelope' : null;
@@ -198,7 +201,7 @@ Deno.serve(async (req) => {
       label_url: label.label_url ?? null,
       cost_cents: cost,
       expense_entry_id,
-      ...(s.auto_print ? { print_requested_at: new Date().toISOString() } : {}),
+      ...(s.auto_print && mayPrint ? { print_requested_at: new Date().toISOString() } : {}),
     }).eq('id', row.id);
 
     let pdf = label.label_url ?? null;
