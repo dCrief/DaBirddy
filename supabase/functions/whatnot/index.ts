@@ -296,7 +296,7 @@ async function checkRefunds(started: number): Promise<number> {
  * combined label + slip PDF link is returned. If Whatnot isn't done in time, pending is returned
  * and the tick saves the label later.
  */
-async function label(orderId: string): Promise<{ ok: boolean; url?: string; tracking_code?: string | null; pending?: boolean; printing?: boolean; error?: string }> {
+async function label(orderId: string, mayPrint = true): Promise<{ ok: boolean; url?: string; tracking_code?: string | null; pending?: boolean; printing?: boolean; error?: string }> {
   const { data: row } = await db.from('whatnot_orders').select('order_id, in_show, shipment_id, items, label_path, print_requested_at').eq('order_id', orderId).maybeSingle();
   if (!row) return { ok: false, error: 'Order not found' };
   if (row.in_show) return { ok: false, error: 'Show orders get their labels in Whatnot' };
@@ -338,7 +338,7 @@ async function label(orderId: string): Promise<{ ok: boolean; url?: string; trac
   // Send it to the Rollo like a website order's label, if auto print is on.
   let printing = false;
   const s = await loadSettings();
-  if (s.auto_print && !row.print_requested_at) {
+  if (s.auto_print && mayPrint && !row.print_requested_at) {
     await db.from('whatnot_orders').update({ print_requested_at: new Date().toISOString() }).eq('order_id', orderId);
     printing = true;
   }
@@ -680,8 +680,10 @@ Deno.serve(async (req) => {
     const b = await req.json().catch(() => ({}));
     if (!TOKEN) return reply({ ok: false, error: 'WHATNOT_TOKEN not set' }, 503);
     if (b.action !== 'label' || typeof b.order_id !== 'string') return reply({ error: 'Unknown action' }, 400);
+    // Partners with David's Rollo off (partners.uses_rollo) get the PDF without it printing.
+    const { data: rollo } = await asUser.rpc('can_print_rollo');
     try {
-      return reply(await label(b.order_id));
+      return reply(await label(b.order_id, rollo !== false));
     } catch (err) {
       return reply({ ok: false, error: (err as Error).message.slice(0, 300) }, 502);
     }
