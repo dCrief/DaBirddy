@@ -7,6 +7,8 @@
  *   GET  ?d=<token>  -> the deal for the page, and whether it's still open
  *   POST { token, choice: 'delivery'|'gs'|'deal', name, email, pay_app?, pay_handle?, note? }
  *        -> accepts the deal, emails the other side a receipt (copy to the shop), pings the ledger
+ *   POST { action: 'delete', id } with a partner's ledger login (Authorization: Bearer <jwt>)
+ *        -> deletes the deal link and its photos (test deals, mistakes)
  *
  * When we're buying (snapshot.purchase) they choose: the full amount paid on delivery, or paid
  * now by PayPal/Venmo Goods & Services, where they receive the amount less the G&S fee.
@@ -54,8 +56,42 @@ function forPage(s: Snapshot) {
 const isExpired = (r: Pick<Row, 'expires_at'>) => !!r.expires_at && new Date(r.expires_at) < new Date();
 const statusOf = (r: Row) => (r.status === 'open' && isExpired(r) ? 'expired' : r.status);
 
+// The ledger calls the delete action from its own origin with the partner's login, so those
+// requests may come from anywhere; the login is what's checked, not the origin.
+const ledgerCors = (req: Request) => ({
+  'Access-Control-Allow-Origin': req.headers.get('Origin') ?? '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info',
+  'Vary': 'Origin',
+});
+const ledgerJson = (req: Request, body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...ledgerCors(req), 'Content-Type': 'application/json' } });
+
+/** Delete a deal link (and its photos) for a signed-in partner. */
+async function deleteDeal(req: Request, id: unknown) {
+  const jwt = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '');
+  const { data: u } = await db.auth.getUser(jwt);
+  const email = u?.user?.email?.toLowerCase();
+  if (!email) return ledgerJson(req, { error: 'Sign in again' }, 401);
+  const { data: partner } = await db.from('partners').select('id').eq('email', email).maybeSingle();
+  if (!partner) return ledgerJson(req, { error: 'Not a partner' }, 403);
+  if (typeof id !== 'string' || !/^[0-9a-f-]{36}$/i.test(id)) return ledgerJson(req, { error: 'No deal' }, 400);
+  const { data: r } = await db.from('deal_offers').select('id, deal_no, snapshot').eq('id', id).maybeSingle<Pick<Row, 'id' | 'deal_no' | 'snapshot'>>();
+  if (!r) return ledgerJson(req, { ok: true, gone: true });
+  const paths = (r.snapshot?.sides ?? []).flatMap((x) => [...x.photos.map((p) => p.path), ...x.cards.map((c) => c.photo).filter((p): p is string => !!p)]);
+  if (paths.length) await db.storage.from('deal-photos').remove(paths);
+  const { error } = await db.from('deal_offers').delete().eq('id', id);
+  if (error) return ledgerJson(req, { error: error.message }, 500);
+  console.log('deal deleted', r.deal_no, 'by', email);
+  return ledgerJson(req, { ok: true });
+}
+
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders(req) });
+  if (req.method === 'OPTIONS') {
+    const origin = req.headers.get('Origin') ?? '';
+    const shop = /^https:\/\/(www\.)?dabirddy\.com$/.test(origin);
+    return new Response(null, { headers: shop ? corsHeaders(req) : ledgerCors(req) });
+  }
 
   if (req.method === 'GET') {
     const token = new URL(req.url).searchParams.get('d') ?? '';
@@ -74,6 +110,7 @@ Deno.serve(async (req) => {
 
   if (req.method !== 'POST') return json(req, { error: 'Method not allowed' }, 405);
   const b = await req.json().catch(() => ({}));
+  if (b.action === 'delete') return deleteDeal(req, b.id);
   const token = str(b.token, 64);
   if (!/^[0-9a-f]{64}$/.test(token)) return json(req, { error: 'This link isn’t complete.' }, 400);
   const { data: r } = await db.from('deal_offers').select('*').eq('token', token).maybeSingle<Row>();
@@ -118,6 +155,7 @@ Deno.serve(async (req) => {
     title: `Deal ${r.deal_no} accepted`,
     body: `${name}: ${s.purchase ? `${choiceLine(done)}, ${usd(paid)}` : s.payment.headline}${handle ? ` → ${appName(app)} ${handle}` : ''}`,
     tag: `deal-${r.deal_no}`,
+    url: '/', // the Ledger tab, where accepted deals show at the top
   });
   console.log('deal accepted', r.deal_no, choice, sent ? 'emailed' : 'email failed');
   return json(req, { ok: true, emailed: sent });
