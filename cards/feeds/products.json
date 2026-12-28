@@ -3867,20 +3867,6 @@
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/39aec723-5117-4e88-ac04-ebedc9fe6436.jpg"
   },
   {
-   "id": "9985a8ec-74dc-438c-bd65-cefbbfc78657",
-   "stock": "S0272",
-   "title": "Giovanni's Gyarados",
-   "set": "Gym Challenge",
-   "number": "5/132",
-   "variant": "Holo",
-   "category": "single",
-   "price": 69,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/giovannis-gyarados-gym-challenge-5-132-holo-9985a8ec/",
-   "buy": "https://dabirddy.com/cards/#9985a8ec-74dc-438c-bd65-cefbbfc78657",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/78f99a68-b9b0-4d25-a9a1-e052a79b2588.jpg"
-  },
-  {
    "id": "88ec010c-fd15-47f1-8d99-af2c8a87439c",
    "stock": "S0271",
    "title": "Dark Machamp",
@@ -4117,20 +4103,6 @@
    "url": "https://dabirddy.com/cards/c/azumarill-the-town-on-no-map-026-holo-b14188b2/",
    "buy": "https://dabirddy.com/cards/#b14188b2-7b7a-4ce0-ba04-09c89293f4c0",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/35c10c76-566f-4d3d-a8cb-1c3e3ec1d855.jpg"
-  },
-  {
-   "id": "4da0e50e-cd15-400d-8969-8c2be0007fbc",
-   "stock": "S0245",
-   "title": "Azumarill",
-   "set": "Aquapolis",
-   "number": "H4/H32",
-   "variant": "Holo",
-   "category": "single",
-   "price": 168,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/azumarill-aquapolis-h4-h32-holo-4da0e50e/",
-   "buy": "https://dabirddy.com/cards/#4da0e50e-cd15-400d-8969-8c2be0007fbc",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9f9d1483-9f46-4bbc-b647-dad8436f99b7.jpg"
   },
   {
    "id": "8b244b66-b130-4aa5-88f3-377a1b41d374",
@@ -5899,14 +5871,14 @@
   {
    "id": "3f8d161f-c7d3-467c-a546-989be8b3c8d7",
    "stock": "S0030",
-   "title": "Mudkip",
+   "title": "Mudkip 💫SWIRL💫",
    "set": "Promo",
    "number": "18",
    "variant": "Cosmos Holo",
    "category": "single",
    "price": 527,
    "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/mudkip-promo-18-cosmos-holo-3f8d161f/",
+   "url": "https://dabirddy.com/cards/c/mudkip-swirl-promo-18-cosmos-holo-3f8d161f/",
    "buy": "https://dabirddy.com/cards/#3f8d161f-c7d3-467c-a546-989be8b3c8d7",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/54dfe8e6-88e6-450f-a7be-55d20202404e.jpg"
   },

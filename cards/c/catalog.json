@@ -7598,12 +7598,12 @@
   "3f8d161f-c7d3-467c-a546-989be8b3c8d7": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-28",
-   "slug": "mudkip-promo-18-cosmos-holo-3f8d161f",
-   "hash": "xmri4q",
+   "slug": "mudkip-swirl-promo-18-cosmos-holo-3f8d161f",
+   "hash": "1a1mmus",
    "card": {
     "id": "3f8d161f-c7d3-467c-a546-989be8b3c8d7",
     "stock": "S0030",
-    "title": "Mudkip",
+    "title": "Mudkip 💫SWIRL💫",
     "set": "Promo",
     "number": "18",
     "variant": "Cosmos Holo",
@@ -7639,7 +7639,13 @@
      }
     ],
     "listedAt": "2026-11-01T15:31:24.61727+00:00"
-   }
+   },
+   "moved": [
+    {
+     "slug": "mudkip-promo-18-cosmos-holo-3f8d161f",
+     "until": "2027-03-28"
+    }
+   ]
   },
   "3fefb4cf-89e5-4d35-a3c4-e913e3953e99": {
    "firstSeen": "2026-12-21",
@@ -9341,7 +9347,8 @@
      }
     ],
     "listedAt": "2026-12-04T15:59:55.508854+00:00"
-   }
+   },
+   "missingSince": "2026-12-28T21:38:58.907Z"
   },
   "4e34339f-3be8-4f40-810d-9b0c3ff7cfaa": {
    "firstSeen": "2026-12-18",
@@ -16653,7 +16660,8 @@
      }
     ],
     "listedAt": "2026-12-04T19:56:51.647381+00:00"
-   }
+   },
+   "missingSince": "2026-12-28T21:38:58.907Z"
   },
   "9aa96fe0-e4e4-44a4-8112-14db3f7f8250": {
    "firstSeen": "2026-12-18",
@@ -19026,7 +19034,7 @@
     ],
     "listedAt": "2026-12-04T23:23:22.808765+00:00"
    },
-   "missingSince": "2026-12-28T11:14:04.135Z"
+   "soldAt": "2026-12-28"
   },
   "b2971e4a-b7b6-4354-b195-0ddbcf364a44": {
    "firstSeen": "2026-12-18",
@@ -23047,7 +23055,7 @@
     ],
     "listedAt": "2026-12-28T01:51:54.581719+00:00"
    },
-   "missingSince": "2026-12-28T11:14:04.135Z"
+   "soldAt": "2026-12-28"
   },
   "df97b297-aa6b-4346-853d-3ee731ab30a2": {
    "firstSeen": "2026-12-18",
