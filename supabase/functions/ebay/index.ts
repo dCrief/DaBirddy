@@ -64,6 +64,10 @@ const SCOPES = [
   'https://api.ebay.com/oauth/api_scope/sell.account',
   'https://api.ebay.com/oauth/api_scope/sell.fulfillment',
 ].join(' ');
+// Starting a new eBay message to any buyer (ebay-message function), asked for only when a partner
+// taps "Allow messages" in Shop settings: if eBay hasn't granted it to the app, only that sign-in
+// fails and the connection already in place keeps working.
+const MESSAGE_SCOPE = 'https://api.ebay.com/oauth/api_scope/commerce.message';
 const MARKETPLACE = 'EBAY_US';
 const CATEGORY_SINGLES = '183454'; // Collectible Card Games > CCG Individual Cards
 // Ungraded card condition (condition descriptor 40001). CCG singles (183454) take the "played" ids;
@@ -193,6 +197,7 @@ type Account = {
   feedback_enabled: boolean;
   feedback_comment: string;
   followups_since: string;
+  scopes: string | null;
 };
 
 type Listing = {
@@ -250,7 +255,9 @@ async function accessToken(a?: Account): Promise<string> {
   a ??= await account();
   if (!a.refresh_token) throw new Error('eBay isn’t connected');
   if (a.access_token && a.access_expires_at && Date.parse(a.access_expires_at) > Date.now() + 120_000) return a.access_token;
-  const t = await tokenCall({ grant_type: 'refresh_token', refresh_token: a.refresh_token, scope: SCOPES });
+  // No scope: the new token carries everything the account was connected with (a scope it wasn't
+  // connected with would fail the refresh).
+  const t = await tokenCall({ grant_type: 'refresh_token', refresh_token: a.refresh_token });
   await saveAccount({ access_token: t.access_token, access_expires_at: later(t.expires_in) });
   a.access_token = t.access_token;
   return t.access_token;
@@ -1393,6 +1400,7 @@ async function status() {
     feedback_enabled: a.feedback_enabled,
     feedback_comment: a.feedback_comment,
     item_url: ITEM_URL,
+    can_message: !!a.scopes?.includes(MESSAGE_SCOPE),
   };
   if (!a.refresh_token) return base;
   try {
@@ -1415,14 +1423,23 @@ async function partnerAction(req: Request, b: Record<string, unknown>) {
   if (!configured()) return json({ error: 'eBay keys aren’t set up yet' }, 400);
 
   if (b.action === 'connect') {
-    const state = crypto.randomUUID();
+    // Keep the message permission on a reconnect once it has been given; ask for it when tapped.
+    const a = await account();
+    const messages = b.messages === true || !!a.scopes?.includes(MESSAGE_SCOPE);
+    const state = crypto.randomUUID() + (messages ? '.m' : '');
     await saveAccount({ oauth_state: state });
-    const url = `${AUTH}/oauth2/authorize?` + new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: RUNAME, response_type: 'code', scope: SCOPES, state, prompt: 'login' });
+    const scope = messages ? `${SCOPES} ${MESSAGE_SCOPE}` : SCOPES;
+    const url = `${AUTH}/oauth2/authorize?` + new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: RUNAME, response_type: 'code', scope, state, prompt: 'login' });
     return json({ url });
   }
 
+  if (b.action === 'watchers') return json(await watchers());
+  if (b.action === 'watcher_offer' && typeof b.id === 'string') {
+    return json(await watcherOffer(b.id, Number(b.price_cents), typeof b.message === 'string' ? b.message : '', me.id));
+  }
+
   if (b.action === 'disconnect') {
-    await saveAccount({ refresh_token: null, refresh_expires_at: null, access_token: null, access_expires_at: null, ebay_user: null, connected_at: null });
+    await saveAccount({ refresh_token: null, refresh_expires_at: null, access_token: null, access_expires_at: null, ebay_user: null, connected_at: null, scopes: null });
     return json({ ok: true });
   }
 
@@ -1476,6 +1493,71 @@ async function partnerAction(req: Request, b: Record<string, unknown>) {
   return json({ error: 'Unknown action' }, 400);
 }
 
+// ---- Offers to watchers (Negotiation API) ----
+// eBay never says who watches a listing. It does say which listings have someone interested (watching
+// it, or left it in their cart), and sends a lower price to all of them at once on request.
+
+/** Live shop cards on eBay that have someone interested, with the offers already sent on each. */
+async function watchers() {
+  const ids: string[] = [];
+  for (let offset = 0; offset < 2000; offset += 200) {
+    const r = await ebay('GET', `/sell/negotiation/v1/find_eligible_items?limit=200&offset=${offset}`, undefined, [204]);
+    const page = ((r?.eligibleItems ?? []) as { listingId?: string }[]).map((i) => i.listingId).filter(Boolean) as string[];
+    ids.push(...page);
+    if (page.length < 200 || !r?.next) break;
+  }
+  const a = await account();
+  const cards: Record<string, unknown>[] = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data } = await db.from('shop_listings')
+      .select('id, title, set_name, card_number, variant, inventory_no, price, ebay_round_half, photos, ebay_listing_id, status')
+      .in('ebay_listing_id', ids.slice(i, i + 100));
+    for (const l of data ?? []) {
+      if (l.status !== 'live') continue;
+      cards.push({ id: l.id, title: l.title, set_name: l.set_name, card_number: l.card_number, variant: l.variant, inventory_no: l.inventory_no, photo: l.photos?.[0] ?? null, item_id: l.ebay_listing_id, ebay_cents: ebayCents(l, a) });
+    }
+  }
+  const since = new Date(Date.now() - 60 * 86400e3).toISOString();
+  const { data: sent } = await db.from('ebay_watcher_offers').select('*').gt('created_at', since).order('created_at', { ascending: false }).limit(200);
+  return { cards, sent: sent ?? [], interested: ids.length };
+}
+
+/** Send a lower price on one card to everyone watching it on eBay. */
+async function watcherOffer(id: string, priceCents: number, message: string, by: string) {
+  const { data: l } = await db.from('shop_listings').select('id, title, price, ebay_round_half, ebay_listing_id, status, quantity').eq('id', id).maybeSingle();
+  if (!l?.ebay_listing_id || l.status !== 'live') return { error: 'That card isn’t live on eBay' };
+  const list = ebayCents(l, await account());
+  if (!Number.isInteger(priceCents) || priceCents < 100) return { error: 'Pick a price' };
+  // eBay wants at least 5% off.
+  if (priceCents > Math.floor(list * 0.95)) return { error: `The offer has to be at least 5% under the eBay price (${money(list)})` };
+  const text = message.trim();
+  if (text.length > 2000) return { error: 'Keep the message under 2,000 characters' };
+  if (/https?:\/\/|www\.|\.com\b|@[a-z0-9-]+\./i.test(text)) return { error: 'eBay doesn’t allow links, websites or email addresses in messages to buyers' };
+  let out: any;
+  try {
+    out = await ebay('POST', '/sell/negotiation/v1/send_offer_to_interested_buyers', {
+      allowCounterOffer: false,
+      ...(text ? { message: text } : {}),
+      offeredItems: [{ listingId: l.ebay_listing_id, price: { value: (priceCents / 100).toFixed(2), currency: 'USD' }, quantity: 1 }],
+    });
+  } catch (err) {
+    const e = err as Error & { ids?: number[] };
+    const known: Record<number, string> = {
+      150018: 'This card already has an offer open on eBay. Wait until it’s answered or expires.',
+      150019: 'An offer to watchers of this card is already out. eBay allows one at a time.',
+      150020: 'Nobody is watching this card on eBay any more.',
+      150022: 'eBay’s limit on offers for this card is reached for now.',
+      150023: 'eBay’s limit on offers to watchers is reached for now. Try again tomorrow.',
+    };
+    const hit = e.ids?.find((x) => known[x]);
+    return { error: hit ? known[hit] : e.message };
+  }
+  const buyers = Array.isArray(out?.offers) ? out.offers.length : null;
+  const { error } = await db.from('ebay_watcher_offers').insert({ listing_id: l.id, item_id: l.ebay_listing_id, price_cents: priceCents, list_cents: list, message: text || null, buyers, sent_by: by });
+  if (error) console.error('watcher offer save', l.id, error.message);
+  return { ok: true, buyers };
+}
+
 // ---- eBay callbacks ----
 
 async function oauthCallback(url: URL) {
@@ -1492,6 +1574,7 @@ async function oauthCallback(url: URL) {
       refresh_token: t.refresh_token ?? null,
       refresh_expires_at: t.refresh_token_expires_in ? later(t.refresh_token_expires_in) : null,
       connected_at: new Date().toISOString(),
+      scopes: state.endsWith('.m') ? `${SCOPES} ${MESSAGE_SCOPE}` : SCOPES,
     });
     const fresh = await account();
     const who = await fetch(`${SANDBOX ? 'https://apiz.sandbox.ebay.com' : 'https://apiz.ebay.com'}/commerce/identity/v1/user/`, {
