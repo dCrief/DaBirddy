@@ -11,6 +11,11 @@
  * it goes out as a message to someone with a Best Offer on the item (kept on shop_offers.followups).
  * eBay takes those only while the item is listed, up to 1,000 characters, without photos.
  *
+ * When eBay's older ways refuse (the listing has ended, or the buyer has no open message to answer),
+ * it goes out through eBay's Message API instead, which can start a conversation with any eBay
+ * member about a listing. That needs the commerce.message permission: eBay connected (or reconnected)
+ * from Shop settings after that permission was added (2026-12-29).
+ *
  * Caller: signed-in partner: { id (ebay_messages.id), key (uuid, once per draft), text, media: [{ url, name }] }
  *                         or { offer (shop_offers.id), key, text }
  * Secrets (shared with `ebay`): EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, optional EBAY_ENV=sandbox.
@@ -89,9 +94,12 @@ async function trading(token: string, call: string, inner: string): Promise<void
   if (each && ['Failure', 'PartialFailure'].includes((Array.isArray(each) ? each[0] : each).Ack)) throw new Refused('eBay refused the message without saying why');
 }
 
-/** Try each way in turn until eBay takes one. Returns why the first was refused when none is taken. */
+/**
+ * Try each way in turn until eBay takes one. When none is taken, returns why the last was refused:
+ * the last way (the Message API) is the one that works for anyone, so its reason is the useful one.
+ */
 async function sendFirst(ref: string, ways: (() => Promise<void>)[]): Promise<string | null> {
-  let first: Refused | null = null;
+  let last: Refused | null = null;
   for (const way of ways) {
     try {
       await way();
@@ -99,10 +107,38 @@ async function sendFirst(ref: string, ways: (() => Promise<void>)[]): Promise<st
     } catch (err) {
       if (!(err instanceof Refused)) throw err;
       console.error('ebay follow-up refused', ref, err.message);
-      first ??= err;
+      last = err;
     }
   }
-  return first?.message ?? 'no way to send it';
+  return last?.message ?? 'no way to send it';
+}
+
+/** eBay's Message API: a new message to any member, tied to the listing when eBay still has it. */
+async function messageApi(token: string, to: string, body: string, itemId: string | null, media: { url: string; name: string }[] = []): Promise<void> {
+  const send = async (withItem: boolean): Promise<{ id?: number; text: string } | null> => {
+    const r = await fetch(`${API}/commerce/message/v1/send_message`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', 'X-EBAY-C-MARKETPLACE-ID': 'EBAY_US' },
+      body: JSON.stringify({
+        otherPartyUsername: to,
+        messageText: body,
+        emailCopyToSender: true,
+        ...(withItem && itemId ? { reference: { referenceId: itemId, referenceType: 'LISTING' } } : {}),
+        ...(media.length ? { messageMedia: media.map((m) => ({ mediaName: m.name, mediaType: 'IMAGE', mediaUrl: m.url })) } : {}),
+      }),
+    });
+    if (r.ok) return null;
+    const out = await r.json().catch(() => null);
+    const errs = (out?.errors ?? []) as { errorId?: number; message?: string; longMessage?: string }[];
+    if (r.status === 401 || r.status === 403 || errs.some((e) => e.errorId === 1100)) {
+      return { text: 'the eBay connection can’t start new messages yet. Reconnect eBay in Shop settings → eBay, then send it again.' };
+    }
+    return { id: errs[0]?.errorId, text: errs.map((e) => e.longMessage || e.message).filter(Boolean).join(' ') || `eBay answered ${r.status}` };
+  };
+  let res = await send(true);
+  // 355020: eBay can't find the listing any more (it ended a while ago): send it without the listing.
+  if (res?.id === 355020 && itemId) res = await send(false);
+  if (res) throw new Refused(res.text);
 }
 
 const toPartner = (token: string, itemId: string, to: string, body: string, pics = '') =>
@@ -130,6 +166,8 @@ async function messageOfferer(id: string, key: string, body: string, by: string)
       () => trading(token, 'AddMemberMessagesAAQToBidder', `<AddMemberMessagesAAQToBidderRequestContainer><CorrelationID>1</CorrelationID><ItemID>${esc(o.ebay_item_id)}</ItemID><MemberMessage><Body>${esc(body)}</Body><EmailCopyToSender>true</EmailCopyToSender><RecipientID>${esc(o.buyer_name)}</RecipientID></MemberMessage></AddMemberMessagesAAQToBidderRequestContainer>`),
       // They bought it since: a message about their order.
       () => toPartner(token, o.ebay_item_id, o.buyer_name, body),
+      // The listing has ended, or eBay won't take the others: a new message about the card.
+      () => messageApi(token, o.buyer_name, body, o.ebay_item_id),
     ]);
     if (refused) return json({ error: `eBay didn’t send it: ${refused}` }, 400);
   } catch (err) {
@@ -187,8 +225,10 @@ Deno.serve(async (req) => {
   try {
     const token = await accessToken();
     let pics = '';
+    const hosted: { url: string; name: string }[] = [];
     for (let i = 0; i < media.length; i++) {
-      pics += `<MessageMedia><MediaURL>${esc(await ebayPicture(token, media[i].url))}</MediaURL><MediaName>${esc(media[i].name || `Photo ${i + 1}`)}</MediaName></MessageMedia>`;
+      hosted.push({ url: await ebayPicture(token, media[i].url), name: media[i].name || `Photo ${i + 1}` });
+      pics += `<MessageMedia><MediaURL>${esc(hosted[i].url)}</MediaURL><MediaName>${esc(hosted[i].name)}</MediaName></MessageMedia>`;
     }
     const item = m.item_id ? `<ItemID>${esc(m.item_id)}</ItemID>` : '';
     const to = `<RecipientID>${esc(m.sender)}</RecipientID>`;
@@ -205,6 +245,7 @@ Deno.serve(async (req) => {
     if (m.item_id) {
       ways.push(() => toPartner(token, m.item_id, m.sender, body, pics));
     }
+    ways.push(() => messageApi(token, m.sender, body, m.item_id, hosted));
     const refused = await sendFirst(m.id, ways);
     if (refused) return json({ error: `eBay didn’t send it: ${refused}` }, 400);
   } catch (err) {
