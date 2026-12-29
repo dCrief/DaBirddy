@@ -13,6 +13,7 @@
  * ebay_messages; answering either in the ledger fires a database trigger that posts
  * { action: 'offer_respond' | 'message_reply', id } here to send it to eBay (Trading API). An offer
  * answer carries the note typed with it (shop_offers.seller_message) as eBay's seller response.
+ * An offer still unanswered two hours before eBay expires it gets one reminder push (expiry_reminded_at).
  * Photos go both ways: a buyer's attached photos are kept on the message (ebay_messages.media), and
  * photos added to a reply in the ledger (reply_media, public shop-photos URLs) are put on eBay's
  * picture servers (Media API) and sent with it.
@@ -990,13 +991,30 @@ async function pullOffers(a: Account) {
         note: text(o.BuyerMessage) || null,
         created_at: o.CreatedTime ? text(o.CreatedTime) : undefined,
       }).select('id').maybeSingle();
-      if (error || !row) continue; // already have it
-      added++;
-      notifyLedger('ebay', {
-        title: text(o.BestOfferCodeType) === 'BuyerCounterOffer' ? 'eBay counter offer' : 'New eBay offer',
-        body: `${money(amount)} on ${l.title} from ${text(o.Buyer?.UserID) || 'a buyer'}`,
-        tag: `ebay-offer-${offerId}`,
-      });
+      if (!error && row) {
+        added++;
+        notifyLedger('ebay', {
+          title: text(o.BestOfferCodeType) === 'BuyerCounterOffer' ? 'eBay counter offer' : 'New eBay offer',
+          body: `${money(amount)} on ${l.title} from ${text(o.Buyer?.UserID) || 'a buyer'}`,
+          tag: `ebay-offer-${offerId}`,
+        });
+      }
+      // Two hours before an unanswered offer expires on eBay (48 hours after it came in), a reminder.
+      const created = Date.parse(text(o.CreatedTime));
+      const expires = Date.parse(text(o.ExpirationTime)) || (created ? created + 48 * 3600e3 : NaN);
+      const left = expires - Date.now();
+      if (left > 0 && left <= 2 * 3600e3) {
+        const { data: claimed } = await db.from('shop_offers').update({ expiry_reminded_at: new Date().toISOString() })
+          .eq('ebay_offer_id', offerId).eq('status', 'pending').is('expiry_reminded_at', null).select('id').maybeSingle();
+        if (claimed) {
+          const mins = Math.max(1, Math.round(left / 60e3));
+          notifyLedger('ebay', {
+            title: 'eBay offer expires soon',
+            body: `${money(amount)} on ${l.title} from ${text(o.Buyer?.UserID) || 'a buyer'} expires in ${mins >= 90 ? 'about 2 hours' : mins >= 60 ? 'about an hour' : `${mins} min`}. Answer it before it lapses.`,
+            tag: `ebay-offer-expiring-${offerId}`,
+          });
+        }
+      }
     }
   }
   // Still "new" here but gone from eBay: the buyer withdrew it, it expired, or it was answered on eBay.
