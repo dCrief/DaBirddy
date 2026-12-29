@@ -19,7 +19,7 @@
  *
  * The other way: each listing has a "List on Whatnot" switch (shop_listings.whatnot). When it's
  * on and the card is live, the card is a Buy It Now product on Whatnot at the shop quantity and the
- * shop price + 5% rounded up (the product is created the first time, after checking Whatnot for one
+ * shop price + 11% rounded up (the product is created the first time, after checking Whatnot for one
  * with the same external_id). Otherwise its Whatnot stock is 0, and switching it off also takes it
  * off the Whatnot shop. Any change to the switch, quantity, status or price marks the listing
  * whatnot_dirty and a trigger posts { action: 'push', id }; the tick pushes anything still dirty.
@@ -390,8 +390,8 @@ const CONDITION: Record<string, { label: string; note: string }> = {
 };
 const PHOTO_BASE = `${Deno.env.get('SUPABASE_URL')}/storage/v1/object/public/shop-photos/`;
 
-/** Whatnot price: shop price + 5%, rounded up to the next whole dollar. */
-const whatnotPrice = (price: number) => Math.ceil(Math.round(Number(price) * 105) / 100);
+/** Whatnot price: shop price + 11%, rounded up to the next whole dollar. */
+const whatnotPrice = (price: number) => Math.ceil(Math.round(Number(price) * 111) / 100);
 /** Which package a card ships in on Whatnot, from its Whatnot price. */
 const profileFor = (price: number): ProfileKey => (whatnotPrice(price) > BUBBLE_OVER ? 'bubble' : 'cards');
 
@@ -465,7 +465,7 @@ const firstVariant = async (pid: string): Promise<string | null> => (await wn(`/
 
 /**
  * Make Whatnot match one listing. With the Whatnot switch on and the card live, it is on Whatnot as
- * Buy It Now at the shop quantity and shop price + 5% (the product is created the first time).
+ * Buy It Now at the shop quantity and shop price + 11% (the product is created the first time).
  * Otherwise its Whatnot stock is 0 and, if the switch is off, it's taken off the Whatnot shop.
  */
 async function push(id: string): Promise<{ ok: boolean; qty?: number; created?: boolean; error?: string; skipped?: string }> {
