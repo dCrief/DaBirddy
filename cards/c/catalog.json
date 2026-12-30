@@ -2620,6 +2620,64 @@
     "listedAt": "2026-12-05T16:33:41.493271+00:00"
    }
   },
+  "11b09141-e907-408b-a148-5939fb79ef45": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "alakazam-base-set-1-102-holo-11b09141",
+   "hash": "2lamfd",
+   "card": {
+    "id": "11b09141-e907-408b-a148-5939fb79ef45",
+    "stock": "S0720",
+    "title": "Alakazam",
+    "set": "Base Set",
+    "number": "1/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 6900,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/423ccbf8-13fa-4ae1-b185-9f02b8b02664_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/423ccbf8-13fa-4ae1-b185-9f02b8b02664.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b39f0dde-5038-4bb1-9ad2-4e34cd96f611_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b39f0dde-5038-4bb1-9ad2-4e34cd96f611.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6fba8f38-1d7f-41a3-98ee-ba492f7c2268_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6fba8f38-1d7f-41a3-98ee-ba492f7c2268.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/79d980ee-21eb-4914-bc39-c48dc7c5d591_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/79d980ee-21eb-4914-bc39-c48dc7c5d591.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3d92d9a9-793e-46a3-acaa-58e303e0e4ed_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3d92d9a9-793e-46a3-acaa-58e303e0e4ed.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ab69ce9d-0c81-47e8-b6f3-beea3337426d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ab69ce9d-0c81-47e8-b6f3-beea3337426d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7d884844-3c45-472f-9938-f514eb634f77_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7d884844-3c45-472f-9938-f514eb634f77.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/63fc858a-cc4a-4d83-9616-5fd3e67b3a14_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/63fc858a-cc4a-4d83-9616-5fd3e67b3a14.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e24d7477-694e-48b4-a7f5-89bbd05a6aeb_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e24d7477-694e-48b4-a7f5-89bbd05a6aeb.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:23:02.209468+00:00"
+   }
+  },
   "12074dc3-4862-4ad0-9db6-e1a02f6bd982": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -2814,6 +2872,56 @@
      }
     ],
     "listedAt": "2026-12-28T01:48:18.316328+00:00"
+   }
+  },
+  "14250c6a-c06b-4734-a33b-c83f43486e72": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "clefairy-swirl-base-set-2-6-130-holo-14250c6a",
+   "hash": "1xxw23",
+   "card": {
+    "id": "14250c6a-c06b-4734-a33b-c83f43486e72",
+    "stock": "S0710",
+    "title": "Clefairy 💫SWIRL💫",
+    "set": "Base Set 2",
+    "number": "6/130",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1300,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f9b32b9f-e547-4bb2-9fd1-3a58c3ca46c9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f9b32b9f-e547-4bb2-9fd1-3a58c3ca46c9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/60678f60-bf39-4fd7-a117-071b53efdb50_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/60678f60-bf39-4fd7-a117-071b53efdb50.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2d4d724f-115f-42eb-86ad-6aa07f50586b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2d4d724f-115f-42eb-86ad-6aa07f50586b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fd13e3b4-1d9c-4b22-940e-908697a1c5b5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fd13e3b4-1d9c-4b22-940e-908697a1c5b5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/54762ba8-cdf8-4872-b2e8-5df1460a909c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/54762ba8-cdf8-4872-b2e8-5df1460a909c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/77eac286-48c9-4663-abba-c51cacabc725_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/77eac286-48c9-4663-abba-c51cacabc725.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4e83efc7-e526-4bbf-8ab0-6999667926fc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4e83efc7-e526-4bbf-8ab0-6999667926fc.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:59:41.733173+00:00"
    }
   },
   "159571b6-f3ab-41d3-88a2-ed1d041c9fb2": {
@@ -4745,6 +4853,60 @@
      }
     ],
     "listedAt": "2026-11-20T15:34:26.049032+00:00"
+   }
+  },
+  "2448613f-9445-4fd7-a981-6d17a062896b": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "chansey-base-set-2-3-130-holo-2448613f",
+   "hash": "km37hi",
+   "card": {
+    "id": "2448613f-9445-4fd7-a981-6d17a062896b",
+    "stock": "S0709",
+    "title": "Chansey",
+    "set": "Base Set 2",
+    "number": "3/130",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8fb94898-6b6b-488f-8956-dfeeb9bc5fb5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8fb94898-6b6b-488f-8956-dfeeb9bc5fb5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/db083dcb-e327-478a-9b10-3e440e39dc06_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/db083dcb-e327-478a-9b10-3e440e39dc06.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3d27fd2e-022a-4e02-90c9-f80bb2262cb8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3d27fd2e-022a-4e02-90c9-f80bb2262cb8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b165cdd2-3888-49b4-a8e8-67a4de382700_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b165cdd2-3888-49b4-a8e8-67a4de382700.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4ac98629-17d4-4297-8ffa-e5bcf23b224e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4ac98629-17d4-4297-8ffa-e5bcf23b224e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/52e954be-b525-4a07-9a41-5dadfed807d7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/52e954be-b525-4a07-9a41-5dadfed807d7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f297fda5-ea90-440e-a4b4-ad5b6514c401_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f297fda5-ea90-440e-a4b4-ad5b6514c401.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a062b51e-4058-4bf7-9df3-e4617edc6e1d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a062b51e-4058-4bf7-9df3-e4617edc6e1d.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:58:11.977086+00:00"
    }
   },
   "24d60dde-71ef-4d04-9fdc-8c6144719c55": {
@@ -7657,6 +7819,60 @@
     "listedAt": "2026-12-02T23:12:41.523245+00:00"
    }
   },
+  "35a77c85-5a9d-4331-babd-ca5d3e3863de": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "clefable-base-set-2-5-130-holo-35a77c85",
+   "hash": "1wl749a",
+   "card": {
+    "id": "35a77c85-5a9d-4331-babd-ca5d3e3863de",
+    "stock": "S0718",
+    "title": "Clefable",
+    "set": "Base Set 2",
+    "number": "5/130",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1400,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/47b10559-f455-4bf5-b518-2b2fd4c6894c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/47b10559-f455-4bf5-b518-2b2fd4c6894c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1e2b4536-886a-451d-a54e-d6ac26fcc709_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1e2b4536-886a-451d-a54e-d6ac26fcc709.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2b31217e-e2e1-48de-bef3-3e0067f7c620_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2b31217e-e2e1-48de-bef3-3e0067f7c620.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/261bdd81-5d57-4b92-bf5b-05fe5bdbae01_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/261bdd81-5d57-4b92-bf5b-05fe5bdbae01.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c4835a19-47c0-40ac-853d-3064323b34b7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c4835a19-47c0-40ac-853d-3064323b34b7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bc56a2d9-67b9-4210-88a7-b81b51938185_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bc56a2d9-67b9-4210-88a7-b81b51938185.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/547afd2c-a887-42aa-a5a9-55f4fbfe49d5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/547afd2c-a887-42aa-a5a9-55f4fbfe49d5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/346702b5-3624-4eb4-8ed8-b3f8dbdd6bf4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/346702b5-3624-4eb4-8ed8-b3f8dbdd6bf4.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:14:46.685576+00:00"
+   }
+  },
   "35be21ba-5555-4f4c-91e6-a99e9a10150c": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -7811,6 +8027,56 @@
      }
     ],
     "listedAt": "2026-12-28T00:25:57.807533+00:00"
+   }
+  },
+  "366979ab-1731-4df9-8780-fb97af65c930": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "magmar-base-set-36-102-1st-edition-366979ab",
+   "hash": "1lsjfz8",
+   "card": {
+    "id": "366979ab-1731-4df9-8780-fb97af65c930",
+    "stock": "S0711",
+    "title": "Magmar",
+    "set": "Base Set",
+    "number": "36/102",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1400,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4bfbbf35-684e-4af5-b688-e71ab251cb09_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4bfbbf35-684e-4af5-b688-e71ab251cb09.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9cf0247e-c49c-40fb-9bbe-b7560a418d8e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9cf0247e-c49c-40fb-9bbe-b7560a418d8e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d00fa80f-9225-4e42-aea9-66afe7d09802_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d00fa80f-9225-4e42-aea9-66afe7d09802.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/75c908fa-835d-4871-a632-fa3f8ca7dbbc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/75c908fa-835d-4871-a632-fa3f8ca7dbbc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82bf0122-9487-4ccc-9331-883f55ff16e6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82bf0122-9487-4ccc-9331-883f55ff16e6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3c50d513-67a3-404c-ad4c-b239911d559a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3c50d513-67a3-404c-ad4c-b239911d559a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2dee4961-4fde-4769-b4b2-170cf4458f3e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2dee4961-4fde-4769-b4b2-170cf4458f3e.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:04:08.702508+00:00"
    }
   },
   "3691ddb0-01a1-4c2a-8478-fda8489aaa83": {
@@ -8121,6 +8387,118 @@
    },
    "soldAt": "2026-12-25"
   },
+  "3a0b9cb6-f3cc-46ba-bebe-ce4bb2bc4e7c": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "kangaskhan-jungle-5-64-holo-3a0b9cb6",
+   "hash": "peo2z5",
+   "card": {
+    "id": "3a0b9cb6-f3cc-46ba-bebe-ce4bb2bc4e7c",
+    "stock": "S0707",
+    "title": "Kangaskhan",
+    "set": "Jungle",
+    "number": "5/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 800,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7ddd125b-59e6-467c-9e32-44f74370cb14_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7ddd125b-59e6-467c-9e32-44f74370cb14.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/142929f2-e730-47eb-aba6-e9130b45d1df_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/142929f2-e730-47eb-aba6-e9130b45d1df.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3ff6c0b1-9097-43f2-b700-18ae7697ef2c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3ff6c0b1-9097-43f2-b700-18ae7697ef2c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c40dd521-2bf5-4ad9-9519-7a5ec16bbb82_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c40dd521-2bf5-4ad9-9519-7a5ec16bbb82.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/11c0e19e-7640-40a2-9b4e-8d5ff3f6d1d9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/11c0e19e-7640-40a2-9b4e-8d5ff3f6d1d9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/acf78ca5-9319-494c-aad4-e73f6d378cf3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/acf78ca5-9319-494c-aad4-e73f6d378cf3.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/271d274f-e471-484a-8d65-3b6e85532635_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/271d274f-e471-484a-8d65-3b6e85532635.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ab92a138-7f4d-40ec-9e69-8c6751ac8ac3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ab92a138-7f4d-40ec-9e69-8c6751ac8ac3.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:55:44.129191+00:00"
+   }
+  },
+  "3aaa503a-a3ca-4554-b06a-8c02c5b8cd15": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "clefairy-base-set-2-6-130-holo-3aaa503a",
+   "hash": "zqfluu",
+   "card": {
+    "id": "3aaa503a-a3ca-4554-b06a-8c02c5b8cd15",
+    "stock": "S0705",
+    "title": "Clefairy",
+    "set": "Base Set 2",
+    "number": "6/130",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1100,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/95edae64-f43f-4d59-9c85-4cb734d2fe05_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/95edae64-f43f-4d59-9c85-4cb734d2fe05.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bed89c49-3eaa-494e-8b65-6ae4dc1366b2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bed89c49-3eaa-494e-8b65-6ae4dc1366b2.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0b6408ed-ecfb-4f4a-94da-72a2f82e756a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0b6408ed-ecfb-4f4a-94da-72a2f82e756a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/47722210-0538-4362-84dc-e2c9f7ddcb58_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/47722210-0538-4362-84dc-e2c9f7ddcb58.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/55c4b7ea-2256-47d9-8414-e833b92c18fc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/55c4b7ea-2256-47d9-8414-e833b92c18fc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7c32e2f1-b81b-4c9a-9c82-0f8e95fce6fc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7c32e2f1-b81b-4c9a-9c82-0f8e95fce6fc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aefa8c20-1010-48ed-adb7-885dd43afea1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aefa8c20-1010-48ed-adb7-885dd43afea1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/30a1f7be-7146-4d58-ba7f-8258e197a0ea_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/30a1f7be-7146-4d58-ba7f-8258e197a0ea.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e06c88a9-fcbe-424f-9532-97675f777871_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e06c88a9-fcbe-424f-9532-97675f777871.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:52:59.261098+00:00"
+   }
+  },
   "3ac147e4-0bdd-42b6-ab66-ee0d3f1d2c61": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -8173,6 +8551,56 @@
      }
     ],
     "listedAt": "2026-11-19T12:56:55.071446+00:00"
+   }
+  },
+  "3b3804f5-d6f2-4469-9e8a-9c38afdedf7a": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "wigglytuff-jungle-32-64-3b3804f5",
+   "hash": "1gvbuj4",
+   "card": {
+    "id": "3b3804f5-d6f2-4469-9e8a-9c38afdedf7a",
+    "stock": "S0714",
+    "title": "Wigglytuff",
+    "set": "Jungle",
+    "number": "32/64",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a48a4a2a-79ba-4110-b06a-59a694b8cc6b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a48a4a2a-79ba-4110-b06a-59a694b8cc6b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/70373deb-2e09-4916-8ee3-86d9cfd8fda5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/70373deb-2e09-4916-8ee3-86d9cfd8fda5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fdc49b76-62b9-4f83-a7b3-5c14a0bc54c0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fdc49b76-62b9-4f83-a7b3-5c14a0bc54c0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2849fea-683f-4fde-b78d-2578e4bceb22_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2849fea-683f-4fde-b78d-2578e4bceb22.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b6f63d3c-c2de-4286-b885-7bead9784873_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b6f63d3c-c2de-4286-b885-7bead9784873.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/119ff4d7-5c36-401e-9b7a-573a4d1d24f3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/119ff4d7-5c36-401e-9b7a-573a4d1d24f3.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/964fffe2-3dae-44d8-a49b-cd4f0f5521ae_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/964fffe2-3dae-44d8-a49b-cd4f0f5521ae.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:07:37.742326+00:00"
    }
   },
   "3b6924a9-c619-41b0-85a8-260e95c7e3ba": {
@@ -8365,7 +8793,8 @@
      }
     ],
     "listedAt": "2026-12-04T13:01:46.343639+00:00"
-   }
+   },
+   "missingSince": "2026-12-30T16:38:07.572Z"
   },
   "3d1ba8c0-834d-426d-855d-671c99da52de": {
    "firstSeen": "2026-12-18",
@@ -9378,6 +9807,60 @@
    },
    "soldAt": "2026-12-22"
   },
+  "4423c746-9c02-4de6-9b4b-44ba3560de16": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "zapdos-base-set-16-102-holo-4423c746",
+   "hash": "1ukpxrj",
+   "card": {
+    "id": "4423c746-9c02-4de6-9b4b-44ba3560de16",
+    "stock": "S0708",
+    "title": "Zapdos",
+    "set": "Base Set",
+    "number": "16/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 3400,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b59601df-ae76-40dc-9454-4bce905a8876_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b59601df-ae76-40dc-9454-4bce905a8876.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e2c4522c-4cfb-4e23-96c9-d24330646b2f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e2c4522c-4cfb-4e23-96c9-d24330646b2f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f2a27f81-3951-4ede-9052-d18b5c4d02b2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f2a27f81-3951-4ede-9052-d18b5c4d02b2.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/41e33968-8c6a-4c95-bb09-66d97fcc78e1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/41e33968-8c6a-4c95-bb09-66d97fcc78e1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f14d2d0f-83e4-4537-ac78-52bbaba34743_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f14d2d0f-83e4-4537-ac78-52bbaba34743.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/40c128c5-55f7-49fa-9150-13182e581387_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/40c128c5-55f7-49fa-9150-13182e581387.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/077a9ef7-c92e-4c5b-920e-b23cc11adb25_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/077a9ef7-c92e-4c5b-920e-b23cc11adb25.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d985df61-0afc-432c-a8e0-fed86b086adc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d985df61-0afc-432c-a8e0-fed86b086adc.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:56:55.284273+00:00"
+   }
+  },
   "4484f95b-4984-4966-9cad-857026a2feaf": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -10124,6 +10607,56 @@
     "listedAt": "2026-12-15T01:46:36.043631+00:00"
    }
   },
+  "4ab97026-789d-420b-aa7a-0f641da39db4": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "scyther-jungle-26-64-holo-4ab97026",
+   "hash": "19baz5d",
+   "card": {
+    "id": "4ab97026-789d-420b-aa7a-0f641da39db4",
+    "stock": "S0713",
+    "title": "Scyther",
+    "set": "Jungle",
+    "number": "26/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1200,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/05d28761-3e6f-4506-9c5a-82a1d1cee60d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/05d28761-3e6f-4506-9c5a-82a1d1cee60d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8aafd4cd-e121-4d0d-a7b9-012977bb73c4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8aafd4cd-e121-4d0d-a7b9-012977bb73c4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0f0dca77-9eeb-4ccc-bc0e-4ae5a5e6078a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0f0dca77-9eeb-4ccc-bc0e-4ae5a5e6078a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0de9f80c-4aa9-44b1-aceb-42f0a3b78b5d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0de9f80c-4aa9-44b1-aceb-42f0a3b78b5d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d72040d9-eed0-4ba9-ac76-2a27d0dec575_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d72040d9-eed0-4ba9-ac76-2a27d0dec575.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/17a1ab9e-04b6-48f1-9fb7-b3d648d5cc2a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/17a1ab9e-04b6-48f1-9fb7-b3d648d5cc2a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a62f3a24-3a34-48fe-99ad-8f3c59bd19cb_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a62f3a24-3a34-48fe-99ad-8f3c59bd19cb.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:06:31.684567+00:00"
+   }
+  },
   "4b6334c0-53f2-4779-a7dc-d542c68a78af": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-28",
@@ -10364,6 +10897,52 @@
      }
     ],
     "listedAt": "2026-12-15T02:20:23.252896+00:00"
+   }
+  },
+  "4c7eabdf-760f-41ac-a7ef-1692a5599512": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "poliwrath-base-set-13-102-holo-4c7eabdf",
+   "hash": "11qvwnt",
+   "card": {
+    "id": "4c7eabdf-760f-41ac-a7ef-1692a5599512",
+    "stock": "S0702",
+    "title": "Poliwrath",
+    "set": "Base Set",
+    "number": "13/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 5500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c44eef86-745c-47d3-868b-719d0447843c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c44eef86-745c-47d3-868b-719d0447843c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6c3e0f7e-872e-4875-ac65-c69c5cbecb89_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6c3e0f7e-872e-4875-ac65-c69c5cbecb89.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/000074ef-c7ec-4bea-ac3a-26a2012d71fd_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/000074ef-c7ec-4bea-ac3a-26a2012d71fd.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/da34093b-c792-4f5c-9c4b-294e8a62cc72_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/da34093b-c792-4f5c-9c4b-294e8a62cc72.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/29b43c1b-ed7f-4fb6-b3e8-ced7538a5abf_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/29b43c1b-ed7f-4fb6-b3e8-ced7538a5abf.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ec197e34-c85a-4fd6-9664-ff11b8fbf694_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ec197e34-c85a-4fd6-9664-ff11b8fbf694.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:47:50.099264+00:00"
    }
   },
   "4c873487-d083-4656-9cea-9c6ae10ddcb3": {
@@ -11735,6 +12314,68 @@
     "listedAt": "2026-11-25T19:04:51.482412+00:00"
    }
   },
+  "5e1200f5-7eb8-449a-8df6-0df8f082ddbc": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "flareon-jungle-3-64-1st-edition-5e1200f5",
+   "hash": "13nqu0u",
+   "card": {
+    "id": "5e1200f5-7eb8-449a-8df6-0df8f082ddbc",
+    "stock": "S0697",
+    "title": "Flareon",
+    "set": "Jungle",
+    "number": "3/64",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 9500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82916f94-9b0c-46ac-a259-833fcdf8b5e0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82916f94-9b0c-46ac-a259-833fcdf8b5e0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c6100c13-30e4-4184-a61d-dfbf57ea65ba_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c6100c13-30e4-4184-a61d-dfbf57ea65ba.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/79b82d91-3d0b-4d6e-8bad-3132874f339a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/79b82d91-3d0b-4d6e-8bad-3132874f339a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/74eb5988-5e2a-4d52-9e27-54b42aac544d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/74eb5988-5e2a-4d52-9e27-54b42aac544d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0134927d-72af-415b-a5a4-ba01115f8540_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0134927d-72af-415b-a5a4-ba01115f8540.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/be5beba4-9092-422a-bab0-d01aac356b07_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/be5beba4-9092-422a-bab0-d01aac356b07.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/09b2c759-7079-46ba-9f50-b281aa176ce6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/09b2c759-7079-46ba-9f50-b281aa176ce6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ddbedb5e-8ded-4aa4-874c-72de4aa76d61_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ddbedb5e-8ded-4aa4-874c-72de4aa76d61.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b0bc563b-8756-4912-952c-e228c6e8ecee_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b0bc563b-8756-4912-952c-e228c6e8ecee.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4685caa5-8028-4358-b1a0-19928c72ef73_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4685caa5-8028-4358-b1a0-19928c72ef73.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:25:16.038511+00:00"
+   }
+  },
   "5f7a8cf5-ac6b-4e24-8cd2-f1a9c2586897": {
    "firstSeen": "2026-12-28",
    "updated": "2026-12-28",
@@ -12122,6 +12763,64 @@
     "listedAt": "2026-12-05T16:50:55.169923+00:00"
    }
   },
+  "61af6683-86ef-44b6-a78a-c6055c2e3057": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "zapdos-fossil-15-62-holo-61af6683",
+   "hash": "jhjfyn",
+   "card": {
+    "id": "61af6683-86ef-44b6-a78a-c6055c2e3057",
+    "stock": "S0717",
+    "title": "Zapdos",
+    "set": "Fossil",
+    "number": "15/62",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c5002d3e-8f85-42f1-999c-a8c163b3429f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c5002d3e-8f85-42f1-999c-a8c163b3429f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/096b58bf-9c5b-49e8-bec8-380930294a0f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/096b58bf-9c5b-49e8-bec8-380930294a0f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3619a2cd-65cb-4b70-a14d-b98eba17906b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3619a2cd-65cb-4b70-a14d-b98eba17906b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e06d3d77-05f2-4f01-b913-d7c31b5d8458_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e06d3d77-05f2-4f01-b913-d7c31b5d8458.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/44fc3545-e907-4583-9539-2ea3032d560f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/44fc3545-e907-4583-9539-2ea3032d560f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/98f59877-b912-4c9c-b41a-452d26f0bbb2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/98f59877-b912-4c9c-b41a-452d26f0bbb2.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a5e05829-0f5a-46db-a1b4-ee243ced6526_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a5e05829-0f5a-46db-a1b4-ee243ced6526.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4ad55b6f-8e5c-4a90-96de-20bd241fdd73_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4ad55b6f-8e5c-4a90-96de-20bd241fdd73.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1116ea15-fce2-4ced-92ce-3a9e2d0ff332_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1116ea15-fce2-4ced-92ce-3a9e2d0ff332.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:13:23.372195+00:00"
+   }
+  },
   "61b5c685-2ef9-4005-adfe-9b46cea66e62": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-28",
@@ -12236,6 +12935,60 @@
      }
     ],
     "listedAt": "2026-12-15T02:06:54.676983+00:00"
+   }
+  },
+  "628bcb05-8d14-4494-a0f9-d9057a5938e6": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "victreebel-jungle-14-64-holo-628bcb05",
+   "hash": "hjjtb",
+   "card": {
+    "id": "628bcb05-8d14-4494-a0f9-d9057a5938e6",
+    "stock": "S0719",
+    "title": "Victreebel",
+    "set": "Jungle",
+    "number": "14/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/be2f361c-b0e0-4194-b002-e3434d568d2d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/be2f361c-b0e0-4194-b002-e3434d568d2d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/67d40b31-7b25-42d9-9e9a-c0d2819280af_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/67d40b31-7b25-42d9-9e9a-c0d2819280af.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82f0c6a3-319c-4368-8dd9-c3f9360daf70_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82f0c6a3-319c-4368-8dd9-c3f9360daf70.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c77d5216-42d3-4cd5-8916-46edfc6c5d8a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c77d5216-42d3-4cd5-8916-46edfc6c5d8a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c9099d05-3423-402d-aa38-4ff966637b13_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c9099d05-3423-402d-aa38-4ff966637b13.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cbeb7f16-fac7-4657-a31b-ef1de28ed522_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cbeb7f16-fac7-4657-a31b-ef1de28ed522.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2c155311-49a6-488c-9845-0186f64a297b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2c155311-49a6-488c-9845-0186f64a297b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/15666f5b-7e3c-4316-add9-f26ed63ad2e6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/15666f5b-7e3c-4316-add9-f26ed63ad2e6.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:16:15.908607+00:00"
    }
   },
   "6291ca20-efdc-44c2-ae8b-85c2dced6524": {
@@ -12479,6 +13232,60 @@
      }
     ],
     "listedAt": "2026-12-14T21:58:27.294094+00:00"
+   }
+  },
+  "654e99af-bd10-41a0-b01e-461cc68503b7": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "hitmonchan-base-set-7-102-holo-654e99af",
+   "hash": "1uga02s",
+   "card": {
+    "id": "654e99af-bd10-41a0-b01e-461cc68503b7",
+    "stock": "S0716",
+    "title": "Hitmonchan",
+    "set": "Base Set",
+    "number": "7/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1200,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/47766a94-e1fe-45dc-9722-50354ed75a64_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/47766a94-e1fe-45dc-9722-50354ed75a64.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c9c8fd7d-5d42-4b57-bce8-21a0aba396ea_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c9c8fd7d-5d42-4b57-bce8-21a0aba396ea.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4c06b444-2261-4a4c-994a-47b43329bfbd_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4c06b444-2261-4a4c-994a-47b43329bfbd.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a099e7f6-0ab0-4a2e-8474-7a00604a1e59_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a099e7f6-0ab0-4a2e-8474-7a00604a1e59.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa22dab2-8d0d-494e-a5f8-7e7df13074be_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa22dab2-8d0d-494e-a5f8-7e7df13074be.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f7efec1-e7c5-4731-928f-dbe97aa537de_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f7efec1-e7c5-4731-928f-dbe97aa537de.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5926fd92-1456-4630-8e2f-deafc5a0a61c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5926fd92-1456-4630-8e2f-deafc5a0a61c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8b4d9de5-2c55-4e6e-bdf7-d19f8ca1665c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8b4d9de5-2c55-4e6e-bdf7-d19f8ca1665c.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:11:53.991734+00:00"
    }
   },
   "65cb28de-e61a-4ca9-86bf-8a8687b32f2f": {
@@ -13227,6 +14034,60 @@
      }
     ],
     "listedAt": "2026-12-30T03:50:32.677251+00:00"
+   }
+  },
+  "6b6970b5-6fd7-4f68-a811-614ae30f5307": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "trapinch-dragon-79-97-reverse-holo-6b6970b5",
+   "hash": "1w8q27p",
+   "card": {
+    "id": "6b6970b5-6fd7-4f68-a811-614ae30f5307",
+    "stock": "S0694",
+    "title": "Trapinch",
+    "set": "Dragon",
+    "number": "79/97",
+    "variant": "Reverse Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1100,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/238c002f-80dd-45e0-8a5e-299fd28d5d44_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/238c002f-80dd-45e0-8a5e-299fd28d5d44.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2b497200-0ce0-4ca8-97a7-139555d4683a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2b497200-0ce0-4ca8-97a7-139555d4683a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08885b99-049d-44e8-8e2e-cdb3bd967331_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08885b99-049d-44e8-8e2e-cdb3bd967331.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/37bf9ef8-86c2-405f-b4a8-bb6d8d37a61c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/37bf9ef8-86c2-405f-b4a8-bb6d8d37a61c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0a91233c-b592-4765-8bdc-6c4ab705faef_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0a91233c-b592-4765-8bdc-6c4ab705faef.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/83612f8d-b634-492c-9299-bc47a425fdf4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/83612f8d-b634-492c-9299-bc47a425fdf4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d409b597-28c2-41e4-912c-bc8d5b404bce_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d409b597-28c2-41e4-912c-bc8d5b404bce.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/19b9ffdf-707f-4e8f-9411-7df9502274ee_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/19b9ffdf-707f-4e8f-9411-7df9502274ee.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:17:02.556784+00:00"
    }
   },
   "6b973b4d-82dd-4fee-aa58-ecded2ad0dc1": {
@@ -17659,6 +18520,60 @@
     "listedAt": "2026-12-04T17:51:33.445069+00:00"
    }
   },
+  "8e5c2b5a-0c12-4fe0-a7c0-1d00444051cf": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "kangaskhan-jungle-5-64-holo-8e5c2b5a",
+   "hash": "qe8b92",
+   "card": {
+    "id": "8e5c2b5a-0c12-4fe0-a7c0-1d00444051cf",
+    "stock": "S0703",
+    "title": "Kangaskhan",
+    "set": "Jungle",
+    "number": "5/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1100,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d03ac2a9-cf8d-46b7-af57-c93f2c336d40_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d03ac2a9-cf8d-46b7-af57-c93f2c336d40.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/999135a9-96a7-4349-8df0-d3eeb850d3bd_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/999135a9-96a7-4349-8df0-d3eeb850d3bd.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e8f57920-968c-4955-aa12-e40dddcc5f72_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e8f57920-968c-4955-aa12-e40dddcc5f72.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cb8e4c8a-f20a-4ee5-81c4-a0f34f03e333_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cb8e4c8a-f20a-4ee5-81c4-a0f34f03e333.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3b56e567-60ab-42e0-b29a-68a9d501a51b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3b56e567-60ab-42e0-b29a-68a9d501a51b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e563780b-7d0c-4157-a348-20e471d2b976_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e563780b-7d0c-4157-a348-20e471d2b976.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a7c670c2-6f31-4b4c-8a6e-f41b29e8fe16_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a7c670c2-6f31-4b4c-8a6e-f41b29e8fe16.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b3d9870-4144-4f3b-b74c-ffb897b06c1a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b3d9870-4144-4f3b-b74c-ffb897b06c1a.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:49:47.385521+00:00"
+   }
+  },
   "8f9948ec-27b5-4311-b6ae-98dd02f74e4a": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -18719,7 +19634,7 @@
     ],
     "listedAt": "2026-12-30T00:55:06.006843+00:00"
    },
-   "missingSince": "2026-12-30T08:42:28.419Z"
+   "soldAt": "2026-12-30"
   },
   "9ca5f979-65bf-49cb-92bb-f472332c5f6b": {
    "firstSeen": "2026-12-18",
@@ -18824,6 +19739,60 @@
      }
     ],
     "listedAt": "2026-11-25T01:29:35.234347+00:00"
+   }
+  },
+  "9d007e21-9e93-41b7-8d95-3b4590f71d0e": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "charmander-base-set-46-102-1st-edition-9d007e21",
+   "hash": "if3jk2",
+   "card": {
+    "id": "9d007e21-9e93-41b7-8d95-3b4590f71d0e",
+    "stock": "S0701",
+    "title": "Charmander",
+    "set": "Base Set",
+    "number": "46/102",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 8800,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8cb96aa5-e1e4-4c3f-8177-7040d0b565dd_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8cb96aa5-e1e4-4c3f-8177-7040d0b565dd.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e6cb1721-3a0e-49b9-bd1e-d1deb17a4baa_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e6cb1721-3a0e-49b9-bd1e-d1deb17a4baa.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/21cdacac-f98c-44a3-a273-f6eee79df2d6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/21cdacac-f98c-44a3-a273-f6eee79df2d6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cc21fcec-c8cf-48cf-8940-9397429c7dbe_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cc21fcec-c8cf-48cf-8940-9397429c7dbe.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3bbb091f-e873-47c7-9812-ed8034408e8c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3bbb091f-e873-47c7-9812-ed8034408e8c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/41fcc8b1-b967-4fed-9939-f5a465e9a0f1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/41fcc8b1-b967-4fed-9939-f5a465e9a0f1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cbc65439-b914-4c68-9f61-42c57566ca85_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cbc65439-b914-4c68-9f61-42c57566ca85.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/59432a17-79f9-4dcd-9ff6-fe4a95314a39_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/59432a17-79f9-4dcd-9ff6-fe4a95314a39.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:37:44.598546+00:00"
    }
   },
   "9d892683-5c80-489e-9917-d3afdeb93d1f": {
@@ -20928,6 +21897,60 @@
    },
    "soldAt": "2026-12-22"
   },
+  "b04ef73c-540d-4709-85fa-103d556076f7": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "pichu-sandstorm-20-100-reverse-holo-b04ef73c",
+   "hash": "14xitaa",
+   "card": {
+    "id": "b04ef73c-540d-4709-85fa-103d556076f7",
+    "stock": "S0695",
+    "title": "Pichu",
+    "set": "Sandstorm",
+    "number": "20/100",
+    "variant": "Reverse Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 10700,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/09ef67f5-c449-47af-a7f6-8bacaa2bce86_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/09ef67f5-c449-47af-a7f6-8bacaa2bce86.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1586d463-898d-4b37-af7e-9a034a5002ad_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1586d463-898d-4b37-af7e-9a034a5002ad.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a6927a7c-c299-462e-9668-076dfd26dfde_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a6927a7c-c299-462e-9668-076dfd26dfde.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f4c99233-ec6f-4576-9274-8aee1020a7b8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f4c99233-ec6f-4576-9274-8aee1020a7b8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2af621ad-30ba-4a8d-bc12-fd69a1b744ed_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2af621ad-30ba-4a8d-bc12-fd69a1b744ed.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f8f232f1-a9e7-4525-82e1-a52800634ae4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f8f232f1-a9e7-4525-82e1-a52800634ae4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cccaf4af-4c9e-4222-a5f2-f523c603f715_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cccaf4af-4c9e-4222-a5f2-f523c603f715.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dfed151b-e889-4c32-bf86-6895172a47b2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dfed151b-e889-4c32-bf86-6895172a47b2.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:19:53.890062+00:00"
+   }
+  },
   "b0995628-e6a4-452b-bd9d-b69eb3f8ee4e": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -21742,6 +22765,60 @@
     "listedAt": "2026-12-30T00:02:54.786473+00:00"
    }
   },
+  "b763b648-eec6-47a9-863e-26c1bfb29427": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "zapdos-base-set-2-20-130-holo-b763b648",
+   "hash": "r04699",
+   "card": {
+    "id": "b763b648-eec6-47a9-863e-26c1bfb29427",
+    "stock": "S0722",
+    "title": "Zapdos",
+    "set": "Base Set 2",
+    "number": "20/130",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 5200,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f362faf-c9cb-4e23-a23e-314924939255_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f362faf-c9cb-4e23-a23e-314924939255.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6848038f-7d04-404e-8d96-6526016443b0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6848038f-7d04-404e-8d96-6526016443b0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/83b44b4d-8bd8-4abf-8040-1009f87a3e1a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/83b44b4d-8bd8-4abf-8040-1009f87a3e1a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/350ba624-e77b-4648-9725-512ec9f8b46b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/350ba624-e77b-4648-9725-512ec9f8b46b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fff4dc4d-0ba9-4890-88bc-b58ce72678c1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fff4dc4d-0ba9-4890-88bc-b58ce72678c1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dea5c693-0931-40da-a477-2dfc9fe53d9f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dea5c693-0931-40da-a477-2dfc9fe53d9f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2fbe8462-088d-4494-bd55-fc4143813969_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2fbe8462-088d-4494-bd55-fc4143813969.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/14650c7e-f5a2-44b2-ab49-776f2edceb51_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/14650c7e-f5a2-44b2-ab49-776f2edceb51.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:31:46.633391+00:00"
+   }
+  },
   "b7c17113-7f18-49b5-85d8-4726149517e2": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-28",
@@ -21840,6 +22917,64 @@
      }
     ],
     "listedAt": "2026-12-30T00:36:55.624303+00:00"
+   }
+  },
+  "b8069a37-7024-4185-8ac5-8e1b8a0c84af": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "nidoking-base-set-11-102-holo-b8069a37",
+   "hash": "ror75c",
+   "card": {
+    "id": "b8069a37-7024-4185-8ac5-8e1b8a0c84af",
+    "stock": "S0715",
+    "title": "Nidoking",
+    "set": "Base Set",
+    "number": "11/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 3800,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/75663585-c508-478a-832d-6295ee4e7033_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/75663585-c508-478a-832d-6295ee4e7033.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/657dc1c2-f7d3-4b9d-9753-df87811939ee_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/657dc1c2-f7d3-4b9d-9753-df87811939ee.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9107a7cb-78d0-4072-8d01-69d4555f0498_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9107a7cb-78d0-4072-8d01-69d4555f0498.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ca561712-75c0-4151-8ac0-7b7610e576c5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ca561712-75c0-4151-8ac0-7b7610e576c5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/06864420-f256-41fb-8ea1-8a96e98abaad_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/06864420-f256-41fb-8ea1-8a96e98abaad.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4fd20236-571e-4dfe-8449-6399416da4c0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4fd20236-571e-4dfe-8449-6399416da4c0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/05641d68-b0eb-4fe5-bffd-299abf186d1c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/05641d68-b0eb-4fe5-bffd-299abf186d1c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b401a70f-f5cc-46fc-8e65-d15dc5f52926_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b401a70f-f5cc-46fc-8e65-d15dc5f52926.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1a8165c2-d9c0-429d-b67b-e0965bfa9df4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1a8165c2-d9c0-429d-b67b-e0965bfa9df4.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:10:09.844862+00:00"
    }
   },
   "b82031b5-8452-49f8-bfe3-195c93b696e5": {
@@ -22036,6 +23171,64 @@
      }
     ],
     "listedAt": "2026-12-02T12:20:56.656342+00:00"
+   }
+  },
+  "ba3bfb84-14c6-41b7-9e46-4392a6662ab5": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "victreebel-jungle-14-64-holo-ba3bfb84",
+   "hash": "c5kt2y",
+   "card": {
+    "id": "ba3bfb84-14c6-41b7-9e46-4392a6662ab5",
+    "stock": "S0721",
+    "title": "Victreebel",
+    "set": "Jungle",
+    "number": "14/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1400,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4373d589-cd75-4ee2-96bb-0cfbd2cb47cc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4373d589-cd75-4ee2-96bb-0cfbd2cb47cc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e3f1a494-fff8-45e8-9102-84be955cb925_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e3f1a494-fff8-45e8-9102-84be955cb925.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/171a8151-13c3-4826-87c1-5bb6e4f942de_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/171a8151-13c3-4826-87c1-5bb6e4f942de.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ab062e5-d7dc-4086-9bef-946f1fd328ee_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ab062e5-d7dc-4086-9bef-946f1fd328ee.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/22be47b2-e973-4824-aaf9-f12a53a95695_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/22be47b2-e973-4824-aaf9-f12a53a95695.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ddfe16ed-c4c1-4efb-9dbf-9302c5e847fa_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ddfe16ed-c4c1-4efb-9dbf-9302c5e847fa.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/88dcbf4e-f049-4c93-948c-e8c112ba5b7e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/88dcbf4e-f049-4c93-948c-e8c112ba5b7e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fb555051-7360-4c90-9df5-736dfe17c7e8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fb555051-7360-4c90-9df5-736dfe17c7e8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e10addab-a6ed-474b-988d-7515dbc70555_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e10addab-a6ed-474b-988d-7515dbc70555.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:30:34.024201+00:00"
    }
   },
   "ba6c667b-b062-4e2b-8b52-3913b54fd63c": {
@@ -23168,6 +24361,60 @@
     "listedAt": "2026-12-12T02:20:54.737608+00:00"
    }
   },
+  "c206c2aa-42a6-4c25-a8a4-de9f7c26a07a": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "zapdos-base-set-16-102-holo-c206c2aa",
+   "hash": "dt3ej8",
+   "card": {
+    "id": "c206c2aa-42a6-4c25-a8a4-de9f7c26a07a",
+    "stock": "S0712",
+    "title": "Zapdos",
+    "set": "Base Set",
+    "number": "16/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ad88c332-77b9-4f4b-b140-91d6b2108f5c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ad88c332-77b9-4f4b-b140-91d6b2108f5c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ebf3aa5-1922-4fe8-89c8-3b7fe716c416_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ebf3aa5-1922-4fe8-89c8-3b7fe716c416.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e4602507-c644-4503-9f07-cf5fd76721f8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e4602507-c644-4503-9f07-cf5fd76721f8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/de1a5de0-636f-40ba-8f39-48330e402287_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/de1a5de0-636f-40ba-8f39-48330e402287.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/42d35ce8-ed0c-48f7-a704-865260aeccc5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/42d35ce8-ed0c-48f7-a704-865260aeccc5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/09a46cfb-b960-4d08-90ef-3d82d1c4f7dc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/09a46cfb-b960-4d08-90ef-3d82d1c4f7dc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3425c266-f1be-4407-b67c-502ec406c2b4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3425c266-f1be-4407-b67c-502ec406c2b4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bc675dd4-feaf-4c59-bf12-f867d6d4da62_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bc675dd4-feaf-4c59-bf12-f867d6d4da62.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:05:27.242343+00:00"
+   }
+  },
   "c2127906-245d-496c-9ef7-3140948abc5d": {
    "firstSeen": "2026-12-28",
    "updated": "2026-12-28",
@@ -23220,6 +24467,64 @@
      }
     ],
     "listedAt": "2026-12-28T00:28:59.971155+00:00"
+   }
+  },
+  "c28a9098-f051-4b0b-bca5-2ef4162e626a": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "magnemite-base-set-53-102-1st-edition-c28a9098",
+   "hash": "1kjsthx",
+   "card": {
+    "id": "c28a9098-f051-4b0b-bca5-2ef4162e626a",
+    "stock": "S0706",
+    "title": "Magnemite",
+    "set": "Base Set",
+    "number": "53/102",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 800,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/936b1688-b879-4b51-bd65-8cbe6ed86704_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/936b1688-b879-4b51-bd65-8cbe6ed86704.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/41594d23-c571-44fd-9226-69463cc5fcce_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/41594d23-c571-44fd-9226-69463cc5fcce.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4554fa28-ff21-4086-bce4-32c33d41a794_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4554fa28-ff21-4086-bce4-32c33d41a794.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f9fe6942-19e7-459d-be55-9db2f8ac9d0f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f9fe6942-19e7-459d-be55-9db2f8ac9d0f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/15ef8699-353a-402b-991d-8a23769233d9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/15ef8699-353a-402b-991d-8a23769233d9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/756e11d3-5829-42d7-9ce1-c5939345a287_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/756e11d3-5829-42d7-9ce1-c5939345a287.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2e5bb72-787c-4ea4-8871-a43bf012d0e7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2e5bb72-787c-4ea4-8871-a43bf012d0e7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f437220e-d034-4e88-8f55-45ee4b934b8d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f437220e-d034-4e88-8f55-45ee4b934b8d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/af95f19b-ae6f-4493-9034-9623b817cfde_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/af95f19b-ae6f-4493-9034-9623b817cfde.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:54:27.438561+00:00"
    }
   },
   "c326554e-7923-41f0-965b-ee64c3dc6213": {
@@ -23894,6 +25199,64 @@
     "listedAt": "2026-11-25T19:29:17.666899+00:00"
    },
    "soldAt": "2026-12-22"
+  },
+  "cd9ea292-1119-43df-bb66-dbc558e7f2f9": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "gengar-fossil-5-62-holo-cd9ea292",
+   "hash": "1jddm1w",
+   "card": {
+    "id": "cd9ea292-1119-43df-bb66-dbc558e7f2f9",
+    "stock": "S0699",
+    "title": "Gengar",
+    "set": "Fossil",
+    "number": "5/62",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 11100,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4d41ea74-28e8-48a9-a8b3-31fccadc16aa_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4d41ea74-28e8-48a9-a8b3-31fccadc16aa.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0b284455-ff55-43bd-bc0d-a4aef8eec35b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0b284455-ff55-43bd-bc0d-a4aef8eec35b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6af8a031-ec0b-4ad6-bbf9-92c3c224b545_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6af8a031-ec0b-4ad6-bbf9-92c3c224b545.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/94876502-f5a6-4d73-8f11-d1db0eb65493_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/94876502-f5a6-4d73-8f11-d1db0eb65493.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2f0414d2-ae53-4216-bd93-9627b55f40ee_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2f0414d2-ae53-4216-bd93-9627b55f40ee.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e85a38ae-b0ff-4f14-983a-fd074dd5b0be_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e85a38ae-b0ff-4f14-983a-fd074dd5b0be.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5ed23441-4636-4897-964d-0d0b3e6df9d4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5ed23441-4636-4897-964d-0d0b3e6df9d4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5756091f-878d-4f35-8384-562207c9ed69_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5756091f-878d-4f35-8384-562207c9ed69.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/40b77839-a2b1-4c7f-b794-778f091b27bf_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/40b77839-a2b1-4c7f-b794-778f091b27bf.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:29:07.741108+00:00"
+   }
   },
   "ce061169-0e49-4c7e-893d-4e4230a4f753": {
    "firstSeen": "2026-12-18",
@@ -25830,6 +27193,64 @@
     "listedAt": "2026-12-30T00:56:54.61226+00:00"
    }
   },
+  "da64611f-6628-4d93-87d7-a69f03e66931": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "snorlax-jungle-11-64-holo-da64611f",
+   "hash": "22o2pa",
+   "card": {
+    "id": "da64611f-6628-4d93-87d7-a69f03e66931",
+    "stock": "S0698",
+    "title": "Snorlax",
+    "set": "Jungle",
+    "number": "11/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 5200,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/74f630c5-66f8-438f-8c09-2bfb9266347a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/74f630c5-66f8-438f-8c09-2bfb9266347a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4ae24bf4-1dc3-49c2-9053-6285e18c6fa0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4ae24bf4-1dc3-49c2-9053-6285e18c6fa0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c2a9b88e-5f51-44c2-a244-763c99524dfa_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c2a9b88e-5f51-44c2-a244-763c99524dfa.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1ca331dc-b7f3-40b7-b7f2-0b341e7420d5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1ca331dc-b7f3-40b7-b7f2-0b341e7420d5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8da1587c-b918-4d4d-9b82-bba148ee21a7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8da1587c-b918-4d4d-9b82-bba148ee21a7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/395b3677-8d49-46de-88ae-ab6914798b0e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/395b3677-8d49-46de-88ae-ab6914798b0e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5f09169a-f30a-43f3-9aa8-27ee1c8a49db_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5f09169a-f30a-43f3-9aa8-27ee1c8a49db.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9902be5c-7087-4b7b-a0dc-3d3518210e65_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9902be5c-7087-4b7b-a0dc-3d3518210e65.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5a318b8f-6f56-4dba-bf15-bfd5b90aed51_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5a318b8f-6f56-4dba-bf15-bfd5b90aed51.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:27:12.506481+00:00"
+   }
+  },
   "da6a70da-c100-49a8-afc7-b78c21b21ccc": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-18",
@@ -26413,6 +27834,64 @@
     "listedAt": "2026-11-01T15:20:23.585392+00:00"
    }
   },
+  "deb6ac08-f011-415d-ab8e-c3a7fe20f0ca": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "machamp-base-set-8-102-1st-edition-deb6ac08",
+   "hash": "s4wtm8",
+   "card": {
+    "id": "deb6ac08-f011-415d-ab8e-c3a7fe20f0ca",
+    "stock": "S0700",
+    "title": "Machamp",
+    "set": "Base Set",
+    "number": "8/102",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 8800,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/59aa5ce2-e042-4dac-8491-8f2d6e97cfd9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/59aa5ce2-e042-4dac-8491-8f2d6e97cfd9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/faf9f646-37f8-4d2f-ad5b-40dd65c884bf_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/faf9f646-37f8-4d2f-ad5b-40dd65c884bf.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f6bc19d5-081f-4c3c-b6bf-7594e0be5dfb_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f6bc19d5-081f-4c3c-b6bf-7594e0be5dfb.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b4f29a62-bb5b-4d66-b285-df14120f1b18_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b4f29a62-bb5b-4d66-b285-df14120f1b18.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/33654fc0-8048-4f42-9814-12c1aba596b3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/33654fc0-8048-4f42-9814-12c1aba596b3.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f6145340-fe0c-4e9e-b29e-3a21fbc8bd7b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f6145340-fe0c-4e9e-b29e-3a21fbc8bd7b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a85dfeba-5420-40b7-b1ee-a77b1d502489_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a85dfeba-5420-40b7-b1ee-a77b1d502489.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2c20bae8-9d1b-4ae5-ad72-581423547189_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2c20bae8-9d1b-4ae5-ad72-581423547189.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a83eb1c6-ad03-4eb7-85d2-1a70815f1486_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a83eb1c6-ad03-4eb7-85d2-1a70815f1486.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:32:23.022408+00:00"
+   }
+  },
   "df50a6b1-b134-489d-937a-2433a8b56da7": {
    "firstSeen": "2026-12-28",
    "updated": "2026-12-28",
@@ -26741,6 +28220,60 @@
      }
     ],
     "listedAt": "2026-12-28T00:56:55.344241+00:00"
+   }
+  },
+  "e1c398d8-e287-412f-8f1c-741d7bd83f2c": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "squirtle-team-magma-and-team-aqua-46-95-e1c398d8",
+   "hash": "11jcdsi",
+   "card": {
+    "id": "e1c398d8-e287-412f-8f1c-741d7bd83f2c",
+    "stock": "S0696",
+    "title": "Squirtle",
+    "set": "Team Magma & Team Aqua",
+    "number": "46/95",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 4400,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/567a7946-73f5-4b51-b5f2-8f611b0a4d0e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/567a7946-73f5-4b51-b5f2-8f611b0a4d0e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8dac3815-5937-4ea1-a391-bad0f932f2a6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8dac3815-5937-4ea1-a391-bad0f932f2a6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ec623aa0-90c4-4fe6-8485-f8f9391d9d83_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ec623aa0-90c4-4fe6-8485-f8f9391d9d83.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b39df135-e354-4cc8-bbc1-696d65b4ab82_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b39df135-e354-4cc8-bbc1-696d65b4ab82.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4b6708f2-a9be-4507-b1c1-a84887cd0a27_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4b6708f2-a9be-4507-b1c1-a84887cd0a27.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bcbe0d31-5038-4b65-b3ef-851e1c937e08_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bcbe0d31-5038-4b65-b3ef-851e1c937e08.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4b329716-dd9c-42c8-943a-705865d30820_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4b329716-dd9c-42c8-943a-705865d30820.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/11174ce6-6c75-4547-972e-934b6adfc1c0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/11174ce6-6c75-4547-972e-934b6adfc1c0.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:22:30.551864+00:00"
    }
   },
   "e31bb2d8-1ed7-4f66-a7f3-e3a47a1d4ae6": {
@@ -27324,6 +28857,72 @@
      }
     ],
     "listedAt": "2026-11-29T04:11:52.618406+00:00"
+   }
+  },
+  "e783c3fa-e4ad-4dea-a31b-63832a0035cd": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "kabuto-fossil-50-62-e783c3fa",
+   "hash": "b89roj",
+   "card": {
+    "id": "e783c3fa-e4ad-4dea-a31b-63832a0035cd",
+    "stock": "S0723",
+    "title": "Kabuto",
+    "set": "Fossil",
+    "number": "50/62",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 2100,
+    "quantity": 1,
+    "description": "W Stamp",
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f1b1d81f-5b85-4102-ba1f-d8b9b91d0ff4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f1b1d81f-5b85-4102-ba1f-d8b9b91d0ff4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e39d9ab2-70b2-4bae-a226-1e3d71d4050b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e39d9ab2-70b2-4bae-a226-1e3d71d4050b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d848a880-52f5-4bb9-a482-8df86e4f8ab0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d848a880-52f5-4bb9-a482-8df86e4f8ab0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08882ffe-dbe2-4272-91ba-652d9c75501d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08882ffe-dbe2-4272-91ba-652d9c75501d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b27ab5ba-7554-472b-b4f5-1057130ba797_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b27ab5ba-7554-472b-b4f5-1057130ba797.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dda7bd84-2b93-41f3-a3fc-824c3acc20d7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dda7bd84-2b93-41f3-a3fc-824c3acc20d7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4b770f6b-6d1b-4258-82a4-3233242f7495_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4b770f6b-6d1b-4258-82a4-3233242f7495.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b0980bc6-6a36-4048-adb5-caf3c192c684_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b0980bc6-6a36-4048-adb5-caf3c192c684.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6e2bd6f8-499b-4085-bc7d-604ecad7517d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6e2bd6f8-499b-4085-bc7d-604ecad7517d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8073eb40-14ae-4007-b13c-7cc81c413619_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8073eb40-14ae-4007-b13c-7cc81c413619.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/71d61452-0ee1-443a-8219-5dbb3260ac46_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/71d61452-0ee1-443a-8219-5dbb3260ac46.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T16:34:33.983304+00:00"
    }
   },
   "e79f8685-ed52-48d6-84d2-21bcfed1af0c": {
@@ -30327,6 +31926,60 @@
     "listedAt": "2026-12-24T19:12:16.75494+00:00"
    },
    "soldAt": "2026-12-30"
+  },
+  "fe10716e-4059-445a-9686-8bfc40405a04": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "magneton-fossil-11-62-holo-fe10716e",
+   "hash": "m7u5vw",
+   "card": {
+    "id": "fe10716e-4059-445a-9686-8bfc40405a04",
+    "stock": "S0704",
+    "title": "Magneton",
+    "set": "Fossil",
+    "number": "11/62",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1000,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e784f392-99a8-47e6-9229-a83cf0bd4f4c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e784f392-99a8-47e6-9229-a83cf0bd4f4c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2c0fa6ee-10f5-4f3d-890a-76a126540218_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2c0fa6ee-10f5-4f3d-890a-76a126540218.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ed22dfc2-170a-4102-92b6-dd1422a60d66_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ed22dfc2-170a-4102-92b6-dd1422a60d66.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6d1a4880-7100-484e-9f12-ea7918ed89a0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6d1a4880-7100-484e-9f12-ea7918ed89a0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a53f3451-a2b1-462e-848a-ca3f3a96fff5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a53f3451-a2b1-462e-848a-ca3f3a96fff5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3267ae82-eb39-4dfb-8478-5de6db0ee276_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3267ae82-eb39-4dfb-8478-5de6db0ee276.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2babba97-0486-4acc-b4aa-114d6b6ecce0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2babba97-0486-4acc-b4aa-114d6b6ecce0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5d0344c2-a8af-4f7c-ab98-176fe4950b0c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5d0344c2-a8af-4f7c-ab98-176fe4950b0c.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T15:50:54.851144+00:00"
+   }
   },
   "fe8be1c0-e115-4707-bcc5-00cbfc135a3d": {
    "firstSeen": "2026-12-18",
