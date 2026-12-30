@@ -2063,6 +2063,10 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     $('coAmountShow').textContent = money(Math.max(0, amount));
     $('coPctShow').textContent = base ? Math.round(amount / base * 1000) / 10 + '%' : '';
     $('coSend').textContent = full ? 'Check out at full price' : 'Send offer';
+    // Under 88% can't be sent: the button stays off and says where offers start.
+    var min = Math.ceil(base * CART_OFFER_MIN / 100), low = amount > 0 && amount < min;
+    $('coSend').disabled = !(amount > 0) || low;
+    $('coErr').textContent = low ? 'Offers on this cart start at ' + money(min) + ' (' + CART_OFFER_MIN + '%).' : '';
   }
   function coFromPct() {
     var amt = Math.round(cartOfferBase() * Number($('coPct').value) / 100);
