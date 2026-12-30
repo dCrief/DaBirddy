@@ -313,7 +313,7 @@
     ],
     "listedAt": "2026-12-24T19:20:53.74649+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "0229c5f1-7af6-4d20-b285-33e84e066b1c": {
    "firstSeen": "2026-12-18",
@@ -469,6 +469,60 @@
     "listedAt": "2026-12-12T02:55:51.406427+00:00"
    }
   },
+  "0287528c-a163-4491-8a4b-c5700e210a45": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "surfing-pikachu-wizards-black-star-promos-28-0287528c",
+   "hash": "1blfz8a",
+   "card": {
+    "id": "0287528c-a163-4491-8a4b-c5700e210a45",
+    "stock": "S0638",
+    "title": "Surfing Pikachu",
+    "set": "Wizards Black Star Promos",
+    "number": "28",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 5100,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/40049202-deb2-4b59-8e49-e4efc0676225_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/40049202-deb2-4b59-8e49-e4efc0676225.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1f655dda-8dfc-4115-98c6-2619b391ade1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1f655dda-8dfc-4115-98c6-2619b391ade1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1a0ee536-7a04-434f-bf80-81c339894613_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1a0ee536-7a04-434f-bf80-81c339894613.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2b8f1c14-9f3a-4193-a355-bf1dae0a5b29_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2b8f1c14-9f3a-4193-a355-bf1dae0a5b29.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a74c4607-c8fc-4233-931c-8fb8d372ae5a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a74c4607-c8fc-4233-931c-8fb8d372ae5a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f28a8c6-75ea-4355-985f-e1cd86eb3a14_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f28a8c6-75ea-4355-985f-e1cd86eb3a14.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3490d240-8802-49c0-aa2e-f30ad9cf5700_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3490d240-8802-49c0-aa2e-f30ad9cf5700.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ff30d2ae-0d5c-4686-88df-7197f95eba7f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ff30d2ae-0d5c-4686-88df-7197f95eba7f.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:27:56.878222+00:00"
+   }
+  },
   "029f03ae-fc41-46af-bc4b-13d9c74921f6": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -572,7 +626,7 @@
     ],
     "listedAt": "2026-12-24T19:30:01.250245+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "0531f64e-f543-4dcb-9d3c-7ab8e47b2940": {
    "firstSeen": "2026-12-21",
@@ -2194,6 +2248,60 @@
     "listedAt": "2026-12-16T05:45:47.158395+00:00"
    }
   },
+  "10becd38-2561-4fca-bd3b-1ff38512f989": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "kangaskhan-jungle-5-64-holo-10becd38",
+   "hash": "gt1lo5",
+   "card": {
+    "id": "10becd38-2561-4fca-bd3b-1ff38512f989",
+    "stock": "S0632",
+    "title": "Kangaskhan",
+    "set": "Jungle",
+    "number": "5/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/66b2c1ff-cb8d-4839-a095-e7a0b2dd44f5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/66b2c1ff-cb8d-4839-a095-e7a0b2dd44f5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e16054b5-2cc9-45dd-8a8e-d1ec277cd8ef_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e16054b5-2cc9-45dd-8a8e-d1ec277cd8ef.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5f1b874e-d7f4-4662-aa13-40987a4caa53_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5f1b874e-d7f4-4662-aa13-40987a4caa53.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/42555572-00fb-4802-baed-e7d0e45aa26d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/42555572-00fb-4802-baed-e7d0e45aa26d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa2750ee-ccae-4c33-8434-fb3c162096f8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa2750ee-ccae-4c33-8434-fb3c162096f8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e1cc6d1d-f253-4a44-82fd-0d4e83c0bb8b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e1cc6d1d-f253-4a44-82fd-0d4e83c0bb8b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1c60d227-9dc3-4ea6-b575-f39afc171125_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1c60d227-9dc3-4ea6-b575-f39afc171125.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a51a38e5-5c43-4cf9-ba6c-7ae2f74fcf9f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a51a38e5-5c43-4cf9-ba6c-7ae2f74fcf9f.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:14:18.119261+00:00"
+   }
+  },
   "1107cbb0-dc4d-47a9-8389-2c5765fb38bc": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -2906,6 +3014,56 @@
     "listedAt": "2026-12-04T01:33:46.433918+00:00"
    }
   },
+  "18c33efb-1324-4d14-a349-6db03f680abd": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "igglybuff-wizards-black-star-promos-36-18c33efb",
+   "hash": "147ig66",
+   "card": {
+    "id": "18c33efb-1324-4d14-a349-6db03f680abd",
+    "stock": "S0652",
+    "title": "Igglybuff",
+    "set": "Wizards Black Star Promos",
+    "number": "36",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 1100,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9d5890da-7f12-4048-a3de-f6b11b9396b5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9d5890da-7f12-4048-a3de-f6b11b9396b5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/36f4e785-d600-4eeb-8070-621ed9197696_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/36f4e785-d600-4eeb-8070-621ed9197696.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fcbf1c3e-e019-4b9d-ab32-446d9126115b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fcbf1c3e-e019-4b9d-ab32-446d9126115b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a35132da-daee-4e77-9b23-ba832de5abf7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a35132da-daee-4e77-9b23-ba832de5abf7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bb0a99a6-9930-487d-9948-106c03744496_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bb0a99a6-9930-487d-9948-106c03744496.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f3a71d50-94b3-4b0d-a5ec-c2198ce65bbd_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f3a71d50-94b3-4b0d-a5ec-c2198ce65bbd.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f2b85d9f-4124-449d-9852-3042bd2bb83d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f2b85d9f-4124-449d-9852-3042bd2bb83d.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:02:06.828265+00:00"
+   }
+  },
   "18e17d67-405e-4a4f-838c-b43f088d8eef": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -3293,6 +3451,56 @@
    },
    "soldAt": "2026-12-22"
   },
+  "1b9647e0-b4d7-4d04-a882-e01e6bb5c77a": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "scizor-wizards-black-star-promos-33-holo-1b9647e0",
+   "hash": "1s49rz4",
+   "card": {
+    "id": "1b9647e0-b4d7-4d04-a882-e01e6bb5c77a",
+    "stock": "S0650",
+    "title": "Scizor",
+    "set": "Wizards Black Star Promos",
+    "number": "33",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1700,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bf90add3-58be-490c-97f1-096ff19ece52_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bf90add3-58be-490c-97f1-096ff19ece52.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2580f754-7de7-4688-b4b7-c64c9c95e3a1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2580f754-7de7-4688-b4b7-c64c9c95e3a1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f4237dc5-a659-4d97-bef9-fed4782d960f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f4237dc5-a659-4d97-bef9-fed4782d960f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9bc917b6-5c2f-415e-83fe-cd1906ce39fe_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9bc917b6-5c2f-415e-83fe-cd1906ce39fe.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/591fe5ed-a4ce-4cb6-a978-406120da1d46_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/591fe5ed-a4ce-4cb6-a978-406120da1d46.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cff16550-3a41-4be4-bbba-202b43fd0e7f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cff16550-3a41-4be4-bbba-202b43fd0e7f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3cfa19c5-3d6d-4700-b110-a492fd97a196_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3cfa19c5-3d6d-4700-b110-a492fd97a196.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:59:41.860174+00:00"
+   }
+  },
   "1c8a747e-9a75-4b09-9e15-c16ddeb71610": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -3614,6 +3822,56 @@
     "listedAt": "2026-12-28T01:19:48.58681+00:00"
    }
   },
+  "1dcbfa6f-67a5-4aae-abfb-833425d4bdf0": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "dragonite-wizards-black-star-promos-5-1dcbfa6f",
+   "hash": "17lxq8l",
+   "card": {
+    "id": "1dcbfa6f-67a5-4aae-abfb-833425d4bdf0",
+    "stock": "S0653",
+    "title": "Dragonite",
+    "set": "Wizards Black Star Promos",
+    "number": "5",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 4200,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/581ceee6-e0d6-4b4a-8144-0f6e6bd25d13_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/581ceee6-e0d6-4b4a-8144-0f6e6bd25d13.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2fe57665-fea5-4986-acae-2beeeba1199a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2fe57665-fea5-4986-acae-2beeeba1199a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/34ce5844-26ac-467a-a092-ffd3d7d72cee_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/34ce5844-26ac-467a-a092-ffd3d7d72cee.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d872db27-1544-464a-9768-8ee6698ea406_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d872db27-1544-464a-9768-8ee6698ea406.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4a43cc39-1600-4ad5-abc2-c9f9d361e566_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4a43cc39-1600-4ad5-abc2-c9f9d361e566.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/67dcfb9b-d910-4248-bca8-9800f540bb72_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/67dcfb9b-d910-4248-bca8-9800f540bb72.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/17bfa9a2-7479-4bf2-9788-b6f42ae4311c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/17bfa9a2-7479-4bf2-9788-b6f42ae4311c.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:03:29.124364+00:00"
+   }
+  },
   "1e6e8d04-2a99-4c39-bb94-8effc0a8e205": {
    "firstSeen": "2026-12-28",
    "updated": "2026-12-28",
@@ -3812,6 +4070,52 @@
      }
     ],
     "listedAt": "2026-12-04T12:33:03.886963+00:00"
+   }
+  },
+  "203d48bf-d78c-4d59-9be6-c97f7cd53a44": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "electabuzz-wizards-black-star-promos-2-1st-edition-203d48bf",
+   "hash": "fkf2tn",
+   "card": {
+    "id": "203d48bf-d78c-4d59-9be6-c97f7cd53a44",
+    "stock": "S0644",
+    "title": "Electabuzz",
+    "set": "Wizards Black Star Promos",
+    "number": "2",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 450,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5174eaeb-d071-499b-bcb0-ec40ae04fef6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5174eaeb-d071-499b-bcb0-ec40ae04fef6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f41c13fc-677a-4bf9-bbd3-b375246f8c05_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f41c13fc-677a-4bf9-bbd3-b375246f8c05.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/608b0fe4-d6d0-4d40-b912-bb17e81c10f4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/608b0fe4-d6d0-4d40-b912-bb17e81c10f4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/05a2c7ed-65d2-494a-96bc-7fba33d3164c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/05a2c7ed-65d2-494a-96bc-7fba33d3164c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1f66cf6c-851d-4d36-ad08-bd4aee4abb8b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1f66cf6c-851d-4d36-ad08-bd4aee4abb8b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c13e844b-c5a6-4fed-8295-e07e60e56999_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c13e844b-c5a6-4fed-8295-e07e60e56999.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:42:21.742967+00:00"
    }
   },
   "20c6809f-e89e-4f68-b517-1fca75dd0449": {
@@ -4277,6 +4581,60 @@
     "listedAt": "2026-12-04T22:15:47.554766+00:00"
    }
   },
+  "25ee753d-6f0b-498f-8760-5a6d78d6d5c1": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "kangaskhan-jungle-5-64-holo-25ee753d",
+   "hash": "jp5ezs",
+   "card": {
+    "id": "25ee753d-6f0b-498f-8760-5a6d78d6d5c1",
+    "stock": "S0633",
+    "title": "Kangaskhan",
+    "set": "Jungle",
+    "number": "5/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c12477fe-6def-452c-9ee4-863430abe946_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c12477fe-6def-452c-9ee4-863430abe946.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b69fcb56-ccb6-477d-b896-730d897bcd17_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b69fcb56-ccb6-477d-b896-730d897bcd17.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/95c1a0a2-c01b-494f-a5a7-8c2efd6f0075_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/95c1a0a2-c01b-494f-a5a7-8c2efd6f0075.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6d6c2124-9764-482d-9c2c-9f08c652d334_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6d6c2124-9764-482d-9c2c-9f08c652d334.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1bef5017-8903-44dd-8324-f955d54abab9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1bef5017-8903-44dd-8324-f955d54abab9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/db34c3ec-e8c0-4405-b2cb-3816449697c1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/db34c3ec-e8c0-4405-b2cb-3816449697c1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4ad75e7c-bcf4-46eb-8125-b3f854168719_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4ad75e7c-bcf4-46eb-8125-b3f854168719.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/572cfffa-0718-4076-a7bf-5a81184e36f0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/572cfffa-0718-4076-a7bf-5a81184e36f0.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:15:45.420014+00:00"
+   }
+  },
   "2624eb27-3164-42c4-ae8d-12fefb32ed47": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-28",
@@ -4400,7 +4758,7 @@
     ],
     "listedAt": "2026-12-24T19:31:31.989627+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "272e1bcd-4ee3-4138-8b2b-d5a9b49e96f2": {
    "firstSeen": "2026-12-18",
@@ -4525,7 +4883,7 @@
     ],
     "listedAt": "2026-12-24T19:26:39.319141+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "279a5de6-50bf-4f6f-840f-97022bcd0226": {
    "firstSeen": "2026-12-18",
@@ -5997,6 +6355,60 @@
     "listedAt": "2026-12-16T05:58:50.352327+00:00"
    }
   },
+  "2ebdbe7a-edfc-440a-b9db-72a3b8568b9f": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "entei-wizards-black-star-promos-34-reverse-holo-2ebdbe7a",
+   "hash": "978vd3",
+   "card": {
+    "id": "2ebdbe7a-edfc-440a-b9db-72a3b8568b9f",
+    "stock": "S0659",
+    "title": "Entei",
+    "set": "Wizards Black Star Promos",
+    "number": "34",
+    "variant": "Reverse Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 3500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/da9bb44c-4a83-4a43-ae10-7836d7d1712a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/da9bb44c-4a83-4a43-ae10-7836d7d1712a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a95d61e0-4ccd-43d1-a647-710c860ae415_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a95d61e0-4ccd-43d1-a647-710c860ae415.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2e1fc823-99d4-4ffa-bb9b-6ab98befa3aa_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2e1fc823-99d4-4ffa-bb9b-6ab98befa3aa.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bf1f9c6e-614d-46f1-a851-919537d572ed_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bf1f9c6e-614d-46f1-a851-919537d572ed.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7f3840d1-8a36-422c-8799-58dba8233dcd_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7f3840d1-8a36-422c-8799-58dba8233dcd.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/24ed5ba0-dbfa-4110-8057-c1682a8ecd0c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/24ed5ba0-dbfa-4110-8057-c1682a8ecd0c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/69b22f6a-7d7d-4631-bd25-7e5ea731cfe1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/69b22f6a-7d7d-4631-bd25-7e5ea731cfe1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/57c0ab89-347c-4a24-ad75-ae8f74275ca6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/57c0ab89-347c-4a24-ad75-ae8f74275ca6.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:24:28.016014+00:00"
+   }
+  },
   "2f3c2e7f-5b85-4a73-940c-94a25e8ba2ba": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -6577,6 +6989,60 @@
    },
    "soldAt": "2026-12-22"
   },
+  "34ce4a71-63d0-4af8-82bd-280d61184548": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "entei-wizards-black-star-promos-34-reverse-holo-34ce4a71",
+   "hash": "1jhsy74",
+   "card": {
+    "id": "34ce4a71-63d0-4af8-82bd-280d61184548",
+    "stock": "S0660",
+    "title": "Entei",
+    "set": "Wizards Black Star Promos",
+    "number": "34",
+    "variant": "Reverse Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 3000,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6bf5658f-1541-455a-b27e-80ff36433dc4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6bf5658f-1541-455a-b27e-80ff36433dc4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e59bd67d-3c6c-4936-a4da-31770a07165e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e59bd67d-3c6c-4936-a4da-31770a07165e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e3ae48e7-a4da-48cf-b540-be38f4a6e21e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e3ae48e7-a4da-48cf-b540-be38f4a6e21e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6d620f7d-e42a-4a26-bd27-d192f31618e2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6d620f7d-e42a-4a26-bd27-d192f31618e2.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/df5bd7d5-7612-498b-8c34-f776465727dc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/df5bd7d5-7612-498b-8c34-f776465727dc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/10db69a5-446d-469c-8e03-1aa09ef8fb42_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/10db69a5-446d-469c-8e03-1aa09ef8fb42.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/89940736-ae49-463a-8f19-e96c9b25dbe6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/89940736-ae49-463a-8f19-e96c9b25dbe6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9fe9260d-380a-489c-b8d5-4ed96060fae4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9fe9260d-380a-489c-b8d5-4ed96060fae4.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:26:08.11839+00:00"
+   }
+  },
   "34e8403e-7173-491e-9cb6-93c0151c62b2": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -6751,6 +7217,56 @@
      }
     ],
     "listedAt": "2026-12-12T02:47:20.443139+00:00"
+   }
+  },
+  "35fc2b53-0e1f-4231-b459-a42523237333": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "sabrinas-abra-wizards-black-star-promos-19-35fc2b53",
+   "hash": "zmk0h0",
+   "card": {
+    "id": "35fc2b53-0e1f-4231-b459-a42523237333",
+    "stock": "S0642",
+    "title": "Sabrina's Abra",
+    "set": "Wizards Black Star Promos",
+    "number": "19",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 5500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e968884c-6340-4abe-ac1b-3fd430b935e7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e968884c-6340-4abe-ac1b-3fd430b935e7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ea90b7fb-af79-4aeb-907e-94bd01549d8b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ea90b7fb-af79-4aeb-907e-94bd01549d8b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f5e7ecff-2d9a-4671-b77d-338e3f6bce06_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f5e7ecff-2d9a-4671-b77d-338e3f6bce06.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/78cf70f5-d274-40c0-99df-69cf35d0f847_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/78cf70f5-d274-40c0-99df-69cf35d0f847.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1a17d231-963e-49ba-bb20-848c182c5381_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1a17d231-963e-49ba-bb20-848c182c5381.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/29d69a96-2a5a-42ae-a956-cabf315ed7cc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/29d69a96-2a5a-42ae-a956-cabf315ed7cc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/db4bad63-af50-4b1f-8dce-a599df902694_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/db4bad63-af50-4b1f-8dce-a599df902694.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:39:50.407442+00:00"
    }
   },
   "36551273-89d9-4a95-b10d-2ede8ac8c090": {
@@ -7791,6 +8307,56 @@
      }
     ],
     "listedAt": "2026-12-16T04:06:26.223285+00:00"
+   }
+  },
+  "40898c00-df89-45c2-8f26-9cf1b27292ef": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "dragonite-wizards-black-star-promos-5-1st-edition-40898c00",
+   "hash": "cu97qi",
+   "card": {
+    "id": "40898c00-df89-45c2-8f26-9cf1b27292ef",
+    "stock": "S0657",
+    "title": "Dragonite",
+    "set": "Wizards Black Star Promos",
+    "number": "5",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 4300,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/75faa86a-213e-44f1-9c6c-8f68f71adb66_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/75faa86a-213e-44f1-9c6c-8f68f71adb66.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f2003416-aeca-476c-8b7f-e1853ad58146_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f2003416-aeca-476c-8b7f-e1853ad58146.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7ec96768-2f3a-4dd1-b263-d2254bf80256_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7ec96768-2f3a-4dd1-b263-d2254bf80256.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6d593430-d9e7-497a-91c0-ba14c0ebc828_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6d593430-d9e7-497a-91c0-ba14c0ebc828.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9e73640d-a529-45da-b46c-5d4fbe4290d5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9e73640d-a529-45da-b46c-5d4fbe4290d5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7f549c20-144a-4f77-a031-23f3888d12fd_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7f549c20-144a-4f77-a031-23f3888d12fd.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7c137181-e919-4b57-b85b-50b59b2501ac_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7c137181-e919-4b57-b85b-50b59b2501ac.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:15:44.928626+00:00"
    }
   },
   "40a81480-704c-4034-b038-bfc36b03000e": {
@@ -9079,7 +9645,7 @@
     ],
     "listedAt": "2026-12-24T19:16:29.180894+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "4bc1acd2-4451-4c81-a998-e6e17cca4cbf": {
    "firstSeen": "2026-12-24",
@@ -9158,7 +9724,7 @@
     ],
     "listedAt": "2026-12-24T19:18:04.880741+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "4c0b19a9-891b-4ce1-9cac-77b8f907cb32": {
    "firstSeen": "2026-12-18",
@@ -9831,6 +10397,60 @@
      }
     ],
     "listedAt": "2026-12-15T02:18:08.612844+00:00"
+   }
+  },
+  "550332c8-a2d3-43ba-9946-68b44e731845": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "entei-wizards-black-star-promos-34-reverse-holo-550332c8",
+   "hash": "14flm7v",
+   "card": {
+    "id": "550332c8-a2d3-43ba-9946-68b44e731845",
+    "stock": "S0643",
+    "title": "Entei",
+    "set": "Wizards Black Star Promos",
+    "number": "34",
+    "variant": "Reverse Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 3000,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7c187446-4fe8-433b-a68f-a5ae263aa78a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7c187446-4fe8-433b-a68f-a5ae263aa78a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8f50bd0a-b724-4d39-b69f-8127a2ccc860_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8f50bd0a-b724-4d39-b69f-8127a2ccc860.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f747d95c-2780-48e8-a591-27a53cb9720c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f747d95c-2780-48e8-a591-27a53cb9720c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/534148fe-e898-487b-9fa1-3f6db85e170e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/534148fe-e898-487b-9fa1-3f6db85e170e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2adff6fc-2198-425e-9639-29736a272990_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2adff6fc-2198-425e-9639-29736a272990.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/45e3934f-db2d-4629-a8a9-f0097ed453ab_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/45e3934f-db2d-4629-a8a9-f0097ed453ab.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/934fb474-f36b-4632-8b53-45779be1133b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/934fb474-f36b-4632-8b53-45779be1133b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/037acf0f-8bfa-4812-a746-5e61b9eee8cc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/037acf0f-8bfa-4812-a746-5e61b9eee8cc.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:41:18.244921+00:00"
    }
   },
   "55b40130-33dc-41e0-8aba-47488ffdd21c": {
@@ -11173,6 +11793,56 @@
     "listedAt": "2026-12-05T00:15:41.948055+00:00"
    }
   },
+  "668263d6-de66-4e4d-887b-978c1c4bf154": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "pikachu-wizards-black-star-promos-26-668263d6",
+   "hash": "1uet4gg",
+   "card": {
+    "id": "668263d6-de66-4e4d-887b-978c1c4bf154",
+    "stock": "S0639",
+    "title": "Pikachu",
+    "set": "Wizards Black Star Promos",
+    "number": "26",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 9900,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ecb347d2-3127-4974-bbc8-a8c75809ec83_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ecb347d2-3127-4974-bbc8-a8c75809ec83.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bf5b83b5-fa5b-4301-bb6d-6db7a7674463_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bf5b83b5-fa5b-4301-bb6d-6db7a7674463.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/003775e2-f1e1-4361-80d5-c9ad4ef44f73_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/003775e2-f1e1-4361-80d5-c9ad4ef44f73.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08843184-5f4e-4a8f-99d2-48c98930771d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08843184-5f4e-4a8f-99d2-48c98930771d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cee7ef6d-a48c-4742-a0c6-862fe0b4e3f6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cee7ef6d-a48c-4742-a0c6-862fe0b4e3f6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7aeba94c-16a6-4350-a8fb-0a642649ed42_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7aeba94c-16a6-4350-a8fb-0a642649ed42.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0482dd4e-325d-45ea-bad7-e3db36c5ed8b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0482dd4e-325d-45ea-bad7-e3db36c5ed8b.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:34:34.894567+00:00"
+   }
+  },
   "6695e077-96c5-4260-b808-00cdbc368dac": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-28",
@@ -11470,6 +12140,56 @@
      }
     ],
     "listedAt": "2026-12-04T14:41:49.500565+00:00"
+   }
+  },
+  "68a0006f-a921-4db6-85f7-e5fe83846f2d": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "scizor-promo-33-holo-68a0006f",
+   "hash": "1rnplju",
+   "card": {
+    "id": "68a0006f-a921-4db6-85f7-e5fe83846f2d",
+    "stock": "S0649",
+    "title": "Scizor",
+    "set": "Promo",
+    "number": "33",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6333821d-16c6-4d2b-be8e-6584a4a43d65_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6333821d-16c6-4d2b-be8e-6584a4a43d65.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/25153540-fcf7-4e09-932b-e241363f47a5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/25153540-fcf7-4e09-932b-e241363f47a5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9b745e30-1772-4b2a-9cff-012627262e86_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9b745e30-1772-4b2a-9cff-012627262e86.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5fadd43d-1e4f-475d-bd21-6769e0d675bf_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5fadd43d-1e4f-475d-bd21-6769e0d675bf.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c6fb4df2-169d-4849-ad57-977cf6c9dcb6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c6fb4df2-169d-4849-ad57-977cf6c9dcb6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0a37b541-3694-438f-b13d-f29b8b85c4a6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0a37b541-3694-438f-b13d-f29b8b85c4a6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7faefa3f-b819-475f-bc2d-ec064831fdd7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7faefa3f-b819-475f-bc2d-ec064831fdd7.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:58:31.625918+00:00"
    }
   },
   "68fd8c6d-5468-488e-9872-ce3170d94cc9": {
@@ -12043,7 +12763,7 @@
     ],
     "listedAt": "2026-12-24T19:23:28.645134+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "6d5b7c88-70d5-4be2-8d37-05cd506be102": {
    "firstSeen": "2026-12-21",
@@ -14340,6 +15060,52 @@
     "listedAt": "2026-12-05T00:12:57.86479+00:00"
    }
   },
+  "83c83e94-d5c5-4e58-9cbc-7fa097f9ac52": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "electabuzz-wizards-black-star-promos-2-holo-83c83e94",
+   "hash": "1l4vkyi",
+   "card": {
+    "id": "83c83e94-d5c5-4e58-9cbc-7fa097f9ac52",
+    "stock": "S0656",
+    "title": "Electabuzz",
+    "set": "Wizards Black Star Promos",
+    "number": "2",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 700,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4a6e7465-423b-4af0-9bd7-ffc74fb4ad2b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4a6e7465-423b-4af0-9bd7-ffc74fb4ad2b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/035d9514-3a42-4511-8503-21302045b322_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/035d9514-3a42-4511-8503-21302045b322.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08500209-4af6-464f-8a1b-8a9fe07ea593_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08500209-4af6-464f-8a1b-8a9fe07ea593.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3e5f89c6-1401-4013-aa66-286ff2386873_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3e5f89c6-1401-4013-aa66-286ff2386873.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0d30479a-140f-40de-9bef-f5583dcc4063_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0d30479a-140f-40de-9bef-f5583dcc4063.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/28c6308b-6084-4115-8dd1-3efacee7ff4c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/28c6308b-6084-4115-8dd1-3efacee7ff4c.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:12:37.377747+00:00"
+   }
+  },
   "848595ff-15d2-4a40-81bc-b94736b474c3": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -15030,6 +15796,60 @@
      }
     ],
     "listedAt": "2026-12-04T18:04:52.03291+00:00"
+   }
+  },
+  "8927d89e-e065-490f-bc98-14f72a48d617": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "magneton-base-set-9-102-holo-8927d89e",
+   "hash": "dt1i85",
+   "card": {
+    "id": "8927d89e-e065-490f-bc98-14f72a48d617",
+    "stock": "S0623",
+    "title": "Magneton",
+    "set": "Base Set",
+    "number": "9/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 2200,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2fbe49a8-843e-47d3-88f4-a713727ad1ae_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2fbe49a8-843e-47d3-88f4-a713727ad1ae.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/898f2a72-abb3-459d-9626-a48263fcd0d9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/898f2a72-abb3-459d-9626-a48263fcd0d9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c40d2b81-febd-431c-abaa-4e470473ef92_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c40d2b81-febd-431c-abaa-4e470473ef92.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/043e25f0-29b0-4516-8595-395b000004fc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/043e25f0-29b0-4516-8595-395b000004fc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2e796e26-5a09-43a5-b74f-c2c727709c32_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2e796e26-5a09-43a5-b74f-c2c727709c32.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6e87357e-8db3-408e-afae-79239187b505_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6e87357e-8db3-408e-afae-79239187b505.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c72454a8-1213-40f9-8085-2bed84ddf393_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c72454a8-1213-40f9-8085-2bed84ddf393.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d94f4bc1-67a5-44ad-bed5-0f45791b681a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d94f4bc1-67a5-44ad-bed5-0f45791b681a.jpg"
+     }
+    ],
+    "listedAt": "2026-12-29T23:56:55.636241+00:00"
    }
   },
   "894ca344-c884-46d4-beed-7b15c1428b9e": {
@@ -16229,7 +17049,7 @@
     ],
     "listedAt": "2026-12-24T19:33:48.970048+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "94871420-dbd1-4a73-9819-7432930751f7": {
    "firstSeen": "2026-12-28",
@@ -16722,6 +17542,106 @@
      }
     ],
     "listedAt": "2026-12-05T16:48:44.425185+00:00"
+   }
+  },
+  "9ac83861-f5e7-4640-9df6-290ba931796f": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "pichu-wizards-black-star-promos-35-reverse-holo-9ac83861",
+   "hash": "10mavzu",
+   "card": {
+    "id": "9ac83861-f5e7-4640-9df6-290ba931796f",
+    "stock": "S0661",
+    "title": "Pichu",
+    "set": "Wizards Black Star Promos",
+    "number": "35",
+    "variant": "Reverse Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 7700,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/51473f33-72b8-447d-ba3e-afd4277ddf0e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/51473f33-72b8-447d-ba3e-afd4277ddf0e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/930e40b8-277c-457e-ba04-fbf5c7b080ab_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/930e40b8-277c-457e-ba04-fbf5c7b080ab.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/de75f822-de72-46a3-ba8b-4c0db4297085_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/de75f822-de72-46a3-ba8b-4c0db4297085.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/70842c8d-78d4-4ad7-b2b4-df2116cf3881_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/70842c8d-78d4-4ad7-b2b4-df2116cf3881.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6c681243-6d39-41a5-9497-335245de380a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6c681243-6d39-41a5-9497-335245de380a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/abe3b796-7b10-4449-bd49-f74f380aa184_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/abe3b796-7b10-4449-bd49-f74f380aa184.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/73e1ef3f-e56e-486e-9833-c44e31c96ed8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/73e1ef3f-e56e-486e-9833-c44e31c96ed8.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:27:14.748195+00:00"
+   }
+  },
+  "9c85ad0a-c847-4c9b-8576-6209ab79e109": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "hitmontop-wizards-black-star-promos-37-9c85ad0a",
+   "hash": "ue2q0e",
+   "card": {
+    "id": "9c85ad0a-c847-4c9b-8576-6209ab79e109",
+    "stock": "S0647",
+    "title": "Hitmontop",
+    "set": "Wizards Black Star Promos",
+    "number": "37",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/35094c0d-dff7-471b-ab20-0fe9d9ebac38_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/35094c0d-dff7-471b-ab20-0fe9d9ebac38.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1249d232-526e-4540-b1ef-47d0476b6308_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1249d232-526e-4540-b1ef-47d0476b6308.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/53c2b8c2-55da-4792-90e4-06b25da99033_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/53c2b8c2-55da-4792-90e4-06b25da99033.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6a38a901-dffd-45db-a43d-12197661fe72_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6a38a901-dffd-45db-a43d-12197661fe72.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3eaace8b-fc5e-4b4e-980e-d8ae26a96e6d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3eaace8b-fc5e-4b4e-980e-d8ae26a96e6d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f3c9c0c5-4e8a-4280-8233-2281a1c0d981_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f3c9c0c5-4e8a-4280-8233-2281a1c0d981.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/716ffce6-9b7b-41ae-87f6-9f937cfb206c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/716ffce6-9b7b-41ae-87f6-9f937cfb206c.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:55:06.006843+00:00"
    }
   },
   "9ca5f979-65bf-49cb-92bb-f472332c5f6b": {
@@ -17474,6 +18394,60 @@
     "listedAt": "2026-12-21T06:08:24.120757+00:00"
    }
   },
+  "a3abad89-6da0-4676-b898-ae2175f5e475": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "zapdos-base-set-16-102-holo-a3abad89",
+   "hash": "ha5t5m",
+   "card": {
+    "id": "a3abad89-6da0-4676-b898-ae2175f5e475",
+    "stock": "S0631",
+    "title": "Zapdos",
+    "set": "Base Set",
+    "number": "16/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 2000,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/110ebcb6-0842-49a4-bcd7-fe37206702f8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/110ebcb6-0842-49a4-bcd7-fe37206702f8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/407ffd71-570e-4542-aefd-6132c2f3d242_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/407ffd71-570e-4542-aefd-6132c2f3d242.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/69258f68-6c24-474a-bc1d-6bccbee9e959_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/69258f68-6c24-474a-bc1d-6bccbee9e959.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/55c13587-1758-4fae-8573-749b81a5d514_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/55c13587-1758-4fae-8573-749b81a5d514.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9680f7ed-e387-4d72-8187-db879ed89827_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9680f7ed-e387-4d72-8187-db879ed89827.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3af1775f-a2af-49e9-b253-e556196eb2b7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3af1775f-a2af-49e9-b253-e556196eb2b7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c2c05933-c3f1-47ba-89b4-ac5c8dd7a6ae_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c2c05933-c3f1-47ba-89b4-ac5c8dd7a6ae.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2152af43-6af9-44dc-b28a-2a5c5bf3a28e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2152af43-6af9-44dc-b28a-2a5c5bf3a28e.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:13:02.368116+00:00"
+   }
+  },
   "a40c271c-37af-42df-b482-37626ec535be": {
    "firstSeen": "2026-12-21",
    "updated": "2026-12-21",
@@ -17745,7 +18719,7 @@
     ],
     "listedAt": "2026-12-24T19:10:21.759937+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "a64dcbe1-2ab2-49a0-b670-a1b038b2440f": {
    "firstSeen": "2026-12-18",
@@ -17829,6 +18803,56 @@
      }
     ],
     "listedAt": "2026-12-21T06:14:43.351754+00:00"
+   }
+  },
+  "a67caf80-0744-4420-ac9c-6608dea0faad": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "hitmontop-wizards-black-star-promos-37-a67caf80",
+   "hash": "14xrbt",
+   "card": {
+    "id": "a67caf80-0744-4420-ac9c-6608dea0faad",
+    "stock": "S0646",
+    "title": "Hitmontop",
+    "set": "Wizards Black Star Promos",
+    "number": "37",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ea4f36bb-99d9-4285-b1eb-4edf73e7575e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ea4f36bb-99d9-4285-b1eb-4edf73e7575e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6ab7056f-a44f-4372-96b6-062ac1cbb4a3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6ab7056f-a44f-4372-96b6-062ac1cbb4a3.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bfa979d5-3ddb-4349-b355-56c7cd11f8ae_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bfa979d5-3ddb-4349-b355-56c7cd11f8ae.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6b497a8d-dd8e-46a0-b979-42e22d486264_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6b497a8d-dd8e-46a0-b979-42e22d486264.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/388de364-d7df-4827-9d16-81c160c1b143_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/388de364-d7df-4827-9d16-81c160c1b143.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fecd8643-6cec-4955-a243-a6f44832de2e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fecd8643-6cec-4955-a243-a6f44832de2e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/256c7308-2191-4385-b713-f6ba80e8ee0d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/256c7308-2191-4385-b713-f6ba80e8ee0d.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:53:54.510412+00:00"
    }
   },
   "a691429e-ece0-4bf9-8040-74e49a6d326e": {
@@ -17963,6 +18987,40 @@
      }
     ],
     "listedAt": "2026-12-05T00:34:43.396411+00:00"
+   }
+  },
+  "a745a9f3-328e-4c16-8c8e-2a6f89977d0c": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "scizor-wizards-black-star-promos-33-holo-a745a9f3",
+   "hash": "1a6f0k3",
+   "card": {
+    "id": "a745a9f3-328e-4c16-8c8e-2a6f89977d0c",
+    "stock": "S0655",
+    "title": "Scizor",
+    "set": "Wizards Black Star Promos",
+    "number": "33",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 2200,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4fd1cdc3-2f4b-44e2-9cfc-b3951b8cf00a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4fd1cdc3-2f4b-44e2-9cfc-b3951b8cf00a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c0af5054-2db0-430a-a2d1-b13004ee1b87_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c0af5054-2db0-430a-a2d1-b13004ee1b87.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5af3f1c7-5127-4fb6-bcf7-090293606737_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5af3f1c7-5127-4fb6-bcf7-090293606737.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:09:16.521428+00:00"
    }
   },
   "a7dd46ce-1549-42b6-ab0d-2b315ae18b8c": {
@@ -19491,6 +20549,60 @@
     "listedAt": "2026-12-05T00:20:01.400715+00:00"
    }
   },
+  "b6858c8a-1ca3-435c-8e92-a6ccf82c413c": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "zapdos-base-set-16-102-holo-b6858c8a",
+   "hash": "1dv8y43",
+   "card": {
+    "id": "b6858c8a-1ca3-435c-8e92-a6ccf82c413c",
+    "stock": "S0626",
+    "title": "Zapdos",
+    "set": "Base Set",
+    "number": "16/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 2100,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8e2a9b03-d4c5-4672-9d10-04d708966adc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8e2a9b03-d4c5-4672-9d10-04d708966adc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/909d70e7-5cfa-4082-869b-aa0840face19_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/909d70e7-5cfa-4082-869b-aa0840face19.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6061da15-7124-41a7-aa9c-222cf99d2931_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6061da15-7124-41a7-aa9c-222cf99d2931.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e5d7b8f1-8a69-446a-830d-a15c93748559_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e5d7b8f1-8a69-446a-830d-a15c93748559.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/953dd214-7413-468c-83a9-895e48dab56d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/953dd214-7413-468c-83a9-895e48dab56d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fc12bed0-daa2-4816-8992-63df498cce36_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fc12bed0-daa2-4816-8992-63df498cce36.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ede353e1-4124-40cc-90b6-1bcd9b9cdc70_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ede353e1-4124-40cc-90b6-1bcd9b9cdc70.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f515ba0-9e48-4540-941b-9f5e14208dd9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f515ba0-9e48-4540-941b-9f5e14208dd9.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:02:54.786473+00:00"
+   }
+  },
   "b7c17113-7f18-49b5-85d8-4726149517e2": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-28",
@@ -19539,6 +20651,56 @@
      }
     ],
     "listedAt": "2026-12-04T16:25:58.355806+00:00"
+   }
+  },
+  "b7e91611-7b68-4ab0-9619-5c990ac5413e": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "electabuzz-wizards-black-star-promos-2-holo-b7e91611",
+   "hash": "7iujgf",
+   "card": {
+    "id": "b7e91611-7b68-4ab0-9619-5c990ac5413e",
+    "stock": "S0641",
+    "title": "Electabuzz",
+    "set": "Wizards Black Star Promos",
+    "number": "2",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 700,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/de539824-c995-439e-b172-220271aebd8f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/de539824-c995-439e-b172-220271aebd8f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d730c004-fc89-459d-8e69-4918964670d7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d730c004-fc89-459d-8e69-4918964670d7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8ffad824-982c-4d47-bde5-ded555d83fde_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8ffad824-982c-4d47-bde5-ded555d83fde.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/450143f4-3315-4719-bfb4-1fdbda504d6e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/450143f4-3315-4719-bfb4-1fdbda504d6e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/31299b16-9292-4a1a-a07b-2d66f2281068_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/31299b16-9292-4a1a-a07b-2d66f2281068.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2f5b1f18-1a6c-4ac3-9323-25ba505fd2f0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2f5b1f18-1a6c-4ac3-9323-25ba505fd2f0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/95731237-386f-466a-a5f5-22a4d1ae9e0e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/95731237-386f-466a-a5f5-22a4d1ae9e0e.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:36:55.624303+00:00"
    }
   },
   "b82031b5-8452-49f8-bfe3-195c93b696e5": {
@@ -19735,6 +20897,60 @@
      }
     ],
     "listedAt": "2026-12-02T12:20:56.656342+00:00"
+   }
+  },
+  "baae50a7-535c-488b-a2f1-69adc91c0ae0": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "cleffa-wizards-black-star-promos-31-baae50a7",
+   "hash": "40s0e4",
+   "card": {
+    "id": "baae50a7-535c-488b-a2f1-69adc91c0ae0",
+    "stock": "S0658",
+    "title": "Cleffa",
+    "set": "Wizards Black Star Promos",
+    "number": "31",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 900,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ce85e31b-de3c-4c31-9d12-b28e46e6511f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ce85e31b-de3c-4c31-9d12-b28e46e6511f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2a7f37a-e138-4723-a4d8-0451fe32da69_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2a7f37a-e138-4723-a4d8-0451fe32da69.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b205a38-7e87-489d-8610-9f4d3803dba2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b205a38-7e87-489d-8610-9f4d3803dba2.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/50bde20c-cf68-42c3-8422-0e134c468aa3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/50bde20c-cf68-42c3-8422-0e134c468aa3.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cccf6e4e-2bc5-4fcd-80b2-99cebedd26d2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cccf6e4e-2bc5-4fcd-80b2-99cebedd26d2.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aed9d08c-9541-4d74-9f0f-c2dd33005dfb_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aed9d08c-9541-4d74-9f0f-c2dd33005dfb.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/edcc3d6c-1a98-42d5-9b27-d120ba4f0541_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/edcc3d6c-1a98-42d5-9b27-d120ba4f0541.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b730daf4-6e71-4ec2-8379-197127244c59_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b730daf4-6e71-4ec2-8379-197127244c59.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:19:38.923485+00:00"
    }
   },
   "bcba196b-1b82-4968-b577-ff8e1ad436e3": {
@@ -20302,6 +21518,52 @@
     "listedAt": "2026-12-12T01:07:43.294604+00:00"
    }
   },
+  "c188c93a-a0df-421b-9ee9-869104d191d4": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "electabuzz-wizards-black-star-promos-2-1st-edition-c188c93a",
+   "hash": "5mnk5e",
+   "card": {
+    "id": "c188c93a-a0df-421b-9ee9-869104d191d4",
+    "stock": "S0636",
+    "title": "Electabuzz",
+    "set": "Wizards Black Star Promos",
+    "number": "2",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 700,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c0feb376-4bd6-4fe9-b2d8-79d28d59cabe_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c0feb376-4bd6-4fe9-b2d8-79d28d59cabe.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e609cd59-afea-4bfe-859d-2bc7f74cb95d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e609cd59-afea-4bfe-859d-2bc7f74cb95d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1412722c-df15-48b8-a35b-7542b3ae2363_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1412722c-df15-48b8-a35b-7542b3ae2363.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa59e976-f484-4bc9-adb6-67100426b4e3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa59e976-f484-4bc9-adb6-67100426b4e3.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ce134eb4-1743-49cb-a120-18a145cbefb8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ce134eb4-1743-49cb-a120-18a145cbefb8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa81d030-cdae-4fd6-9141-bced0bc47acc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa81d030-cdae-4fd6-9141-bced0bc47acc.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:24:18.811163+00:00"
+   }
+  },
   "c1b9125e-e67b-4dc4-b92e-afceb7ca5589": {
    "firstSeen": "2026-12-24",
    "updated": "2026-12-27",
@@ -20399,7 +21661,7 @@
     ],
     "listedAt": "2026-12-24T19:36:34.049243+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "c1d4c283-1844-4baa-96c5-049e01ce36df": {
    "firstSeen": "2026-12-18",
@@ -21612,7 +22874,7 @@
     ],
     "listedAt": "2026-12-21T06:38:40.563499+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "d0e576e8-f068-4d9c-ab03-2a5cbe5f3fd4": {
    "firstSeen": "2026-12-18",
@@ -21642,6 +22904,60 @@
      }
     ],
     "listedAt": "2026-12-01T21:19:57.333406+00:00"
+   }
+  },
+  "d0ebe142-1e1e-46c1-9f9a-81c88c5b5f1b": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "dark-arbok-team-rocket-19-82-d0ebe142",
+   "hash": "imb982",
+   "card": {
+    "id": "d0ebe142-1e1e-46c1-9f9a-81c88c5b5f1b",
+    "stock": "S0645",
+    "title": "Dark Arbok",
+    "set": "Team Rocket",
+    "number": "19/82",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 5900,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/645cfe26-2b73-46be-b371-be6e3c62783e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/645cfe26-2b73-46be-b371-be6e3c62783e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/102d11cf-c00b-49bf-bc99-859d2b5f7e40_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/102d11cf-c00b-49bf-bc99-859d2b5f7e40.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/148ebe21-fce7-47ef-971d-9e98ced598db_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/148ebe21-fce7-47ef-971d-9e98ced598db.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/094d6756-d30e-479d-af7b-60cc2a5c0e1c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/094d6756-d30e-479d-af7b-60cc2a5c0e1c.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7df85377-42b1-4e03-b1ef-e79777e32b1a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7df85377-42b1-4e03-b1ef-e79777e32b1a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa956324-b4ed-43aa-ae64-2f5ec496da78_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aa956324-b4ed-43aa-ae64-2f5ec496da78.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e37c0774-7b2a-4dfc-9881-07cdcde195b8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e37c0774-7b2a-4dfc-9881-07cdcde195b8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82228ce0-9ce3-45a7-add5-cbb25e5a8501_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82228ce0-9ce3-45a7-add5-cbb25e5a8501.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:45:25.155485+00:00"
    }
   },
   "d0fb84c2-ded9-45a6-a234-bf8fa2948fac": {
@@ -22191,6 +23507,56 @@
     "listedAt": "2026-12-04T20:27:51.161523+00:00"
    }
   },
+  "d5888748-dee1-4072-96e8-c3bfd4016a2a": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "electabuzz-wizards-black-star-promos-2-holo-d5888748",
+   "hash": "btke1g",
+   "card": {
+    "id": "d5888748-dee1-4072-96e8-c3bfd4016a2a",
+    "stock": "S0635",
+    "title": "Electabuzz",
+    "set": "Wizards Black Star Promos",
+    "number": "2",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5ce3c34f-754a-4f38-babd-9586892deb2d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5ce3c34f-754a-4f38-babd-9586892deb2d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/850d9475-b646-4cc9-a39f-d919393a8d8e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/850d9475-b646-4cc9-a39f-d919393a8d8e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ef60e6c-e9c0-4f95-a32a-54fb2ab0b11a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ef60e6c-e9c0-4f95-a32a-54fb2ab0b11a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/19c03085-6a22-4abc-bbdd-5b2d5b34c585_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/19c03085-6a22-4abc-bbdd-5b2d5b34c585.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/51af09b0-275f-44f5-afa3-57831b8aef4b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/51af09b0-275f-44f5-afa3-57831b8aef4b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f17ba437-6882-4f7e-b48c-862990560548_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f17ba437-6882-4f7e-b48c-862990560548.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/319ad1c5-1f87-4634-991e-5290700d7429_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/319ad1c5-1f87-4634-991e-5290700d7429.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:20:23.962891+00:00"
+   }
+  },
   "d61cebd1-53b2-4560-9a0d-9b9e651166b0": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-23",
@@ -22472,6 +23838,56 @@
     "listedAt": "2026-12-04T20:31:22.546741+00:00"
    }
   },
+  "d982223c-7085-4a7c-9cf3-9fbd9dcbf2e8": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "igglybuff-wizards-black-star-promos-36-d982223c",
+   "hash": "qmnr6e",
+   "card": {
+    "id": "d982223c-7085-4a7c-9cf3-9fbd9dcbf2e8",
+    "stock": "S0651",
+    "title": "Igglybuff",
+    "set": "Wizards Black Star Promos",
+    "number": "36",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 1300,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/33c188c8-d240-42cf-acd3-129d83edb8e6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/33c188c8-d240-42cf-acd3-129d83edb8e6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2cc57f3-d440-4dcf-b43f-af3f4299f8f0_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a2cc57f3-d440-4dcf-b43f-af3f4299f8f0.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8162f3b4-aadc-4ab7-8290-756c8a6f949f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8162f3b4-aadc-4ab7-8290-756c8a6f949f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b8f9b53-3b77-4ad4-b20a-bff7ffbb6908_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b8f9b53-3b77-4ad4-b20a-bff7ffbb6908.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dfc73094-e7b8-4cdb-8c64-4d3d43be4bc8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dfc73094-e7b8-4cdb-8c64-4d3d43be4bc8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e3f9656a-1ed0-4d8d-a4f1-94c5e5a05619_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e3f9656a-1ed0-4d8d-a4f1-94c5e5a05619.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/911b9c85-1c74-4664-b36a-a26a933c61b2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/911b9c85-1c74-4664-b36a-a26a933c61b2.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:01:07.064687+00:00"
+   }
+  },
   "da02fa62-9ee7-4b46-9e2c-2b8d033c410f": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-18",
@@ -22534,6 +23950,64 @@
     "listedAt": "2026-12-14T03:43:24.06637+00:00"
    },
    "soldAt": "2026-12-19"
+  },
+  "da4188b0-9edb-4ad1-b3c0-1c68fa447459": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "meowth-swirl-wizards-black-star-promos-10-holo-da4188b0",
+   "hash": "wmx9ve",
+   "card": {
+    "id": "da4188b0-9edb-4ad1-b3c0-1c68fa447459",
+    "stock": "S0648",
+    "title": "Meowth 💫SWIRL💫",
+    "set": "Wizards Black Star Promos",
+    "number": "10",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 6600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ad6c2b45-2225-4ffc-bfbd-b1a37a014880_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ad6c2b45-2225-4ffc-bfbd-b1a37a014880.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f4b4bc85-7c96-402a-8a01-63890840a7af_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f4b4bc85-7c96-402a-8a01-63890840a7af.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/06ac18da-2553-43bd-a0db-ba69129b82b1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/06ac18da-2553-43bd-a0db-ba69129b82b1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08cbe3d4-2b34-452b-8f8e-1c690130b2b5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/08cbe3d4-2b34-452b-8f8e-1c690130b2b5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1c8e5568-63c3-4729-b070-e9e181d08678_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1c8e5568-63c3-4729-b070-e9e181d08678.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3e7dcb2b-9379-4c97-b222-d70e2a4293b6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3e7dcb2b-9379-4c97-b222-d70e2a4293b6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e8e3aebb-1c9e-42e5-92d4-e5fd0506394d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e8e3aebb-1c9e-42e5-92d4-e5fd0506394d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3927d808-b0ee-44eb-be05-18ee517378d5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3927d808-b0ee-44eb-be05-18ee517378d5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/45d0cfea-1530-4b54-b795-76a75c945d1c_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/45d0cfea-1530-4b54-b795-76a75c945d1c.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:56:54.61226+00:00"
+   }
   },
   "da6a70da-c100-49a8-afc7-b78c21b21ccc": {
    "firstSeen": "2026-12-18",
@@ -22734,6 +24208,60 @@
      "until": "2027-03-23"
     }
    ]
+  },
+  "db6ee0c0-7a6f-4ce7-afeb-d8eaef7b652d": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "hitmonchan-base-set-7-102-holo-db6ee0c0",
+   "hash": "intmvk",
+   "card": {
+    "id": "db6ee0c0-7a6f-4ce7-afeb-d8eaef7b652d",
+    "stock": "S0625",
+    "title": "Hitmonchan",
+    "set": "Base Set",
+    "number": "7/102",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1500,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/89e2ae09-c904-4331-b013-471c2e6b21c1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/89e2ae09-c904-4331-b013-471c2e6b21c1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4bd5b30d-2aa5-4fab-8f6a-fe4c95432d35_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4bd5b30d-2aa5-4fab-8f6a-fe4c95432d35.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ef7046a2-2f1e-4777-a530-728d7bbc3baf_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ef7046a2-2f1e-4777-a530-728d7bbc3baf.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f7b480c5-1eb7-4dd1-a374-b28c080cb829_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f7b480c5-1eb7-4dd1-a374-b28c080cb829.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8a571866-c723-4558-8948-dace5d24366f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8a571866-c723-4558-8948-dace5d24366f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2f0703e2-cec8-4f00-afda-46f2c3809ee9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2f0703e2-cec8-4f00-afda-46f2c3809ee9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/657c4821-f4bc-4dcb-9844-474af6e9cdf4_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/657c4821-f4bc-4dcb-9844-474af6e9cdf4.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cff42f63-7b95-45ad-a727-74224cc91493_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cff42f63-7b95-45ad-a727-74224cc91493.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:01:29.127916+00:00"
+   }
   },
   "db9b0181-7759-4e79-82e7-a1a32624c4da": {
    "firstSeen": "2026-12-18",
@@ -22978,6 +24506,60 @@
      }
     ],
     "listedAt": "2026-12-05T17:18:58.227303+00:00"
+   }
+  },
+  "dc6cd2b9-23b7-487c-a152-ce2d417ee28a": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "vileplume-jungle-15-64-holo-dc6cd2b9",
+   "hash": "144ue5o",
+   "card": {
+    "id": "dc6cd2b9-23b7-487c-a152-ce2d417ee28a",
+    "stock": "S0624",
+    "title": "Vileplume",
+    "set": "Jungle",
+    "number": "15/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 3300,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/83d7b4bd-dc2e-4618-ab2e-bbbdc2d4f7d8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/83d7b4bd-dc2e-4618-ab2e-bbbdc2d4f7d8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/52df8c02-5fc0-4c6c-8ac2-f1f27b3e260e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/52df8c02-5fc0-4c6c-8ac2-f1f27b3e260e.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f2ef1dbc-df1a-42aa-8ff3-daa3895bec82_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f2ef1dbc-df1a-42aa-8ff3-daa3895bec82.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/91b9c23b-5974-468c-aad6-897211ea5d5a_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/91b9c23b-5974-468c-aad6-897211ea5d5a.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d54dfe60-15f2-472d-bdc9-b7791860813d_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d54dfe60-15f2-472d-bdc9-b7791860813d.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1469e929-e23f-4cc3-98fd-35706b01997b_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1469e929-e23f-4cc3-98fd-35706b01997b.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3669ee55-5368-4c28-b4d3-8a98cb64b9bf_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3669ee55-5368-4c28-b4d3-8a98cb64b9bf.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5db25f4b-7b2e-4e91-830c-afeb1b0bdf6e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5db25f4b-7b2e-4e91-830c-afeb1b0bdf6e.jpg"
+     }
+    ],
+    "listedAt": "2026-12-29T23:59:26.128931+00:00"
    }
   },
   "dc8c1a6d-5b5c-443f-9960-3b406982966b": {
@@ -23566,6 +25148,60 @@
      }
     ],
     "listedAt": "2026-12-04T20:21:37.590809+00:00"
+   }
+  },
+  "e5201948-a73e-4c43-916e-e554ef87f255": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "electrode-jungle-2-64-holo-e5201948",
+   "hash": "fuvivn",
+   "card": {
+    "id": "e5201948-a73e-4c43-916e-e554ef87f255",
+    "stock": "S0630",
+    "title": "Electrode",
+    "set": "Jungle",
+    "number": "2/64",
+    "variant": "Holo",
+    "category": "single",
+    "shipping": "auto",
+    "price": 1200,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7ecd3ece-d966-4a9f-84b2-35b6f25c9cc8_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7ecd3ece-d966-4a9f-84b2-35b6f25c9cc8.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/90f36e36-e8c9-4907-8f32-85a512c6b7e7_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/90f36e36-e8c9-4907-8f32-85a512c6b7e7.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a37416a7-529e-4752-9ab2-0d8ff9a16d19_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a37416a7-529e-4752-9ab2-0d8ff9a16d19.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e943cf42-9c03-43b8-8405-b37b74f7b523_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e943cf42-9c03-43b8-8405-b37b74f7b523.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d0b9d752-430d-4f68-8654-03bf97f03071_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d0b9d752-430d-4f68-8654-03bf97f03071.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a88a8f79-396b-422b-ada7-058813645dda_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a88a8f79-396b-422b-ada7-058813645dda.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f1d3f02b-7924-4e2b-9d9f-aa2cce5303a6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f1d3f02b-7924-4e2b-9d9f-aa2cce5303a6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/990a7071-733e-4165-b7ee-704ad668eedc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/990a7071-733e-4165-b7ee-704ad668eedc.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:08:34.966906+00:00"
    }
   },
   "e521957c-d258-4ccf-9978-c0860bfd532a": {
@@ -24697,7 +26333,49 @@
     ],
     "listedAt": "2026-12-24T19:15:00.001795+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
+  },
+  "ee607740-a7f9-4eea-9412-5c6ad8ef5047": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "cleffa-wizards-black-star-promos-31-ee607740",
+   "hash": "131uivh",
+   "card": {
+    "id": "ee607740-a7f9-4eea-9412-5c6ad8ef5047",
+    "stock": "S0640",
+    "title": "Cleffa",
+    "set": "Wizards Black Star Promos",
+    "number": "31",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/91fac085-e266-4b92-a278-346089b82374_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/91fac085-e266-4b92-a278-346089b82374.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/af8e21d1-ad6b-4697-bc1f-564bad431958_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/af8e21d1-ad6b-4697-bc1f-564bad431958.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/20e0553c-374c-4d31-88cf-cd7f7f3c36bd_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/20e0553c-374c-4d31-88cf-cd7f7f3c36bd.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9a6dc5ab-2420-4297-9f5d-24efc3c12ccb_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9a6dc5ab-2420-4297-9f5d-24efc3c12ccb.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/81de3b44-4793-43a4-99ab-80ebb964fa72_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/81de3b44-4793-43a4-99ab-80ebb964fa72.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:35:46.283671+00:00"
+   }
   },
   "ef1d7b2b-fc20-4b00-b20e-9e6d20848c53": {
    "firstSeen": "2026-12-18",
@@ -25695,6 +27373,56 @@
     "listedAt": "2026-12-05T01:13:40.000181+00:00"
    }
   },
+  "f74a38a7-c5a4-4909-b838-8434dc2e85d7": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "mew-wizards-black-star-promos-8-f74a38a7",
+   "hash": "1j3g67b",
+   "card": {
+    "id": "f74a38a7-c5a4-4909-b838-8434dc2e85d7",
+    "stock": "S0654",
+    "title": "Mew",
+    "set": "Wizards Black Star Promos",
+    "number": "8",
+    "variant": null,
+    "category": "single",
+    "shipping": "auto",
+    "price": 600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ecb957a8-2258-4b47-938e-6b4ddeffdb4f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ecb957a8-2258-4b47-938e-6b4ddeffdb4f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b39fa1cd-8ec6-44df-924a-667773edd4e5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b39fa1cd-8ec6-44df-924a-667773edd4e5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/31a45f48-c5f2-45ba-96e0-2b8e943f0341_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/31a45f48-c5f2-45ba-96e0-2b8e943f0341.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e62799ad-0bde-447c-b1c3-d50881b423e6_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e62799ad-0bde-447c-b1c3-d50881b423e6.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/271ea74d-60ff-45c6-8270-2fa6e7c0f6b3_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/271ea74d-60ff-45c6-8270-2fa6e7c0f6b3.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a140029e-fed9-48e2-80f9-4c1b6dd43625_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a140029e-fed9-48e2-80f9-4c1b6dd43625.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b0609dc3-58a9-4ff8-9adf-d9179d2db565_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b0609dc3-58a9-4ff8-9adf-d9179d2db565.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T01:07:50.868289+00:00"
+   }
+  },
   "f7f50e7e-ea9a-423b-8a0c-e14bfffa4fb3": {
    "firstSeen": "2026-12-18",
    "updated": "2026-12-28",
@@ -25813,6 +27541,52 @@
      }
     ],
     "listedAt": "2026-12-16T06:12:55.363938+00:00"
+   }
+  },
+  "f8112dea-3df2-4338-a2bb-bae41fef7ad3": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "electabuzz-wizards-black-star-promos-2-1st-edition-f8112dea",
+   "hash": "1i89wfr",
+   "card": {
+    "id": "f8112dea-3df2-4338-a2bb-bae41fef7ad3",
+    "stock": "S0637",
+    "title": "Electabuzz",
+    "set": "Wizards Black Star Promos",
+    "number": "2",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 600,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/073bfde1-c2c5-4a84-be3d-94001ad992cb_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/073bfde1-c2c5-4a84-be3d-94001ad992cb.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4832387b-58b9-4baa-80d5-9ab9ebb083f2_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4832387b-58b9-4baa-80d5-9ab9ebb083f2.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c6156d46-d5ef-44a5-a884-4bc2aeef8fee_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c6156d46-d5ef-44a5-a884-4bc2aeef8fee.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/90af6d94-a918-4345-bc02-7c4055c176f5_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/90af6d94-a918-4345-bc02-7c4055c176f5.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c1531a64-aab3-4989-99c2-f87f44710e66_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c1531a64-aab3-4989-99c2-f87f44710e66.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/89734f31-0b31-429b-8e6c-635976480a3e_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/89734f31-0b31-429b-8e6c-635976480a3e.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:25:19.253476+00:00"
    }
   },
   "f83bf505-57a9-4ef2-b53e-4e6ea5956bd6": {
@@ -26505,7 +28279,7 @@
     ],
     "listedAt": "2026-12-24T19:12:16.75494+00:00"
    },
-   "missingSince": "2026-12-29T20:17:26.174Z"
+   "soldAt": "2026-12-30"
   },
   "fe8be1c0-e115-4707-bcc5-00cbfc135a3d": {
    "firstSeen": "2026-12-18",
@@ -26585,6 +28359,60 @@
      }
     ],
     "listedAt": "2026-12-02T23:02:15.544421+00:00"
+   }
+  },
+  "fef73de3-1dac-4e0e-a1ed-79a8e5006e0b": {
+   "firstSeen": "2026-12-30",
+   "updated": "2026-12-30",
+   "slug": "electabuzz-wizards-black-star-promos-2-1st-edition-fef73de3",
+   "hash": "qn2yqr",
+   "card": {
+    "id": "fef73de3-1dac-4e0e-a1ed-79a8e5006e0b",
+    "stock": "S0634",
+    "title": "Electabuzz",
+    "set": "Wizards Black Star Promos",
+    "number": "2",
+    "variant": "1st Edition",
+    "category": "single",
+    "shipping": "auto",
+    "price": 700,
+    "quantity": 1,
+    "description": null,
+    "photos": [
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ef8f8af9-cfb8-4cfb-a373-df3e6031a650_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ef8f8af9-cfb8-4cfb-a373-df3e6031a650.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6b0c65d8-1bc2-4cd4-aa33-0972efb87a22_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6b0c65d8-1bc2-4cd4-aa33-0972efb87a22.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/326f904f-b936-44c6-a720-471cb261a15f_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/326f904f-b936-44c6-a720-471cb261a15f.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f60ba8e1-45b0-403c-9426-55843f75fdb1_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f60ba8e1-45b0-403c-9426-55843f75fdb1.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bdb1d2b2-cc4c-4c33-95cc-c64f62a7f8f9_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bdb1d2b2-cc4c-4c33-95cc-c64f62a7f8f9.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/71921688-98e6-441c-9c3a-1009f18aab65_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/71921688-98e6-441c-9c3a-1009f18aab65.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6af41d73-52ac-432d-8dfa-b5e8166868dc_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6af41d73-52ac-432d-8dfa-b5e8166868dc.jpg"
+     },
+     {
+      "grid": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/97dd2969-2aa3-4458-a4ea-d7132ecc29fa_m.jpg",
+      "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/97dd2969-2aa3-4458-a4ea-d7132ecc29fa.jpg"
+     }
+    ],
+    "listedAt": "2026-12-30T00:19:21.36958+00:00"
    }
   },
   "ff9f8c32-e871-4ffc-bd9d-98d82a63054b": {
