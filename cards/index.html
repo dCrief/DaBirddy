@@ -284,6 +284,21 @@
     .combine-fields input::placeholder { color: var(--muted); }
     .combine-fields .pkg { font-size: 0.8rem; line-height: 1.45; color: var(--text); }
     .coupon-msg.note { color: var(--muted); }
+    /* Offer on the whole cart: the form takes over the cart's footer while it's open. */
+    .drawer-foot.offering { max-height: 82vh; overflow-y: auto; }
+    .drawer-foot.offering > :not(.cart-offer) { display: none; }
+    .drawer-foot .link-btn { background: none; border: 0; color: var(--accent2); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; padding: 6px 0 0; text-align: center; }
+    .drawer-foot .link-btn[hidden], .cart-offer[hidden] { display: none; }
+    .cart-offer .pct-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .cart-offer .pct-row b { font-size: 1.35rem; }
+    .cart-offer .pct-row span { color: var(--muted); font-weight: 700; }
+    .cart-offer input[type=range] { width: 100%; accent-color: var(--accent); padding: 0; border: 0; background: none; min-height: 28px; }
+    .cart-offer .ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.72rem; margin-top: -6px; }
+    .cart-offer .buy-row { display: flex; gap: 10px; }
+    .cart-offer .buy-row .btn { flex: 1; margin-top: 0; }
+    .cart-offer-done { font-size: 0.85rem; line-height: 1.5; color: #cfccd4; text-align: center; }
+    .cart-offer-done a { color: var(--accent2); font-weight: 700; }
+    .cart-offer-done:empty { display: none; }
     .sum.discount { color: var(--accent3); }
     .promo { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 16px; background: linear-gradient(90deg, rgba(255,77,109,0.18), rgba(255,209,102,0.18)); border-bottom: 1px solid var(--line); color: var(--text); font-size: 0.85rem; font-weight: 600; text-align: center; }
     .promo .i { width: 16px; height: 16px; color: var(--accent2); flex: none; }
@@ -1156,6 +1171,28 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="sum"><span id="shipLabel">Shipping</span><span id="sumShip">$0</span></div>
     <div class="sum total"><span>Total</span><span id="sumTotal">$0</span></div>
     <button class="btn primary" id="checkoutBtn">Checkout</button>
+    <button type="button" class="link-btn" id="cartOfferBtn" hidden>Make an offer on your whole cart</button>
+    <p class="cart-offer-done" id="cartOfferDone"></p>
+    <form class="offer-form cart-offer" id="cartOfferForm" hidden novalidate>
+      <h3>Offer on your whole cart</h3>
+      <p class="fine" id="coHint"></p>
+      <div class="pct-row"><b id="coAmountShow">$0</b><span id="coPctShow">100%</span></div>
+      <input type="range" id="coPct" min="88" max="100" step="1" value="95" aria-label="Offer as a percent of the cart price">
+      <div class="ends"><span>88%</span><span>100%</span></div>
+      <label>Or type your total offer<span class="money-in"><span>$</span><input id="coAmount" inputmode="decimal" autocomplete="off"></span></label>
+      <div class="two">
+        <label>Name<input id="coName" autocomplete="name" required></label>
+        <label>Email<input id="coEmail" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Phone (optional, for a text when we reply)<input id="coPhone" type="tel" autocomplete="tel"></label>
+      <label>Note (optional)<textarea id="coNote" maxlength="500"></textarea></label>
+      <p class="err" id="coErr"></p>
+      <div class="buy-row">
+        <button type="button" class="btn" id="coCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="coSend">Send offer</button>
+      </div>
+      <p class="fine">If we accept or counter, you’ll get a link to pay within 48 hours, plus shipping. It only works while every card in your cart is still available.</p>
+    </form>
     <p class="fine">Secure payment by Stripe. Cards go to whoever pays first. US shipping only.</p>
   </div>
 </aside>
@@ -1797,6 +1834,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       $('sumTotal').textContent = money(t.sub - t.disc + t.ship);
       renderCoupon(t);
     }
+    renderCartOffer(t);
     updateBuyBtn();
   }
   function inCart(id) { return cart.filter(function (l) { return l.id === id; })[0]; }
@@ -2001,6 +2039,89 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   $('combineWn').addEventListener('input', function () { combo.whatnot = this.value.replace(/^@+/, ''); $('combineMsg').textContent = ''; saveCombo(); });
   $('combineRef').addEventListener('input', function () { combo.order = this.value; $('combineMsg').textContent = ''; saveCombo(); });
   $('couponRm').addEventListener('click', function () { $('couponMsg').textContent = ''; setCoupon(null); });
+
+  // ── Offer on the whole cart ──
+  // A slider from 88% to 100% of the cart's price works out the offer, or the buyer types a total.
+  // card-offer checks the same floor. If we accept or counter, the offer page pays for every card at
+  // once, and only while all of them are still for sale.
+  var CART_OFFER_MIN = 88, CART_OFFER_KEY = 'dabirddy_cart_offer_v1';
+  function cartSig() { return cart.map(function (l) { return l.id + 'x' + l.qty; }).sort().join(','); }
+  function cartOfferBase() { var n = 0; cart.forEach(function (l) { var c = byId(l.id); if (c) n += c.price * l.qty; }); return n; }
+  function savedCartOffer() { try { var x = JSON.parse(localStorage.getItem(CART_OFFER_KEY) || 'null'); return x && x.token && x.sig === cartSig() ? x : null; } catch (e) { return null; } }
+  function renderCartOffer(t) {
+    if (!OFFERS || !CART_OFFER_KEY) return; // the cart can draw before this part of the script has run
+    var mine = savedCartOffer();
+    var can = OFFERS.on && t.n >= 2 && !cart.some(function (l) { return l.offer; }) && cart.every(function (l) { return byId(l.id); });
+    $('cartOfferBtn').hidden = !can || !!mine || !$('cartOfferForm').hidden;
+    $('cartOfferDone').innerHTML = mine ? (mine.sent ? '<b>Offer sent: ' + money(mine.amount) + ' for your cart.</b> We’ll reply by email, usually within a day. ' : 'You made an offer on this cart. ') + '<a href="' + esc(offerLink(mine.token)) + '">Check your offer</a>' : '';
+    if (!can && !$('cartOfferForm').hidden) closeCartOffer();
+    else if (!$('cartOfferForm').hidden) coFromPct();
+  }
+  function closeCartOffer() { $('cartOfferForm').hidden = true; $('cartFoot').classList.remove('offering'); $('cartOfferBtn').hidden = false; renderCart(); }
+  function coSet(amount) {
+    var base = cartOfferBase(), full = amount >= base;
+    $('coAmountShow').textContent = money(Math.max(0, amount));
+    $('coPctShow').textContent = base ? Math.round(amount / base * 1000) / 10 + '%' : '';
+    $('coSend').textContent = full ? 'Check out at full price' : 'Send offer';
+  }
+  function coFromPct() {
+    var amt = Math.round(cartOfferBase() * Number($('coPct').value) / 100);
+    $('coAmount').value = (amt / 100).toFixed(2).replace(/\.00$/, '');
+    coSet(amt);
+  }
+  $('cartOfferBtn').addEventListener('click', function () {
+    var base = cartOfferBase(), n = totals().n;
+    $('coHint').textContent = 'Your ' + n + ' cards are listed at ' + money(base) + '. Slide to pick a percent, or type a total. Offers start at ' + money(Math.ceil(base * CART_OFFER_MIN / 100)) + ' (' + CART_OFFER_MIN + '%).';
+    try { var me = JSON.parse(localStorage.getItem('dabirddy_offer_me') || '{}'); $('coName').value = $('coName').value || me.name || ''; $('coEmail').value = $('coEmail').value || me.email || ''; $('coPhone').value = $('coPhone').value || me.phone || ''; } catch (e) {}
+    $('coErr').textContent = '';
+    $('coPct').value = 95;
+    coFromPct();
+    $('cartOfferForm').hidden = false;
+    $('cartOfferBtn').hidden = true;
+    $('cartFoot').classList.add('offering');
+    $('coPct').focus();
+  });
+  $('coPct').addEventListener('input', function () { $('coErr').textContent = ''; coFromPct(); });
+  $('coAmount').addEventListener('input', function () {
+    $('coErr').textContent = '';
+    var amt = Math.round(parseFloat(this.value.replace(/[$,\s]/g, '')) * 100), base = cartOfferBase();
+    if (!(amt > 0) || !base) { coSet(0); return; }
+    $('coPct').value = Math.max(CART_OFFER_MIN, Math.min(100, Math.floor(amt / base * 100)));
+    coSet(amt);
+  });
+  $('coCancel').addEventListener('click', closeCartOffer);
+  $('cartOfferForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('coErr').textContent = '';
+    var base = cartOfferBase(), min = Math.ceil(base * CART_OFFER_MIN / 100);
+    var amt = Math.round(parseFloat($('coAmount').value.replace(/[$,\s]/g, '')) * 100);
+    if (!(amt > 0)) { $('coErr').textContent = 'Enter your offer in dollars.'; return; }
+    if (amt >= base) { var cb = $('coSend'); cb.disabled = true; cb.textContent = 'Starting checkout…'; startCheckout(function () { cb.disabled = false; closeCartOffer(); }); return; }
+    if (amt < min) { $('coErr').textContent = 'Offers on this cart start at ' + money(min) + ' (' + CART_OFFER_MIN + '%).'; return; }
+    var body = { cart: cart.map(function (l) { return { id: l.id, qty: l.qty }; }), amount_cents: amt, name: $('coName').value.trim(), email: $('coEmail').value.trim(), phone: $('coPhone').value.trim() || undefined, note: $('coNote').value.trim() || undefined };
+    if (!body.name) { $('coErr').textContent = 'Add your name.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { $('coErr').textContent = 'Add an email we can reply to.'; return; }
+    var btn = $('coSend'); btn.disabled = true; btn.textContent = 'Sending…';
+    var sig = cartSig();
+    fetch(SHOP_API + '/card-offer', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        btn.disabled = false; btn.textContent = 'Send offer';
+        if (!x.ok || !x.d.token) {
+          if (x.d.unavailable) {
+            cart = cart.filter(function (l) { return x.d.unavailable.indexOf(l.id) === -1; });
+            cards = cards.filter(function (c) { return x.d.unavailable.indexOf(c.id) === -1; });
+            cartNotice = x.d.error; $('cartOfferForm').hidden = true; $('cartFoot').classList.remove('offering');
+            saveCart(); render(); return;
+          }
+          $('coErr').textContent = x.d.error || 'Couldn’t send your offer. Please try again.'; return;
+        }
+        try { localStorage.setItem(CART_OFFER_KEY, JSON.stringify({ token: x.d.token, sig: sig, amount: amt, sent: true })); localStorage.setItem('dabirddy_offer_me', JSON.stringify({ name: body.name, email: body.email, phone: body.phone })); } catch (e) {}
+        $('coNote').value = '';
+        closeCartOffer();
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Send offer'; $('coErr').textContent = 'Couldn’t send your offer. Check your connection and try again.'; });
+  });
 
   // ── Offers ──
   var OFFERS = { on: true, min: 50 };

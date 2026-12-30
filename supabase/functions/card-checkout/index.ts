@@ -3,6 +3,8 @@
  * Body: { items: [{ id: <listing uuid>, qty: number }], release?: <previous order id>, combine?: { whatnot?, order? } }
  *    or { offer: <offer token>, release? }: pay an accepted or countered offer (one card at the offer price).
  *    A cart line can also carry `offer: <token>` (qty 1) to get that card at the offer price alongside other cards.
+ *    A cart offer (shop_offers.cart_items) is paid from its offer page only: every card in it, with the
+ *    agreed total split across the cards by their price. It can't be paid unless every card is still for sale.
  *
  * `release` cancels the buyer's own earlier checkout (they backed out of
  * Stripe and came back): its Stripe page is expired and its holds dropped, so
@@ -76,21 +78,31 @@ Deno.serve(async (req) => {
 
   // Accepted or countered offers: that card at the agreed price (one copy).
   const offerPrice = new Map<string, { id: string; pay: number }>();
+  let cartOffer = false;
   const tokens = fromOfferPage ? [fromOfferPage] : cart.filter((c) => c.offer).map((c) => c.offer!);
   if (tokens.length) {
     const { data: offers } = await db.from('shop_offers')
-      .select('id, token, listing_id, status, amount_cents, counter_cents, expires_at').in('token', tokens);
+      .select('id, token, listing_id, status, amount_cents, counter_cents, expires_at, cart_items').in('token', tokens);
     const byToken = new Map((offers ?? []).map((o) => [o.token, o]));
     const stale: string[] = [];
     for (const t of tokens) {
       const o = byToken.get(t);
       const line = fromOfferPage ? null : cart.find((c) => c.offer === t)!;
       const ok = o && (o.status === 'accepted' || o.status === 'countered') && o.expires_at && new Date(o.expires_at) > new Date() &&
-        (!line || line.id === o.listing_id);
+        (!line || (line.id === o.listing_id && !o.cart_items));
       if (fromOfferPage) {
         if (!o) return json(req, { error: 'Invalid cart' }, 400);
         if (o.status === 'paid') return json(req, { error: 'This offer is already paid.' }, 409);
         if (!ok) return json(req, { error: 'This offer can’t be paid any more. Make a new offer or buy it at the listed price.' }, 409);
+        if (Array.isArray(o.cart_items)) {
+          // The whole cart at the agreed total, split across the cards.
+          const lines = o.cart_items as { listing_id: string; qty: number; price_cents: number }[];
+          cart = lines.map((i) => ({ id: i.listing_id, qty: i.qty, offer: t }));
+          const pay = o.status === 'countered' ? o.counter_cents! : o.amount_cents;
+          for (const [id, unit] of splitTotal(lines, pay)) offerPrice.set(id, { id: o.id, pay: unit });
+          cartOffer = true;
+          break;
+        }
         cart = [{ id: o.listing_id, qty: 1, offer: t }];
       } else if (!ok) {
         stale.push(line!.id);
@@ -128,6 +140,9 @@ Deno.serve(async (req) => {
     if (error) throw error;
     const byId = new Map((listings ?? []).map((l) => [l.id, l]));
     const gone = cart.filter((c) => byId.get(c.id)?.status !== 'live').map((c) => c.id);
+    if (gone.length && cartOffer) {
+      return json(req, { error: gone.length === 1 ? 'A card in this offer has sold, so the offer can’t be paid any more.' : 'Some cards in this offer have sold, so the offer can’t be paid any more.', unavailable: gone }, 409);
+    }
     if (gone.length) return json(req, { error: 'Some cards in your cart just sold. They’ve been removed.', unavailable: gone }, 409);
 
     // Flash sale prices (offer prices win over the sale).
@@ -208,6 +223,7 @@ Deno.serve(async (req) => {
       await db.from('shop_orders').update({ status: 'cancelled' }).eq('id', order.id);
       orderId = null;
       const m = /unavailable:([0-9a-f-]{36})/i.exec(re.message);
+      if (m && cartOffer) return json(req, { error: 'A card in this offer has sold, so the offer can’t be paid any more.', unavailable: [m[1]] }, 409);
       if (m) return json(req, { error: 'One of these cards just sold. It’s been removed from your cart.', unavailable: [m[1]] }, 409);
       throw re;
     }
@@ -256,7 +272,7 @@ Deno.serve(async (req) => {
         },
       }],
       payment_intent_data: { description: `DaBirddy cards order ${order.order_number}` },
-      metadata: { kind: 'cards', order_id: order.id, order_number: order.order_number, ...(offerPrice.size ? { offer_ids: [...offerPrice.values()].map((o) => o.id).join(',') } : {}), ...(discount ? { coupon: couponCode!, discount_cents: String(discount) } : {}), ...(combine ? { combine: '1' } : {}) },
+      metadata: { kind: 'cards', order_id: order.id, order_number: order.order_number, ...(offerPrice.size ? { offer_ids: [...new Set([...offerPrice.values()].map((o) => o.id))].join(',') } : {}), ...(discount ? { coupon: couponCode!, discount_cents: String(discount) } : {}), ...(combine ? { combine: '1' } : {}) },
       expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
       success_url: `${base}/success.html?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: fromOfferPage ? `${base}/offer.html?o=${fromOfferPage}` : `${base}/?cart=1`,
@@ -290,4 +306,29 @@ async function releaseOrder(id: string) {
   }
   await db.from('shop_holds').delete().eq('order_id', id);
   await db.from('shop_orders').update({ status: 'cancelled' }).eq('id', id).eq('status', 'pending');
+}
+
+/**
+ * Split a cart offer's total across its cards in proportion to their prices, as a price per copy.
+ * The cents left over from rounding down go one at a time to single copies (priciest first), so the
+ * lines add up to the total; with only multi-copy lines left, the buyer may pay a few cents under.
+ */
+export function splitTotal(lines: { listing_id: string; qty: number; price_cents: number }[], total: number): Map<string, number> {
+  const list = lines.reduce((n, l) => n + l.price_cents * l.qty, 0);
+  const unit = new Map(lines.map((l) => [l.listing_id, list ? Math.floor((l.price_cents * total) / list) : 0]));
+  let left = total - lines.reduce((n, l) => n + unit.get(l.listing_id)! * l.qty, 0);
+  const order = [...lines].sort((a, b) => a.qty - b.qty || b.price_cents - a.price_cents);
+  while (left > 0) {
+    let moved = false;
+    for (const l of order) {
+      if (l.qty > left) continue;
+      unit.set(l.listing_id, unit.get(l.listing_id)! + 1);
+      left -= l.qty;
+      moved = true;
+      if (!left) break;
+    }
+    if (!moved) break;
+  }
+  for (const [id, c] of unit) if (c < 1) unit.set(id, 1);
+  return unit;
 }

@@ -36,6 +36,13 @@
     .cardrow img { width: 72px; height: 96px; object-fit: contain; border-radius: 8px; background: #1d1d23; flex: none; }
     .cardrow .t { font-weight: 700; line-height: 1.3; }
     .cardrow .s { color: var(--muted); font-size: 0.82rem; margin-top: 3px; }
+    .cards { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .cards .cardrow { margin-top: 0; }
+    .cards .cardrow img { width: 48px; height: 64px; }
+    .cards .cardrow > div { flex: 1; min-width: 0; }
+    .cards .p { font-weight: 700; white-space: nowrap; }
+    .cards .gone { opacity: 0.5; }
+    .cards .gone .p::after { content: ' · Sold'; color: #ff8fa3; }
     .pill { display: inline-block; margin-top: 14px; padding: 5px 11px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255,255,255,0.08); color: var(--muted); }
     .pill.good { background: rgba(74,222,128,0.14); color: var(--accent3); }
     .pill.wait { background: rgba(255,209,102,0.14); color: var(--accent2); }
@@ -71,6 +78,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     .catch(function () { $('lead').textContent = 'Couldn’t load your offer. Check your connection and refresh.'; });
 
   function render(o) {
+    if (o.cart) return renderCart(o);
     var c = o.card, cardLink = c ? './#' + c.id : './';
     var pill, lead, actions = '';
     var sold = c && !c.available && o.status !== 'paid';
@@ -109,6 +117,43 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       location.href = './?cart=1';
     });
 
+    wirePay(o);
+  }
+
+  // An offer on a whole cart: every card is listed, and it can only be paid while all of them are for sale.
+  function renderCart(o) {
+    var n = o.cards.reduce(function (k, c) { return k + c.qty; }, 0);
+    var sold = !o.available && o.status !== 'paid';
+    var pill, lead, actions = '';
+    var whole = n + ' cards';
+    if (o.status === 'pending') { pill = '<span class="pill wait">Waiting for a reply</span>'; lead = 'You offered <b>' + money(o.offer) + '</b> for all ' + whole + '. We’ll reply by email, usually within a day.'; }
+    else if (o.status === 'accepted') { pill = '<span class="pill good">Accepted</span>'; lead = 'Your offer of <b>' + money(o.offer) + '</b> for all ' + whole + ' was accepted. Pay by ' + when(o.expires_at) + ' to get them.'; }
+    else if (o.status === 'countered') { pill = '<span class="pill wait">Counter offer</span>'; lead = 'You offered ' + money(o.offer) + ' for ' + whole + '. We can do <b>' + money(o.counter) + '</b> for all of them. Pay by ' + when(o.expires_at) + ' to get them.'; }
+    else if (o.status === 'declined') { pill = '<span class="pill bad">Declined</span>'; lead = 'We can’t take ' + money(o.offer) + ' for these cards. You can still buy them at the listed price, or make a different offer.'; }
+    else if (o.status === 'expired') { pill = '<span class="pill bad">Expired</span>'; lead = 'The 48 hours to pay for this offer ran out. Make a new offer or buy the cards at the listed price.'; }
+    else if (o.status === 'paid') { pill = '<span class="pill good">Paid</span>'; lead = 'Thanks! Your order is in. Check your email for the Stripe receipt.'; }
+    else { pill = '<span class="pill">Closed</span>'; lead = 'This offer is closed.'; }
+    if (sold && o.status !== 'declined' && o.status !== 'expired') {
+      pill = '<span class="pill bad">A card sold</span>';
+      lead = 'Sorry, ' + (o.cards.filter(function (c) { return !c.available; }).length === 1 ? 'a card' : 'some cards') + ' in this offer sold, so it can’t be checked out. The offer only works while every card is still available. You can make a new offer on the cards that are left.';
+    }
+    if (!sold && o.pay && (o.status === 'accepted' || o.status === 'countered')) actions = '<button class="btn primary" id="payBtn">Pay ' + money(o.pay) + ' + shipping</button>';
+    actions += '<a class="btn" href="./">Shop more cards</a>';
+
+    $('main').innerHTML = '<h1>Your cart offer</h1>' + pill +
+      '<div class="cards">' + o.cards.map(function (c) {
+        return '<a class="cardrow' + (c.available || o.status === 'paid' ? '' : ' gone') + '" href="./#' + esc(c.id) + '" style="text-decoration:none;color:inherit">' + (c.photo ? '<img src="' + esc(c.photo) + '" alt="">' : '') +
+          '<div><div class="t">' + esc(c.title) + (c.qty > 1 ? ' ×' + c.qty : '') + '</div><div class="s">' + esc([c.variant, c.set, c.number ? '#' + c.number : null].filter(Boolean).join(' · ')) + '</div></div>' +
+          '<span class="p">' + money(c.price * c.qty) + '</span></a>';
+      }).join('') + '</div>' +
+      '<div class="box"><div class="row"><span>Listed price</span><b>' + money(o.list) + '</b></div><div class="row"><span>Your offer</span><b>' + money(o.offer) + '</b></div>' +
+      (o.counter && o.status === 'countered' ? '<div class="row total"><span>Our counter</span><span>' + money(o.counter) + '</span></div>' : '') + '</div>' +
+      '<p class="lead">' + lead + '</p><p class="err" id="err"></p><div class="actions">' + actions + '</div>' +
+      '<p class="muted" style="margin-top:16px">The offer covers all ' + whole + ' together, so it can only be paid while every card is still for sale. Bookmark this page to check on your offer. Questions? <a href="https://ig.me/m/dabirddygaming" target="_blank" rel="noopener">Message us</a>.</p>';
+    wirePay(o);
+  }
+
+  function wirePay(o) {
     var pay = $('payBtn');
     if (pay) pay.addEventListener('click', function () {
       pay.disabled = true; pay.textContent = 'Starting checkout…';
