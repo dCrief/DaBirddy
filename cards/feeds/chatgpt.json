@@ -1224,7 +1224,7 @@
    "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0c0f2df7-ead7-4221-8c2d-a58b35d59fe8.jpg",
    "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ef13620-857d-46f9-a842-8300cd2e7406.jpg"
   ],
-  "price": "555.00 USD",
+  "price": "666.00 USD",
   "availability": "in_stock",
   "inventory_quantity": 1,
   "shipping": "US::Standard:8.00 USD",
@@ -11893,31 +11893,6 @@
    "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ceac160-9a18-4589-8287-bbfdae4b0e01.jpg"
   ],
   "price": "152.00 USD",
-  "availability": "in_stock",
-  "inventory_quantity": 1,
-  "shipping": "US::Standard:8.00 USD",
-  "seller_name": "DaBirddy",
-  "seller_url": "https://dabirddy.com/cards/",
-  "seller_privacy_policy": "https://dabirddy.com/cards/policies.html",
-  "seller_tos": "https://dabirddy.com/cards/policies.html",
-  "return_policy": "https://dabirddy.com/cards/policies.html#returns",
-  "return_window": 14,
-  "enable_search": true,
-  "enable_checkout": false
- },
- {
-  "id": "S0381",
-  "title": "Suicune Neo Revelation #27/64 Holo",
-  "description": "Suicune from Neo Revelation, #27/64 (Holo). A Pokémon card sold by DaBirddy, with real photos of the exact item. Ships tracked from Maryland, USA.",
-  "link": "https://dabirddy.com/cards/c/suicune-neo-revelation-27-64-holo-d40f6e52/",
-  "product_category": "Toys & Games > Trading Cards > Pokémon",
-  "brand": "Pokémon",
-  "condition": "used",
-  "image_link": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8ee601a0-3ab8-492c-8ace-136a111c838a.jpg",
-  "additional_image_link": [
-   "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e1e64707-d400-45f0-9ac7-87c0f90a51d5.jpg"
-  ],
-  "price": "25.00 USD",
   "availability": "in_stock",
   "inventory_quantity": 1,
   "shipping": "US::Standard:8.00 USD",
