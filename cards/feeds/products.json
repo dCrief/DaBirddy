@@ -1,6 +1,6 @@
 {
  "about": "Every card for sale at dabirddy.com. Prices in US dollars. Rebuilt through the day; the live shop is the final word on price and availability.",
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "cards": [
   {
    "id": "f338d87c-8685-483f-a3f5-f26074e39392",
@@ -197,20 +197,6 @@
    "url": "https://dabirddy.com/cards/c/alakazam-base-set-1-102-holo-11b09141/",
    "buy": "https://dabirddy.com/cards/#11b09141-e907-408b-a148-5939fb79ef45",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/423ccbf8-13fa-4ae1-b185-9f02b8b02664.jpg"
-  },
-  {
-   "id": "628bcb05-8d14-4494-a0f9-d9057a5938e6",
-   "stock": "S0719",
-   "title": "Victreebel",
-   "set": "Jungle",
-   "number": "14/64",
-   "variant": "Holo",
-   "category": "single",
-   "price": 16,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/victreebel-jungle-14-64-holo-628bcb05/",
-   "buy": "https://dabirddy.com/cards/#628bcb05-8d14-4494-a0f9-d9057a5938e6",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/be2f361c-b0e0-4194-b002-e3434d568d2d.jpg"
   },
   {
    "id": "35a77c85-5a9d-4331-babd-ca5d3e3863de",
@@ -2129,20 +2115,6 @@
    "url": "https://dabirddy.com/cards/c/feraligatr-hgss-black-star-promos-hgss07-holo-e79f8685/",
    "buy": "https://dabirddy.com/cards/#e79f8685-ed52-48d6-84d2-21bcfed1af0c",
    "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8537c475-aaa8-4471-8fa3-84bdeb45b6df.jpg"
-  },
-  {
-   "id": "24dcb162-10e2-413c-9ce9-d44132881cfc",
-   "stock": "S0546",
-   "title": "Arcanine",
-   "set": "FireRed & LeafGreen",
-   "number": "18/112",
-   "variant": "Reverse Holo",
-   "category": "single",
-   "price": 90,
-   "quantity": 1,
-   "url": "https://dabirddy.com/cards/c/arcanine-firered-and-leafgreen-18-112-reverse-holo-24dcb162/",
-   "buy": "https://dabirddy.com/cards/#24dcb162-10e2-413c-9ce9-d44132881cfc",
-   "image": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/07b99f95-851b-4fb1-ae86-3ae60bdc954e.jpg"
   },
   {
    "id": "2a1f81a4-5720-4ce4-ab67-e612373842d8",
@@ -6940,7 +6912,7 @@
    "number": "18",
    "variant": "Cosmos Holo",
    "category": "single",
-   "price": 527,
+   "price": 550,
    "quantity": 1,
    "url": "https://dabirddy.com/cards/c/mudkip-swirl-promo-18-cosmos-holo-3f8d161f/",
    "buy": "https://dabirddy.com/cards/#3f8d161f-c7d3-467c-a546-989be8b3c8d7",
