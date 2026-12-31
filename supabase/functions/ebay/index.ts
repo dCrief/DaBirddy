@@ -643,11 +643,12 @@ function shipInfo(o: EbayOrder) {
 
 /**
  * Unshipped eBay orders from the last 45 days: fill in the address if it's missing, and take up
- * eBay's status (an order shipped or cancelled on eBay itself shows that way in the ledger).
+ * eBay's status (an order shipped or cancelled on eBay itself shows that way in the ledger). An order
+ * turns shipped only when eBay first reports it Fulfilled, so a partner's "not shipped" sticks.
  */
 async function refreshOrders() {
   const since = new Date(Date.now() - 45 * 86400_000).toISOString();
-  const { data: open } = await db.from('ebay_orders').select('order_id, ship_to, ebay_status, payment_status')
+  const { data: open } = await db.from('ebay_orders').select('order_id, ship_to, ebay_status, payment_status, ebay_tracking_sent_at')
     .is('shipped_at', null).gte('ordered_at', since).order('ordered_at').limit(25);
   let changed = 0;
   for (const row of open ?? []) {
@@ -657,7 +658,10 @@ async function refreshOrders() {
     const info = shipInfo(o);
     const fields: Record<string, unknown> = { ebay_status: info.ebay_status, payment_status: info.payment_status, ship_by: info.ship_by, items_cents: info.items_cents, shipping_cents: info.shipping_cents };
     if (!row.ship_to && info.ship_to) fields.ship_to = info.ship_to;
-    if (info.ebay_status === 'FULFILLED') fields.shipped_at = new Date().toISOString();
+    // Only when it was shipped on eBay itself: eBay newly Fulfilled and the tracking wasn't ours. A sale
+    // we already sent tracking for, or already saw Fulfilled, that shows not shipped was set back by a
+    // partner on purpose, so it stays in To ship.
+    if (info.ebay_status === 'FULFILLED' && row.ebay_status !== 'FULFILLED' && !row.ebay_tracking_sent_at) fields.shipped_at = new Date().toISOString();
     if (info.ebay_status !== row.ebay_status || info.payment_status !== row.payment_status || fields.ship_to || fields.shipped_at) changed++;
     await db.from('ebay_orders').update(fields).eq('order_id', row.order_id);
   }
