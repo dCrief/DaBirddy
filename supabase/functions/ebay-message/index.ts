@@ -16,8 +16,13 @@
  * member about a listing. That needs the commerce.message permission: eBay connected (or reconnected)
  * from Shop settings after that permission was added (2026-12-29).
  *
+ * A buyer who bought something but never sent a message: the app sends the order's id (Sold on
+ * eBay → Message buyer). It goes out as a message about their order (eBay takes that for a buyer of
+ * the item), else through the Message API. Kept on ebay_orders.messages.
+ *
  * Caller: signed-in partner: { id (ebay_messages.id), key (uuid, once per draft), text, media: [{ url, name }] }
  *                         or { offer (shop_offers.id), key, text }
+ *                         or { order (ebay_orders.order_id), key, text }
  * Secrets (shared with `ebay`): EBAY_CLIENT_ID, EBAY_CLIENT_SECRET, optional EBAY_ENV=sandbox.
  */
 
@@ -145,9 +150,14 @@ const toPartner = (token: string, itemId: string, to: string, body: string, pics
   trading(token, 'AddMemberMessageAAQToPartner', `<ItemID>${esc(itemId)}</ItemID><MemberMessage><Subject>About your item</Subject><Body>${esc(body)}</Body><QuestionType>General</QuestionType><EmailCopyToSender>true</EmailCopyToSender>${pics}<RecipientID>${esc(to)}</RecipientID></MemberMessage>`);
 
 /** Add a sent message to its row. Re-reads: someone else may have added one while eBay was answering. */
-async function keep(table: 'ebay_messages' | 'shop_offers', id: string, f: Followup): Promise<Response> {
-  const { data: now, error: readError } = await db.from(table).select('followups').eq('id', id).single();
-  const { error } = readError ? { error: readError } : await db.from(table).update({ followups: [...((now.followups ?? []) as Followup[]), f] }).eq('id', id);
+async function keep(table: 'ebay_messages' | 'shop_offers' | 'ebay_orders', id: string, f: Followup): Promise<Response> {
+  // Orders keep theirs in `messages`, keyed by order_id; the others in `followups`, keyed by id.
+  const col = table === 'ebay_orders' ? 'messages' : 'followups';
+  const idCol = table === 'ebay_orders' ? 'order_id' : 'id';
+  const { data: now, error: readError } = await db.from(table).select(col).eq(idCol, id).single();
+  const { error } = readError
+    ? { error: readError }
+    : await db.from(table).update({ [col]: [...(((now as Record<string, unknown>)[col] ?? []) as Followup[]), f] }).eq(idCol, id);
   if (error) {
     console.error('ebay follow-up save', id, error.message);
     return json({ error: 'It went out on eBay but didn’t save here. Don’t send it again.' }, 500);
@@ -176,6 +186,29 @@ async function messageOfferer(id: string, key: string, body: string, by: string)
     return json({ error: msg }, 502);
   }
   return keep('shop_offers', o.id, { id: key, text: body, media: [], at: new Date().toISOString(), by });
+}
+
+/** Write to someone who bought from us, from their order (they may never have sent a message). */
+async function messageBuyer(orderId: string, key: string, body: string, by: string): Promise<Response> {
+  const { data: o } = await db.from('ebay_orders').select('order_id, buyer, items, messages').eq('order_id', orderId).maybeSingle();
+  if (!o || !o.buyer) return json({ error: 'That eBay sale isn’t here any more' }, 404);
+  if (((o.messages ?? []) as Followup[]).some((f) => f.id === key)) return json({ ok: true }); // a second tap on the same draft
+  const itemIds = [...new Set(((o.items ?? []) as { legacyItemId?: string }[]).map((i) => i.legacyItemId).filter((x): x is string => !!x))];
+  try {
+    const token = await accessToken();
+    const refused = await sendFirst(o.order_id, [
+      // A message about their order, on the (first) card they bought.
+      ...itemIds.slice(0, 1).map((item) => () => toPartner(token, item, o.buyer, body)),
+      // eBay won't take that (an older sale, say): a new message, tied to the card when eBay still has it.
+      () => messageApi(token, o.buyer, body, itemIds[0] ?? null),
+    ]);
+    if (refused) return json({ error: `eBay didn’t send it: ${refused}` }, 400);
+  } catch (err) {
+    const msg = (err instanceof Error ? err.message : String(err)).slice(0, 500);
+    console.error('ebay buyer message', o.order_id, msg);
+    return json({ error: msg }, 502);
+  }
+  return keep('ebay_orders', o.order_id, { id: key, text: body, media: [], at: new Date().toISOString(), by });
 }
 
 /** A message can only carry eBay-hosted pictures: copy ours to eBay's picture servers. */
@@ -213,6 +246,10 @@ Deno.serve(async (req) => {
   if (typeof b.offer === 'string' && key && body) {
     if (body.length > MAX_OFFER_TEXT) return json({ error: `Keep it under ${MAX_OFFER_TEXT} characters` }, 400);
     return messageOfferer(b.offer, key, body, me.id);
+  }
+  if (typeof b.order === 'string' && key && body) {
+    if (body.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters` }, 400);
+    return messageBuyer(b.order, key, body, me.id);
   }
   if (typeof b.id !== 'string' || !key || !body) return json({ error: 'Write a message first' }, 400);
   if (body.length > MAX_TEXT) return json({ error: `Keep it under ${MAX_TEXT} characters` }, 400);
