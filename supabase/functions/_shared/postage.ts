@@ -25,6 +25,10 @@ export type Postage = { cost_cents: number; tracking: string | null; tracker_url
 
 type Addr = { name: string; street1: string; street2?: string | null; city: string; state: string; zip: string; phone?: string | null };
 
+class EasyPostError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
+}
+
 async function ep(key: string, path: string, init: { method?: string; body?: unknown } = {}) {
   const r = await fetch(`https://api.easypost.com/v2${path}`, {
     method: init.method ?? 'GET',
@@ -32,8 +36,42 @@ async function ep(key: string, path: string, init: { method?: string; body?: unk
     body: init.body ? JSON.stringify(init.body) : undefined,
   });
   const b = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(`EasyPost: ${b.error?.message ?? r.status}`);
+  if (!r.ok) throw new EasyPostError(`EasyPost: ${b.error?.message ?? r.status}`, r.status);
   return b;
+}
+
+const sleep = (ms: number) => new Promise((res) => setTimeout(res, ms));
+
+/**
+ * EasyPost buys one label at a time per account. While one is still going it answers "Another purchase is
+ * still in progress", and when USPS is slow it sometimes answers a 5xx ("something went wrong") even though
+ * the purchase goes through a moment later. Both are worth waiting out rather than failing the label.
+ */
+const busy = (e: unknown) =>
+  e instanceof EasyPostError && (e.status >= 500 || e.status === 409 || e.status === 429 || /in progress|try again/i.test(e.message));
+
+/**
+ * Buys `rate` on the shipment, waiting out a busy account. Before every retry it re-reads the shipment, so a
+ * purchase that went through despite an error is used, never bought twice. About 25 s at most.
+ */
+async function buyShipment(key: string, id: string, rateId: string): Promise<any> {
+  const waits = [1000, 2000, 3000, 4000, 5000, 5000, 5000];
+  for (let i = 0; ; i++) {
+    try {
+      return await ep(key, `/shipments/${id}/buy`, { method: 'POST', body: { rate: { id: rateId } } });
+    } catch (e) {
+      if (i >= waits.length || !busy(e)) {
+        // A busy error on the last try may still have bought it: look once more.
+        const s = await ep(key, `/shipments/${id}`).catch(() => null);
+        if (s?.postage_label) return s;
+        throw e;
+      }
+      console.log('easypost busy, retrying', id, i + 1, e instanceof Error ? e.message : String(e));
+      await sleep(waits[i]);
+      const s = await ep(key, `/shipments/${id}`).catch(() => null);
+      if (s?.postage_label) return s;
+    }
+  }
 }
 
 /**
@@ -62,7 +100,7 @@ export async function buyLetterPostage(opts: { to: Addr; from: Addr; oz: number;
     throw new Error(`EasyPost had no First-Class letter rate${why ? `: ${why}` : ''}`);
   }
   const rate = rates.sort((a, b) => Number(a.rate) - Number(b.rate))[0];
-  const bought = await ep(key, `/shipments/${shipment.id}/buy`, { method: 'POST', body: { rate: { id: rate.id } } });
+  const bought = await buyShipment(key, shipment.id, rate.id);
   let url: string | undefined = bought.postage_label?.label_pdf_url;
   if (!url) {
     const pdf = await ep(key, `/shipments/${shipment.id}/label?file_format=PDF`);
