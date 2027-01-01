@@ -97,6 +97,19 @@ export async function shipped(o: OrderForMail) {
   return send(o.buyer_email, `Your DaBirddy order ${o.order_number} has shipped`, html, text);
 }
 
+/** A website order we cancelled and refunded in full (ledger → To ship → Cancel order). */
+export async function orderCancelled(o: { order_number: string; buyer_name: string | null; buyer_email: string; items: { title: string; qty: number }[] }, refundCents: number, note: string) {
+  const items = o.items.map((it) => (it.qty > 1 ? `${it.qty} × ${it.title}` : it.title)).join(', ');
+  const html = page(`Your order was cancelled, ${firstName(o.buyer_name)}`,
+    para(`We’re sorry: we had to cancel order <b>${esc(o.order_number)}</b> (${esc(items)}).`) +
+    (note ? para(esc(note)) : '') +
+    para(`We refunded the full ${usd(refundCents)} to your card. Most banks show it within 5–10 business days.`) +
+    button(SITE, 'See what’s in the shop') +
+    `<p style="margin:22px 0 0;color:#666;font-size:13px;line-height:1.5">Questions? Just reply to this email.</p>`);
+  const text = `We're sorry: we had to cancel order ${o.order_number} (${items}).\n${note ? note + '\n' : ''}We refunded the full ${usd(refundCents)} to your card. Most banks show it within 5-10 business days.\n\nQuestions? Just reply to this email.`;
+  return send(o.buyer_email, `Your DaBirddy order ${o.order_number} was cancelled`, html, text);
+}
+
 export async function reviewRequest(o: OrderForMail) {
   const link = `${SITE}/reviews.html?o=${o.id}&t=${o.review_token}`;
   const html = page(`How did we do, ${firstName(o.buyer_name)}?`,
