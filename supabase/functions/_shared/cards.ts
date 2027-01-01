@@ -189,8 +189,10 @@ async function envelopePostage(o: Order, s: Settings, oz: number): Promise<Posta
     to: { name: t.name || o.buyer_name || 'Customer', street1: t.line1, street2: t.line2, city: t.city, state: t.state, zip: t.postal_code },
     from: { name: s.from_name ?? 'DaBirddy', street1: s.from_street1, street2: s.from_street2, city: s.from_city, state: s.from_state, zip: s.from_zip, phone: s.from_phone },
   });
-  await db.storage.from('shop-labels').upload(`${base}.pdf`, p.pdf, { contentType: 'application/pdf', upsert: true });
-  await db.storage.from('shop-labels').upload(`${base}.json`, JSON.stringify({ cost_cents: p.cost_cents, tracking: p.tracking, tracker_url: p.tracker_url, shipment_id: p.shipment_id, oz }), { contentType: 'application/json', upsert: true });
+  await Promise.all([
+    db.storage.from('shop-labels').upload(`${base}.pdf`, p.pdf, { contentType: 'application/pdf', upsert: true }),
+    db.storage.from('shop-labels').upload(`${base}.json`, JSON.stringify({ cost_cents: p.cost_cents, tracking: p.tracking, tracker_url: p.tracker_url, shipment_id: p.shipment_id, oz }), { contentType: 'application/json', upsert: true }),
+  ]);
   return p;
 }
 
