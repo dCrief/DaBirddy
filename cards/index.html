@@ -89,15 +89,8 @@
     @media (max-width: 480px) { .search-row .select select { width: 118px; padding-right: 30px; } }
     .select::after { content: ''; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
     .filter-row { display: flex; align-items: center; gap: 10px; }
-    .chips { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
-    .selects { flex: none; display: flex; gap: 8px; margin-left: auto; }
+    .selects { flex: 1; min-width: 0; display: flex; gap: 8px; }
     .selects .select select { max-width: 220px; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.15s, border-color 0.15s; }
-    .chip .n { color: var(--muted); font-weight: 500; font-size: 0.78rem; }
-    .chip:hover { border-color: var(--line2); }
-    .chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .chip.on .n { color: rgba(13,13,15,0.6); }
     .result-line { max-width: 1180px; margin: 0 auto; padding: 2px 16px 10px; color: var(--muted); font-size: 0.8rem; display: flex; justify-content: space-between; gap: 12px; }
     .result-line button { background: none; border: 0; color: var(--accent2); font-weight: 600; cursor: pointer; font-size: 0.8rem; }
 
@@ -578,25 +571,35 @@
       .sh-info { left: calc(50% - 120px + var(--cw) / 2 + 20px); width: 190px; }
       .sh-n { font-size: 1.9rem; }
     }
+    /* Phones: a short shelf (about a third of its old height) so the cards below show on the first
+       screen: the front card on the left, its details beside it, the next card peeking in behind. */
     @media (max-width: 640px) {
-      .feat { --ch: 188px; }
-      .sh-stage { height: calc(var(--ch) + 66px); perspective: 800px; }
-      .sh-board { height: 50px; }
-      .sh-card { bottom: 30px; }
-      .sh-card[data-pos="0"]  { --x: 0px; }
-      .sh-card[data-pos="-1"] { --x: -168px; --z: -70px; --ry: 26deg; --s: .8; --b: .55; }
-      .sh-card[data-pos="1"]  { --x: 168px;  --z: -70px; --ry: -26deg; --s: .8; --b: .55; }
-      .sh-card[data-pos="-2"] { --x: -270px; --o: 0; } .sh-card[data-pos="2"] { --x: 270px; --o: 0; }
-      .sh-card[data-pos="-3"] { --x: -320px; } .sh-card[data-pos="3"] { --x: 320px; }
-      .sh-lights { --spot: 50%; }
-      .sh-info { position: relative; left: auto; top: auto; transform: none; width: auto; padding: 4px 16px 30px; text-align: center; }
-      .sh-info.swap { transform: translateY(6px); }
-      .sh-k { justify-content: center; } .sh-k::before { content: ''; flex: 1; height: 1px; background: linear-gradient(270deg, rgba(255, 209, 102, 0.5), transparent); }
-      .sh-n { font-size: 1.7rem; -webkit-line-clamp: 1; }
-      .sh-p { justify-content: center; }
-      .sh-p { font-size: 1.35rem; margin-top: 6px; }
-      .sh-go { margin-top: 8px; }
+      .feat { --ch: 128px; --fx: -28vw; margin-bottom: 8px; }
+      .sh-stage { height: calc(var(--ch) + 44px); perspective: 700px; }
+      .sh-board { height: 34px; }
+      .sh-board::after { height: 10px; }
+      .sh-card { bottom: 20px; }
+      .sh-stand { height: 16px; }
+      .sh-stand::before { bottom: 7px; height: 15px; }
+      .sh-stand::after { height: 8px; }
+      .sh-img { -webkit-box-reflect: below 8px linear-gradient(transparent 85%, rgba(255,255,255,0.12)); }
+      .sh-card[data-pos="0"]  { --x: var(--fx); }
+      .sh-card[data-pos="-1"] { --x: calc(var(--fx) - 112px); --z: -70px; --ry: 26deg; --s: .8; --b: .5; --o: .8; }
+      .sh-card[data-pos="1"]  { --x: calc(var(--fx) + 110px); --z: -70px; --ry: -26deg; --s: .8; --b: .5; --o: 0; }
+      .sh-card[data-pos="-2"] { --x: calc(var(--fx) - 190px); --o: 0; } .sh-card[data-pos="2"] { --x: calc(var(--fx) + 190px); --o: 0; }
+      .sh-card[data-pos="-3"] { --x: calc(var(--fx) - 240px); } .sh-card[data-pos="3"] { --x: calc(var(--fx) + 240px); }
+      .sh-lights { --spot: calc(50% - 28vw); }
+      .sh-info { left: calc(50% - 28vw + var(--cw) / 2 + 16px); right: 12px; width: auto; top: calc(50% - 6px); transform: translateY(-50%); }
+      .sh-info.swap { transform: translateY(calc(-50% + 6px)); }
+      .sh-k { font-size: 0.58rem; letter-spacing: 1.3px; }
+      .sh-n { font-size: 1.35rem; margin: 4px 0 2px; -webkit-line-clamp: 2; }
+      .sh-meta { font-size: 0.74rem; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      .sh-p { font-size: 1.1rem; margin-top: 4px; gap: 6px; }
+      .sh-p s { font-size: 0.8rem; }
+      .sh-go { margin-top: 6px; padding: 6px 12px; font-size: 0.78rem; }
       .sh-arrow { display: none; }
+      .feat .rot-dots { bottom: 1px; }
+      .feat .rot-dots button { height: 10px; }
     }
     @media (prefers-reduced-motion: reduce) { .sh-card, .sh-info, .sh-glare { transition: none !important; } }
     .perks-foot { max-width: 1180px; margin: 28px auto 0; padding: 18px 16px 0; border-top: 1px solid var(--line); }
@@ -617,22 +620,24 @@
       .brand span { font-size: 1.25rem; letter-spacing: 1.5px; }
       .cart-btn { width: 38px; height: 38px; }
       .hero { padding: 8px 12px 0; }
-      .rot-box { height: 54px; }
-      .rot .em { width: 32px; height: 32px; font-size: 1rem; }
+      .rot-box { height: 42px; }
+      .rot a { border-radius: 11px; padding: 0 10px 0 9px; gap: 9px; }
+      .rot .em { width: 26px; height: 26px; border-radius: 7px; font-size: 0.85rem; }
+      .rot .k { font-size: 0.58rem; letter-spacing: 1px; }
+      .rot .h { font-size: 0.84rem; }
+      .rot .go { font-size: 1.05rem; }
+      .rot-dots { margin-top: 0; }
+      .rot-dots button { height: 10px; }
       .perks-foot { padding: 16px 12px 0; }
       .perks-foot .perks { justify-content: flex-start; flex-direction: column; gap: 8px; }
       .toolbar { padding: 8px 0 6px; }
       .toolbar-inner { padding: 0 12px; gap: 8px; }
       .search { min-height: 40px; border-radius: 12px; }
       .search input { padding: 8px 0; }
-      .filter-row { flex-direction: column; align-items: stretch; gap: 8px; }
-      .chips { gap: 6px; }
-      .chips { gap: 5px; }
-      .chip { flex: 1 0 auto; justify-content: center; padding: 7px 10px; font-size: 0.82rem; }
-      .chip .n { display: none; }
-      .selects { margin-left: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-      .selects .select:only-child, .selects .select[hidden] + .select { grid-column: 1 / -1; }
-      .selects .select select { width: 100%; max-width: none; min-height: 38px; border-radius: 11px; font-size: 0.86rem; }
+      .selects { gap: 6px; }
+      .selects .select { flex: 1 1 0; min-width: 0; }
+      .selects .select::after { right: 10px; width: 6px; height: 6px; }
+      .selects .select select { width: 100%; max-width: none; min-height: 36px; border-radius: 11px; font-size: 0.8rem; padding: 0 24px 0 10px; text-overflow: ellipsis; }
       .result-line { padding: 0 12px 6px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -764,8 +769,8 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="sugg" id="sugg" role="listbox" aria-label="Matching cards" hidden></div>
     </div>
     <div class="filter-row">
-      <div class="chips" id="chips" role="group" aria-label="Filter"></div>
       <div class="selects">
+        <div class="select" id="catWrap" hidden><select id="cat" aria-label="Type"></select></div>
         <div class="select" id="setWrap" hidden><select id="set" aria-label="Set"></select></div>
         <div class="select"><select id="sort" aria-label="Sort">
         <option value="top">Featured</option>
@@ -2314,14 +2319,17 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     var counts = {};
     cards.forEach(function (c) { counts[c.category] = (counts[c.category] || 0) + 1; });
     var cats = Object.keys(CATEGORY).filter(function (k) { return counts[k]; });
-    var html = cats.length > 1
+    // All / Singles / Graded / Other (and Saved, once something is saved) in one dropdown.
+    var opts = cats.length > 1 || state.cat !== 'all'
       ? ['all'].concat(cats).map(function (k) {
-          return '<button class="chip' + (state.cat === k ? ' on' : '') + '" data-cat="' + k + '">' + (k === 'all' ? 'All' : CATEGORY[k]) +
-            ' <span class="n">' + (k === 'all' ? cards.length : counts[k]) + '</span></button>';
-        }).join('')
-      : '';
+          return '<option value="' + k + '"' + (!state.saved && state.cat === k ? ' selected' : '') + '>' + (k === 'all' ? 'All types' : CATEGORY[k] || k) + '</option>';
+        })
+      : [];
     var nSaved = cards.filter(function (c) { return isSaved(c.id); }).length;
-    if (nSaved || state.saved) html = '<button class="chip' + (state.saved ? ' on' : '') + '" data-saved>♥ Saved <span class="n">' + nSaved + '</span></button>' + html;
+    if (nSaved || state.saved) {
+      if (!opts.length) opts.push('<option value="all"' + (state.saved ? '' : ' selected') + '>All types</option>');
+      opts.push('<option value="saved"' + (state.saved ? ' selected' : '') + '>♥ Saved</option>');
+    }
     // Sets, most-stocked first
     // One entry per set however it's spelled, under its most used spelling.
     var sets = {}, spell = {};
@@ -2340,8 +2348,8 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     $('set').innerHTML = '<option value="all">All sets</option>' +
       setNames.map(function (s) { return '<option value="' + esc(s) + '"' + (state.set === s ? ' selected' : '') + '>' + esc(s) + ' (' + sets[s] + ')</option>'; }).join('');
     $('setWrap').hidden = setNames.length < 2;
-    $('chips').innerHTML = html;
-    $('chips').hidden = !html;
+    $('cat').innerHTML = opts.join('');
+    $('catWrap').hidden = !opts.length;
   }
 
   function render() {
@@ -2448,10 +2456,10 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     if (e.target.closest('[data-sugg-all]')) { e.preventDefault(); closeSugg(); $('q').blur(); }
   });
   $('sort').addEventListener('change', function () { state.sort = this.value; writeUrl(); render(); });
-  $('chips').addEventListener('click', function (e) {
-    if (e.target.closest('[data-saved]')) { state.saved = !state.saved; render(); return; }
-    var b = e.target.closest('[data-cat]'); if (!b) return;
-    state.cat = b.getAttribute('data-cat'); writeUrl(); render();
+  $('cat').addEventListener('change', function () {
+    if (this.value === 'saved') { state.saved = true; state.cat = 'all'; }
+    else { state.saved = false; state.cat = this.value; }
+    writeUrl(); render();
   });
   $('set').addEventListener('change', function (e) {
     state.set = e.target.value; writeUrl(); render();
