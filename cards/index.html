@@ -466,8 +466,7 @@
     .sh-k::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255, 209, 102, 0.5), transparent); }
     .sh-n { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 1px; line-height: 0.95; margin: 6px 0 4px; color: #fff; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
     .sh-meta { color: #cfc7bd; font-size: 0.84rem; }
-    .sh-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
-    .sh-tags span { font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #e9e2d8; white-space: nowrap; }
+    .sh-grade { margin-top: 3px; color: #f5d9a8; font-weight: 600; }
     .sh-p { margin-top: 10px; font-weight: 700; font-size: 1.6rem; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sh-p s { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
     .sh-off { background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
@@ -504,7 +503,7 @@
       .sh-info.swap { transform: translateY(6px); }
       .sh-k { justify-content: center; } .sh-k::before { content: ''; flex: 1; height: 1px; background: linear-gradient(270deg, rgba(255, 209, 102, 0.5), transparent); }
       .sh-n { font-size: 1.7rem; -webkit-line-clamp: 1; }
-      .sh-tags, .sh-p { justify-content: center; }
+      .sh-p { justify-content: center; }
       .sh-p { font-size: 1.35rem; margin-top: 6px; }
       .sh-go { margin-top: 8px; }
       .sh-arrow { display: none; }
@@ -1829,53 +1828,88 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   // (shop-products views) are shown. Only in-stock cards are in the feed, so sold cards drop out;
   // the feed is re-checked every few minutes while the page is open. FEAT_COUNT cards stand on
   // the shelf (about five in view, the rest waiting just out of sight so the loop is seamless).
-  var FEAT_COUNT = 7, FEAT_MS = 6000, FEAT_RECHECK_MS = 3 * 60 * 1000, featTimer = null, featRecheck = null, featGone = {};
+  var FEAT_COUNT = 7, FEAT_POOL = 16, FEAT_WAIT_MS = 5000, featRun = 0, FEAT_MS = 6000, FEAT_RECHECK_MS = 3 * 60 * 1000, featTimer = null, featRecheck = null, featGone = {};
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function pickFeatured() {
+  function pickFeatured(count) {
+    var FEAT_COUNT = count || 7;
     var withPhoto = cards.filter(function (c) { return c.photos && c.photos[0] && !isVid(c.photos[0].full) && !featGone[c.id]; });
     var byViews = function (a, b) { return (b.views || 0) - (a.views || 0) || b.price - a.price; };
     var pick = SALE && !SALE.all ? withPhoto.filter(function (c) { return c.listPrice; }).sort(byViews).slice(0, FEAT_COUNT) : [];
     withPhoto.slice().sort(byViews).forEach(function (c) { if (pick.length < FEAT_COUNT && pick.indexOf(c) < 0) pick.push(c); });
     return pick;
   }
+  // The shelf shows just the card's main info, cleaned up: no emojis or decorative symbols,
+  // no shouting capitals, and the grade (PSA 9 etc.) on its own line rather than in the name.
+  var RAW_CONDITIONS = { 'Near Mint': 1, 'Lightly Played': 1, 'Moderately Played': 1, 'Heavily Played': 1 };
+  var KEEP_CAPS = { EX: 1, GX: 1, V: 1, VMAX: 1, VSTAR: 1, LV: 1, 'LV.X': 1, BREAK: 1, TCG: 1, PSA: 1, BGS: 1, CGC: 1, SGC: 1, TAG: 1, II: 1, III: 1, IV: 1 };
+  var SMALL_WORDS = { of: 1, the: 1, and: 1, 'in': 1, on: 1, a: 1 };
+  function featGrade(c) { return c.condition && !RAW_CONDITIONS[c.condition] ? c.condition : ''; }
+  function cleanName(c) {
+    var t = String(c.title || '');
+    var g = featGrade(c);
+    if (g) t = t.replace(new RegExp('\\b' + g.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s*') + '\\b', 'ig'), ' ');
+    t = t.replace(/\b(PSA|BGS|CGC|SGC|TAG|ACE)\s*\d+(\.\d)?\b/ig, ' ');
+    t = t.replace(/[☆★]/g, ' Star ').replace(/δ/g, ' Delta ');
+    // Letters (any language), digits and a few plain marks only; everything else (emojis, ✨, 💫) goes.
+    t = t.replace(/[^\p{L}\p{N}\s'’.&\-\/:]/gu, ' ').replace(/\s+/g, ' ').trim();
+    t = t.split(' ').map(function (w, i) {
+      var bare = w.replace(/[^\p{L}.]/gu, '');
+      if (KEEP_CAPS[bare.toUpperCase()] && bare === bare.toUpperCase()) return w;
+      if (bare.length > 1 && bare === bare.toUpperCase() && /\p{Lu}/u.test(bare)) w = w.charAt(0) + w.slice(1).toLowerCase();
+      if (/^\p{Ll}/u.test(w) && !(i > 0 && SMALL_WORDS[w])) w = w.charAt(0).toUpperCase() + w.slice(1);
+      return w;
+    }).filter(function (w, i, all) { return !i || w.toLowerCase() !== all[i - 1].toLowerCase(); }).join(' ').replace(/^[\s\-\/:.&]+|[\s\-\/:&]+$/g, '');
+    return t || String(c.title || '');
+  }
   function featInfoHtml(c) {
-    var meta = [c.set, c.number ? '#' + c.number : null].filter(Boolean).join(' · ');
-    var tags = [c.variant, c.condition].filter(Boolean);
-    return '<div class="sh-k">' + (c.listPrice ? '⚡ Featured deal' : '★ Featured card') + '</div>' +
-      '<div class="sh-n">' + esc(c.title) + '</div>' +
+    var meta = [c.set, c.number ? '#' + c.number : null, c.variant].filter(Boolean).join(' · ');
+    var grade = featGrade(c);
+    return '<div class="sh-k">' + (c.listPrice ? 'Featured deal' : 'Featured card') + '</div>' +
+      '<div class="sh-n">' + esc(cleanName(c)) + '</div>' +
       (meta ? '<div class="sh-meta">' + esc(meta) + '</div>' : '') +
-      (tags.length ? '<div class="sh-tags">' + tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+      (grade ? '<div class="sh-meta sh-grade">' + esc(grade) + '</div>' : '') +
       '<div class="sh-p">' + money(c.price) + (c.listPrice ? '<s>' + money(c.listPrice) + '</s><span class="sh-off">' + SALE_PCT(c) + '% off</span>' : '') + '</div>' +
       '<a class="sh-go" href="#' + esc(c.id) + '" data-feat="' + esc(c.id) + '">View card <span aria-hidden="true">›</span></a>';
   }
+  // Only cards whose photo can be cut out cleanly (just the card, straightened) go on the shelf,
+  // so no card shows cropped or with table around it. Cards on a running sale always stay.
+  // Up to FEAT_POOL candidates are tried in order; if fewer than 3 cut out, plain photos fill in.
   function renderFeatured() {
-    var list = pickFeatured(), box = $('featBox'), info = $('featInfo'), dots = $('featDots'), f = $('feat');
+    var run = ++featRun, pool = pickFeatured(FEAT_POOL), f = $('feat');
+    if (!pool.length || !window.CardCutout) { buildShelf(pool.slice(0, FEAT_COUNT), {}); return; }
+    if (f.hidden) { $('featBox').innerHTML = '<div class="sh-lights" aria-hidden="true"></div><div class="sh-board" aria-hidden="true"></div>'; $('featInfo').innerHTML = ''; $('featDots').innerHTML = ''; f.hidden = false; }
+    var cuts = {}, done = false;
+    function finish() {
+      if (done || run !== featRun) return; done = true;
+      var list = pool.filter(function (c) { return cuts[c.id] || c.listPrice && SALE && !SALE.all; }).slice(0, FEAT_COUNT);
+      if (list.length < 3) pool.forEach(function (c) { if (list.length < Math.min(FEAT_COUNT, 3) && list.indexOf(c) < 0) list.push(c); });
+      buildShelf(list, cuts);
+    }
+    setTimeout(finish, FEAT_WAIT_MS);
+    Promise.all(pool.map(function (c) {
+      return window.CardCutout.get(c.photos[0].grid).then(function (d) { if (d) cuts[c.id] = d; }, function () {});
+    })).then(finish);
+  }
+  function buildShelf(list, cuts) {
+    var box = $('featBox'), info = $('featInfo'), dots = $('featDots'), f = $('feat');
     var n = list.length, at = 0, paused = false, swapT = null;
     clearInterval(featTimer); clearInterval(featRecheck);
     if (!n) { f.hidden = true; return; }
     box.innerHTML = '<div class="sh-lights" aria-hidden="true"></div><div class="sh-board" aria-hidden="true"></div>' +
       list.map(function (c, i) {
-        return '<button type="button" class="sh-card" data-i="' + i + '" data-feat="' + esc(c.id) + '" aria-label="' + esc(c.title) + ', ' + (i + 1) + ' of ' + n + '">' +
-          '<span class="sh-lift"><img class="sh-img raw" src="' + esc(c.photos[0].grid) + '" alt="" decoding="async" draggable="false"></span>' +
+        return '<button type="button" class="sh-card" data-i="' + i + '" data-feat="' + esc(c.id) + '" aria-label="' + esc(cleanName(c)) + ', ' + (i + 1) + ' of ' + n + '">' +
+          '<span class="sh-lift"><img class="sh-img' + (cuts[c.id] ? '' : ' raw') + '" src="' + esc(cuts[c.id] || c.photos[0].grid) + '" alt="" decoding="async" draggable="false"></span>' +
           '<span class="sh-glare" aria-hidden="true"></span><span class="sh-stand" aria-hidden="true"></span></button>';
       }).join('') +
       (n > 1 ? '<button type="button" class="sh-arrow prev" aria-label="Previous featured card">‹</button><button type="button" class="sh-arrow next" aria-label="Next featured card">›</button>' : '');
     dots.innerHTML = n > 1 ? list.map(function (c, i) { return '<button type="button" aria-label="Featured card ' + (i + 1) + '"></button>'; }).join('') : '';
     var els = box.querySelectorAll('.sh-card');
-    // Each listing photo becomes a cut-out of just the card, front card first (cached per browser).
-    var order = list.map(function (c, i) { return i; }).sort(function (a, b) { return Math.min(a, n - a) - Math.min(b, n - b); });
-    (function next(k) {
-      if (k >= order.length || !window.CardCutout) return;
-      var i = order[k], c = list[i];
-      window.CardCutout.get(c.photos[0].grid).then(function (d) {
-        if (d && els[i]) {
-          var img = els[i].querySelector('.sh-img');
-          img.onload = function () { img.classList.remove('raw'); if (img.naturalWidth / img.naturalHeight < 0.66) img.classList.add('slab'); };
-          img.src = d;
-        }
-        next(k + 1);
-      });
-    })(0);
+    // Slabs are narrower than raw cards: rounder corners off.
+    Array.prototype.forEach.call(els, function (el) {
+      var img = el.querySelector('.sh-img'); if (img.classList.contains('raw')) return;
+      var mark = function () { if (img.naturalWidth / img.naturalHeight < 0.66) img.classList.add('slab'); };
+      if (img.complete) mark(); else img.onload = mark;
+    });
     function pos(i) { var d = ((i - at) % n + n) % n; if (d > n / 2) d -= n; return Math.max(-3, Math.min(3, d)); }
     function layout(first) {
       for (var i = 0; i < els.length; i++) {
