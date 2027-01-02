@@ -249,10 +249,10 @@ export async function offerReply(o: OfferForMail, card: MailCard & { available: 
 }
 
 /**
- * Our answer to an offer on a whole cart. Accepted and countered answers carry the pay link (48 hours),
- * which only works while every card in it is still for sale.
+ * Our answer to an offer on a whole cart. Accepted and countered answers carry the pay link (48 hours).
+ * If some cards sold, the link pays for the rest at the same percent of their listed price (payNow).
  */
-export async function cartOfferReply(o: OfferForMail, cards: (MailCard & { qty: number; available: boolean })[], listCents: number, available: boolean) {
+export async function cartOfferReply(o: OfferForMail, cards: (MailCard & { qty: number; available: boolean })[], listCents: number, available: boolean, payNow: number | null = null) {
   const link = `${SITE}/offer.html?o=${o.token}`;
   const until = o.expires_at
     ? new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(new Date(o.expires_at))
@@ -263,18 +263,21 @@ export async function cartOfferReply(o: OfferForMail, cards: (MailCard & { qty: 
   const noteHtml = note ? `<blockquote style="margin:14px 0;padding:10px 14px;border-left:3px solid #e11d48;background:#fafafa;color:#333;line-height:1.5">${esc(note).replace(/\n/g, '<br>')}</blockquote>` : '';
   const noteText = note ? `\n\n"${note}"` : '';
   const rows = cardRows(cards.map((c) => ({ ...c, title: c.qty > 1 ? `${c.title} ×${c.qty}` : c.title, price: c.price * c.qty })));
-  const allNote = para(`<span style="color:#666;font-size:13px">The offer covers all ${n} cards together (listed at ${usd(listCents)}), so it can only be paid while every one of them is still for sale.</span>`);
+  const someSold = cards.some((c) => !c.available);
+  const allNote = para(`<span style="color:#666;font-size:13px">The offer covers all ${n} cards together (listed at ${usd(listCents)}). If any of them sell before you pay, you’ll pay for the rest at the same discount.</span>`);
   const footer = `<p style="margin:22px 0 0;color:#666;font-size:13px;line-height:1.5">Questions? Just reply to this email.</p>`;
   let subject: string, html: string, text: string;
   if (o.status === 'accepted' || o.status === 'countered') {
-    const pay = o.status === 'countered' ? o.counter_cents ?? 0 : o.amount_cents;
+    const agreed = o.status === 'countered' ? o.counter_cents ?? 0 : o.amount_cents;
+    const pay = someSold && payNow != null ? payNow : agreed;
+    const soldNote = someSold && available ? para(`<b>Heads up:</b> ${cards.filter((c) => !c.available).length === 1 ? 'a card' : 'some cards'} sold since your offer, so the total for the cards that are left is <b>${usd(pay)}</b>, the same discount.`) : '';
     subject = o.status === 'accepted' ? `Your offer on ${n} cards was accepted` : `Counter offer on your ${n} cards`;
     const lead = o.status === 'accepted'
       ? `We accepted your <b>${usd(o.amount_cents)}</b> offer on all ${n} cards. Pay by <b>${esc(until)}</b> and they’re yours.`
-      : `Thanks for your <b>${usd(o.amount_cents)}</b> offer on ${n} cards. We can do <b>${usd(pay)}</b> for all of them. If that works for you, pay by <b>${esc(until)}</b>.`;
-    html = page(o.status === 'accepted' ? `Good news, ${name}! Your offer was accepted.` : `We can do ${usd(pay)}, ${name}`,
-      para(lead) + noteHtml + rows + allNote + (available ? button(link, `Pay ${usd(pay)}`) : para('<b>Sorry, a card in this offer has sold since, so it can’t be paid.</b>')) + footer);
-    text = `Hi ${name}, ${o.status === 'accepted' ? `we accepted your ${usd(o.amount_cents)} offer on ${n} cards.` : `thanks for your ${usd(o.amount_cents)} offer on ${n} cards. We can do ${usd(pay)} for all of them.`}${noteText}\n\n${cardText(cards)}\n\nPay by ${until}: ${link}\nIt can only be paid while every card is still for sale.\n\nQuestions? Just reply to this email.\nDaBirddy`;
+      : `Thanks for your <b>${usd(o.amount_cents)}</b> offer on ${n} cards. We can do <b>${usd(agreed)}</b> for all of them. If that works for you, pay by <b>${esc(until)}</b>.`;
+    html = page(o.status === 'accepted' ? `Good news, ${name}! Your offer was accepted.` : `We can do ${usd(agreed)}, ${name}`,
+      para(lead) + soldNote + noteHtml + rows + allNote + (available ? button(link, `Pay ${usd(pay)}`) : para('<b>Sorry, every card in this offer has sold since.</b>')) + footer);
+    text = `Hi ${name}, ${o.status === 'accepted' ? `we accepted your ${usd(o.amount_cents)} offer on ${n} cards.` : `thanks for your ${usd(o.amount_cents)} offer on ${n} cards. We can do ${usd(agreed)} for all of them.`}${noteText}\n\n${cardText(cards)}\n\nPay ${usd(pay)} by ${until}: ${link}\nIf any cards sell before you pay, you pay for the rest at the same discount.\n\nQuestions? Just reply to this email.\nDaBirddy`;
   } else {
     subject = `Your offer on ${n} cards`;
     html = page(`Thanks for your offer, ${name}`,

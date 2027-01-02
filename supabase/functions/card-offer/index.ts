@@ -136,7 +136,7 @@ async function emailReply(id: string) {
   if (Array.isArray(o.cart_items)) {
     const c = await cartStatus(o);
     const cards = c.cards.map((x) => ({ ...x, title: x.variant ? `${x.title} (${x.variant})` : x.title }));
-    const sent = await cartOfferReply({ ...o, buyer_email: o.buyer_email }, cards, o.list_cents ?? 0, c.available);
+    const sent = await cartOfferReply({ ...o, buyer_email: o.buyer_email }, cards, o.list_cents ?? 0, c.left_count > 0, c.pay_now);
     if (!sent) return fail('The email didn’t go through');
     await db.from('shop_offers').update({ email_sent_at: new Date().toISOString(), email_error: null }).eq('id', id);
     console.log('cart offer reply emailed', o.status, id);
@@ -182,6 +182,7 @@ async function cartStatus(o: any) {
       price: i.price_cents,
       photo: l ? photoUrl(l.photos) : null,
       available: !!l && l.status === 'live' && l.quantity >= i.qty,
+      left: l && l.status === 'live' ? Math.min(i.qty, Number(l.quantity)) : 0,
     };
   });
   const expired = !!o.expires_at && new Date(o.expires_at) < new Date();
@@ -196,6 +197,21 @@ async function cartStatus(o: any) {
     name: o.buyer_name,
     cards,
     available: cards.every((c) => c.available),
+    // If some cards sold: the rest at the same percent of their listed price (what checkout charges).
+    ...remaining(o, cards),
+  };
+}
+
+/** What's left of a cart offer after some cards sold: copies, their listed price, and the pay amount at the same percent. */
+// deno-lint-ignore no-explicit-any
+function remaining(o: any, cards: { price: number; qty: number; left: number }[]) {
+  const full = cards.reduce((n, c) => n + c.price * c.qty, 0);
+  const now = cards.reduce((n, c) => n + c.price * c.left, 0);
+  const agreed = o.status === 'countered' ? o.counter_cents : o.status === 'accepted' ? o.amount_cents : null;
+  return {
+    left_count: cards.reduce((n, c) => n + c.left, 0),
+    list_now: now,
+    pay_now: agreed == null || !full ? null : now === full ? agreed : Math.round((agreed * now) / full),
   };
 }
 

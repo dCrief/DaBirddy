@@ -4,7 +4,8 @@
  *    or { offer: <offer token>, release? }: pay an accepted or countered offer (one card at the offer price).
  *    A cart line can also carry `offer: <token>` (qty 1) to get that card at the offer price alongside other cards.
  *    A cart offer (shop_offers.cart_items) is paid from its offer page only: every card in it, with the
- *    agreed total split across the cards by their price. It can't be paid unless every card is still for sale.
+ *    agreed total split across the cards by their price. If some cards sold meanwhile, the buyer pays for
+ *    the rest at the same percent of their listed price (cartRemaining); at least one card must be left.
  *
  * `release` cancels the buyer's own earlier checkout (they backed out of
  * Stripe and came back): its Stripe page is expired and its holds dropped, so
@@ -95,11 +96,11 @@ Deno.serve(async (req) => {
         if (o.status === 'paid') return json(req, { error: 'This offer is already paid.' }, 409);
         if (!ok) return json(req, { error: 'This offer can’t be paid any more. Make a new offer or buy it at the listed price.' }, 409);
         if (Array.isArray(o.cart_items)) {
-          // The whole cart at the agreed total, split across the cards.
-          const lines = o.cart_items as { listing_id: string; qty: number; price_cents: number }[];
-          cart = lines.map((i) => ({ id: i.listing_id, qty: i.qty, offer: t }));
-          const pay = o.status === 'countered' ? o.counter_cents! : o.amount_cents;
-          for (const [id, unit] of splitTotal(lines, pay)) offerPrice.set(id, { id: o.id, pay: unit });
+          // The cards still for sale, at the agreed percent of their listed price, split across them.
+          const r = await cartRemaining(o.cart_items as CartLine[], o.status === 'countered' ? o.counter_cents! : o.amount_cents);
+          if (!r.lines.length) return json(req, { error: 'Every card in this offer has sold, so there’s nothing left to pay for.' }, 409);
+          cart = r.lines.map((i) => ({ id: i.listing_id, qty: i.qty, offer: t }));
+          for (const [id, unit] of splitTotal(r.lines, r.pay)) offerPrice.set(id, { id: o.id, pay: unit });
           cartOffer = true;
           break;
         }
@@ -141,7 +142,7 @@ Deno.serve(async (req) => {
     const byId = new Map((listings ?? []).map((l) => [l.id, l]));
     const gone = cart.filter((c) => byId.get(c.id)?.status !== 'live').map((c) => c.id);
     if (gone.length && cartOffer) {
-      return json(req, { error: gone.length === 1 ? 'A card in this offer has sold, so the offer can’t be paid any more.' : 'Some cards in this offer have sold, so the offer can’t be paid any more.', unavailable: gone }, 409);
+      return json(req, { error: 'A card in this offer just sold. Refresh this page to see the new total for the cards that are left.', unavailable: gone }, 409);
     }
     if (gone.length) return json(req, { error: 'Some cards in your cart just sold. They’ve been removed.', unavailable: gone }, 409);
 
@@ -223,7 +224,7 @@ Deno.serve(async (req) => {
       await db.from('shop_orders').update({ status: 'cancelled' }).eq('id', order.id);
       orderId = null;
       const m = /unavailable:([0-9a-f-]{36})/i.exec(re.message);
-      if (m && cartOffer) return json(req, { error: 'A card in this offer has sold, so the offer can’t be paid any more.', unavailable: [m[1]] }, 409);
+      if (m && cartOffer) return json(req, { error: 'A card in this offer just sold. Refresh this page to see the new total for the cards that are left.', unavailable: [m[1]] }, 409);
       if (m) return json(req, { error: 'One of these cards just sold. It’s been removed from your cart.', unavailable: [m[1]] }, 409);
       throw re;
     }
@@ -306,6 +307,22 @@ async function releaseOrder(id: string) {
   }
   await db.from('shop_holds').delete().eq('order_id', id);
   await db.from('shop_orders').update({ status: 'cancelled' }).eq('id', id).eq('status', 'pending');
+}
+
+type CartLine = { listing_id: string; qty: number; price_cents: number };
+
+/**
+ * A cart offer's cards that are still for sale (copies capped at what's in stock), and what they cost at
+ * the offer's percent of the listed price: pay × (their listed price ÷ the whole cart's listed price).
+ * With nothing sold, that's the agreed total.
+ */
+async function cartRemaining(lines: CartLine[], pay: number): Promise<{ lines: CartLine[]; pay: number }> {
+  const { data } = await db.from('shop_listings').select('id, status, quantity').in('id', lines.map((l) => l.listing_id));
+  const stock = new Map((data ?? []).map((l) => [l.id, l.status === 'live' ? Number(l.quantity) : 0]));
+  const left = lines.map((l) => ({ ...l, qty: Math.min(l.qty, stock.get(l.listing_id) ?? 0) })).filter((l) => l.qty > 0);
+  const full = lines.reduce((n, l) => n + l.price_cents * l.qty, 0);
+  const now = left.reduce((n, l) => n + l.price_cents * l.qty, 0);
+  return { lines: left, pay: now === full ? pay : Math.round((pay * now) / full) };
 }
 
 /**
