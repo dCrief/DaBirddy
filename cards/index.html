@@ -2244,15 +2244,26 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   }
   // "Fire Red & Leaf Green" and "FireRed & LeafGreen" are one set in the Set menu.
   function setKey(s) { return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ''); }
-  // Featured (the default): the first FEATURE_COUNT cards are a mix of prices. One big card
-  // ($1,000+, a different one each day) leads, then the price bands take turns (newest first in
-  // each band); everything after that is in Newest order.
+  // Featured (the default): the whole list is shuffled into a new random order every day
+  // (midnight Eastern), the same for everyone all day. The first FEATURE_COUNT cards are a mix of
+  // prices: one big card ($1,000+, a different one each day) leads, then the price bands take
+  // turns; everything after that stays in the day's shuffled order.
   var FEATURE_COUNT = 24, BIG_CARD = 100000;            // cents
   var BANDS = [[10000, 50000], [0, 1500], [1500, 5000], [5000, 10000], [10000, 50000], [0, 1500], [1500, 5000], [50000, 1e12]];
+  function shuffleDay() { return Math.floor((Date.now() - 5 * 36e5) / 864e5); }
+  function dayRandom(id, day) {
+    var s = id + ':' + day, h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+    return h >>> 0;
+  }
   function featured(list) {
+    var day = shuffleDay(), r = {};
+    list.forEach(function (c) { r[c.id] = dayRandom(c.id, day); });
+    list = list.slice().sort(function (a, b) { return r[a.id] - r[b.id]; });
     var used = {}, top = [];
     var big = list.filter(function (c) { return c.price >= BIG_CARD; }).sort(function (a, b) { return b.price - a.price; });
-    if (big.length) { var pick = big[Math.floor(Date.now() / 864e5) % big.length]; top.push(pick); used[pick.id] = 1; }
+    if (big.length) { var pick = big[day % big.length]; top.push(pick); used[pick.id] = 1; }
     var queues = BANDS.map(function (b) { return list.filter(function (c) { return c.price >= b[0] && c.price < b[1] && c.price < BIG_CARD; }); });
     var pos = BANDS.map(function () { return 0; });
     for (var round = 0, added = true; top.length < FEATURE_COUNT && added; round++) {
