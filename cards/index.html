@@ -562,7 +562,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="selects">
         <div class="select" id="setWrap" hidden><select id="set" aria-label="Set"></select></div>
         <div class="select"><select id="sort" aria-label="Sort">
-        <option value="top">Popular</option>
+        <option value="top">Featured</option>
         <option value="new">Newest</option>
         <option value="low">Price: low to high</option>
         <option value="high">Price: high to low</option>
@@ -1713,17 +1713,26 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   }
   // "Fire Red & Leaf Green" and "FireRed & LeafGreen" are one set in the Set menu.
   function setKey(s) { return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ''); }
-  // Popular: the POPULAR_MAX most-viewed cards (at least POPULAR_MIN viewers) lead, most views first.
-  var POPULAR_MAX = 48, POPULAR_MIN = 2, popRanks = null, popFor = null;
-  function popRank(c) {
-    if (popFor !== cards) {
-      popRanks = {}; popFor = cards;
-      cards.filter(function (x) { return (x.views || 0) >= POPULAR_MIN; })
-        .sort(function (x, y) { return y.views - x.views || newest(x, y); })
-        .slice(0, POPULAR_MAX)
-        .forEach(function (x, i) { popRanks[x.id] = i + 1; });
+  // Featured (the default): the first FEATURE_COUNT cards are a mix of prices. One big card
+  // ($1,000+, a different one each day) leads, then the price bands take turns (newest first in
+  // each band); everything after that is in Newest order.
+  var FEATURE_COUNT = 24, BIG_CARD = 100000;            // cents
+  var BANDS = [[10000, 50000], [0, 1500], [1500, 5000], [5000, 10000], [10000, 50000], [0, 1500], [1500, 5000], [50000, 1e12]];
+  function featured(list) {
+    var used = {}, top = [];
+    var big = list.filter(function (c) { return c.price >= BIG_CARD; }).sort(function (a, b) { return b.price - a.price; });
+    if (big.length) { var pick = big[Math.floor(Date.now() / 864e5) % big.length]; top.push(pick); used[pick.id] = 1; }
+    var queues = BANDS.map(function (b) { return list.filter(function (c) { return c.price >= b[0] && c.price < b[1] && c.price < BIG_CARD; }); });
+    var pos = BANDS.map(function () { return 0; });
+    for (var round = 0, added = true; top.length < FEATURE_COUNT && added; round++) {
+      added = false;
+      for (var i = 0; i < BANDS.length && top.length < FEATURE_COUNT; i++) {
+        var q = queues[i];
+        while (pos[i] < q.length && used[q[pos[i]].id]) pos[i]++;
+        if (pos[i] < q.length) { top.push(q[pos[i]]); used[q[pos[i]].id] = 1; added = true; }
+      }
     }
-    return popRanks[c.id] || POPULAR_MAX + 1;
+    return top.concat(list.filter(function (c) { return !used[c.id]; }));
   }
   // sortAt: a fresh batch David listed is scattered through Newest (shop-products mixFreshBatch).
   function newest(a, b) { return String(b.sortAt || b.listedAt).localeCompare(String(a.sortAt || a.listedAt)); }
@@ -1741,19 +1750,18 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     // Searching: best match first, unless another order was picked.
     if (hits && state.sort === 'top') return list.sort(function (a, b) { return rank[a.id] - rank[b.id]; });
     var by = {
-      // Popular (the default): the most-viewed cards first (card.views, unique visitors in the last
-      // 30 days, from shop-products), then everything else in Newest order.
-      top: function (a, b) { return popRank(a) - popRank(b) || newest(a, b); },
+      top: newest,  // then featured() below
       new: newest,
       low: function (a, b) { return a.price - b.price; },
       high: function (a, b) { return b.price - a.price; },
       name: function (a, b) { return a.title.localeCompare(b.title); }
     }[state.sort] || function () { return 0; };
     list.sort(by);
+    if (state.sort === 'top') list = featured(list);
     return state.sort === 'new' || state.sort === 'top' ? spreadCopies(list) : list;
   }
 
-  // Popular (the default view) and Newest: no two copies of the same card side by side. A card that would
+  // Featured (the default view) and Newest: no two copies of the same card side by side. A card that would
   // sit next to its twin is pushed back one spot: the nearest later different card moves in front of it.
   function copyKey(c) {
     return [c.title, c.set, c.number, c.variant].map(function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }).join('|');
