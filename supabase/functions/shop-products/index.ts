@@ -41,12 +41,15 @@ type ShopCard = {
 
 /**
  * David lists big runs of the same sets (Base Set, Jungle, Fossil...) in one go, and he doesn't
- * want a wall of them at the top of Newest. Cards he published in the last MIX_HOURS get a
- * sortAt borrowed from a pseudo-random older card, so Newest scatters them through the whole
- * list. The spot comes from a hash of the card id: it stays put between page loads instead of
- * jumping around. listedAt (the New badge, everything else) keeps the real date. Once a card is
- * older than MIX_HOURS it goes back to its real place.
+ * want a wall of them at the top of Newest. Every card he published since MIX_SINCE gets a
+ * sortAt borrowed from a pseudo-random card not in the mix, so Newest scatters them through the
+ * whole list, and they stay scattered after the first day (otherwise yesterday's run pops back
+ * to the top). The spot comes from a hash of the card id: it stays put between page loads.
+ * listedAt (the New badge, price drops, everything else) keeps the real date.
+ * To undo: set MIX_SINCE to null and only the last MIX_HOURS are mixed (the 2027-01-02 behaviour),
+ * or set MIX_HOURS to 0 as well to turn mixing off.
  */
+const MIX_SINCE: string | null = '2027-01-01T02:55:00Z'; // start of the first batch David asked to mix
 const MIX_HOURS = 24;
 const MIX_LISTER = 'David'; // partners.name
 
@@ -61,7 +64,7 @@ async function mixFreshBatch(rows: { id: string; created_by: string | null; publ
   const { data: who } = await db.from('partners').select('id').eq('name', MIX_LISTER);
   const lister = new Set((who ?? []).map((p) => p.id));
   if (!lister.size) return out;
-  const cutoff = Date.now() - MIX_HOURS * 3600e3;
+  const cutoff = Math.min(Date.now() - MIX_HOURS * 3600e3, MIX_SINCE ? new Date(MIX_SINCE).getTime() : Infinity);
   const isFresh = (r: { created_by: string | null; published_at: string | null }) =>
     !!r.created_by && lister.has(r.created_by) && !!r.published_at && new Date(r.published_at).getTime() > cutoff;
   const fresh = rows.filter(isFresh);
