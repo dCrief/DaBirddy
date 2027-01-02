@@ -137,50 +137,101 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn[hidden] { display: none; }
 
-    /* Card sheet */
-    .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.72); display: none; }
+    /* Card sheet: photo gallery on the left (about 56%), the card's details on the right */
+    .overlay { position: fixed; inset: 0; z-index: 50; background: rgba(5,5,7,0.8); display: none; }
     .overlay.show { display: block; animation: fade 0.2s ease; }
     @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-    .sheet { position: fixed; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(980px, calc(100% - 40px)); max-height: calc(100vh - 48px); background: var(--surface); border: 1px solid var(--line2); border-radius: 22px; overflow: hidden; display: none; }
-    .sheet.show { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: minmax(0, 1fr); animation: pop 0.22s ease; }
+    .sheet { position: fixed; z-index: 60; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1140px, calc(100% - 40px)); height: min(820px, calc(100vh - 40px)); height: min(820px, calc(100dvh - 40px)); background: var(--surface); border: 1px solid var(--line2); border-radius: 22px; overflow: hidden; display: none; box-shadow: 0 30px 80px rgba(0,0,0,0.55); outline: none; }
+    .sheet.show { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); grid-template-rows: minmax(0, 1fr); animation: pop 0.22s ease; }
     @keyframes pop { from { opacity: 0; transform: translate(-50%, -48%) scale(0.98); } to { opacity: 1; transform: translate(-50%, -50%); } }
     .close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(13,13,15,0.75); border: 1px solid var(--line2); cursor: pointer; }
-    /* Back / close bar: floats over the top of the sheet on desktop, sticks to the top while scrolling on mobile */
-    .sheet-bar { position: absolute; top: 12px; left: 12px; right: 12px; z-index: 4; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
-    .sheet-bar > * { pointer-events: auto; }
-    .sheet-bar .close { position: static; background: rgba(13,13,15,0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-    .back-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 10px; border-radius: 999px; background: rgba(13,13,15,0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid var(--line2); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
-    .back-btn:hover, .sheet-bar .close:hover { border-color: rgba(255,255,255,0.3); }
-    .gallery { min-width: 0; position: relative; background: radial-gradient(120% 90% at 50% 20%, #26262e 0%, #111114 75%); display: flex; flex-direction: column; min-height: 0; }
-    .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; flex: 1; min-height: 0; }
+    /* Round icon buttons (save, share, close, zoom controls) */
+    .ibtn { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; padding: 0; color: var(--text); background: var(--surface2); border: 1px solid var(--line2); cursor: pointer; transition: border-color 0.15s, background 0.15s, color 0.15s; }
+    .ibtn:hover { border-color: rgba(255,255,255,0.32); background: #2a2a33; }
+    .ibtn:focus-visible, .seg button:focus-visible, .tool:focus-visible, .thumb:focus-visible, .xrow summary:focus-visible, .back-btn:focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
+    .ibtn .i { width: 18px; height: 18px; }
+    .ibtn.saved { color: var(--accent); border-color: rgba(255,77,109,0.5); }
+    .ibtn.saved .i { fill: currentColor; }
+    .ibtn:disabled { opacity: 0.4; cursor: default; }
+    .back-btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px 0 9px; border-radius: 999px; background: rgba(13,13,15,0.88); border: 1px solid var(--line2); font-weight: 700; font-size: 0.86rem; cursor: pointer; color: var(--text); flex: none; }
+    .back-btn:hover { border-color: rgba(255,255,255,0.3); }
+
+    /* Gallery */
+    .gallery { min-width: 0; min-height: 0; position: relative; background: radial-gradient(120% 90% at 50% 20%, #24242c 0%, #111114 75%); display: flex; flex-direction: column; }
+    .gbar { display: flex; align-items: center; gap: 8px; padding: 14px 14px 6px; min-width: 0; }
+    .gbar .spacer { flex: 1; }
+    .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(13,13,15,0.88); border: 1px solid var(--line2); flex: none; }
+    .seg button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 0.82rem; font-weight: 700; height: 28px; padding: 0 12px; border-radius: 999px; cursor: pointer; }
+    .seg button:hover { color: var(--text); }
+    .seg button[aria-pressed="true"] { background: var(--surface2); color: var(--text); }
+    .seg button:disabled { opacity: 0.4; cursor: default; }
+    .tool { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 999px; background: rgba(13,13,15,0.88); border: 1px solid var(--line2); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; flex: none; }
+    .tool:hover { border-color: rgba(255,255,255,0.3); }
+    .tool .i { width: 16px; height: 16px; }
+    .tool[aria-pressed="true"] { border-color: var(--accent2); color: var(--accent2); }
+    .pcount { position: absolute; right: 12px; bottom: 10px; z-index: 2; font-size: 0.78rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; padding: 4px 10px; border-radius: 999px; background: rgba(13,13,15,0.78); border: 1px solid var(--line2); pointer-events: none; }
+    .pcount:empty { display: none; }
+    .stage { position: relative; flex: 1; min-height: 0; display: flex; }
+    .slides { display: flex; flex: 1; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
     .slides::-webkit-scrollbar { display: none; }
-    .slide { flex: none; width: 100%; scroll-snap-align: center; display: grid; place-items: center; padding: 22px; cursor: zoom-in; }
-    .slide img { max-width: 100%; max-height: min(64vh, 640px); object-fit: contain; border-radius: 6px; }
-    .nav-btn { position: absolute; top: 45%; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(13,13,15,0.7); border: 1px solid var(--line2); cursor: pointer; }
-    .nav-btn.prev { left: 12px; } .nav-btn.next { right: 12px; }
+    .slide { flex: none; width: 100%; height: 100%; scroll-snap-align: center; display: flex; align-items: center; justify-content: center; padding: 8px 18px; cursor: zoom-in; position: relative; }
+    .slide img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+    .slide video { max-width: 100%; max-height: 100%; border-radius: 6px; background: #000; pointer-events: none; }
+    .gallery.inspect .slide { cursor: crosshair; }
+    .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: rgba(13,13,15,0.75); border: 1px solid var(--line2); cursor: pointer; color: var(--text); }
+    .nav-btn:hover { border-color: rgba(255,255,255,0.3); }
+    .nav-btn.prev { left: 10px; } .nav-btn.next { right: 10px; }
     .nav-btn[hidden] { display: none; }
-    .thumbs { display: flex; gap: 8px; padding: 2px 16px 16px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scroll-padding: 0 16px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent; }
+    /* Inspect mode (desktop): a round magnifier follows the pointer over the photo */
+    .lens { position: absolute; z-index: 3; width: 200px; height: 200px; border-radius: 50%; pointer-events: none; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 8px 30px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(0,0,0,0.4); background-color: #000; background-repeat: no-repeat; display: none; }
+    .lens.on { display: block; }
+    .lensbar { position: absolute; z-index: 4; left: 50%; bottom: 10px; transform: translateX(-50%); display: none; align-items: center; gap: 6px; padding: 5px; border-radius: 999px; background: rgba(13,13,15,0.9); border: 1px solid var(--line2); }
+    .gallery.inspect .lensbar { display: flex; }
+    .gallery.inspect .pcount { display: none; }
+    .lensbar .ibtn { width: 32px; height: 32px; }
+    .lensbar .ibtn .i { width: 15px; height: 15px; }
+    .zlevel { min-width: 44px; text-align: center; font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .thumbs { display: flex; gap: 8px; padding: 8px 14px 14px; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scroll-padding: 0 14px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.25) transparent; flex: none; }
     .thumbs::-webkit-scrollbar { height: 6px; }
     .thumbs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 3px; }
     .thumbs:empty { display: none; }
     .thumb:first-child { margin-left: auto; } .thumb:last-child { margin-right: auto; }
-    .thumb { flex: none; width: 52px; height: 64px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; background: #000; padding: 0; cursor: pointer; opacity: 0.6; }
+    .thumb { flex: none; width: 54px; height: 66px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; background: #000; padding: 0; cursor: pointer; opacity: 0.6; position: relative; transition: opacity 0.15s; }
+    .thumb:hover { opacity: 0.9; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb.on { border-color: var(--accent2); opacity: 1; }
-    .info { padding: 28px 26px 24px; display: flex; flex-direction: column; gap: 16px; overflow-y: auto; }
+    .thumb.on { border-color: var(--accent); opacity: 1; }
+
+    /* Details column */
+    .info { min-width: 0; min-height: 0; padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; overscroll-behavior: contain; border-left: 1px solid var(--line2); }
+    .ihead { display: flex; align-items: center; gap: 8px; min-height: 38px; padding-right: 136px; }
+    .ihead .kicker { flex: 1; min-width: 0; }
+    .hctl { display: flex; gap: 8px; flex: none; }
+    .sheet > .hctl { position: absolute; top: 16px; right: 20px; z-index: 7; }
     .kicker { color: var(--muted); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; }
-    .info h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.9rem, 4vw, 2.5rem); letter-spacing: 1px; line-height: 1; padding-right: 36px; }
-    .sub { color: var(--muted); margin-top: 6px; font-size: 0.92rem; }
-    .price { font-size: 1.8rem; font-weight: 700; color: var(--accent2); font-variant-numeric: tabular-nums; }
-    .qty-left { color: var(--muted); font-size: 0.85rem; font-weight: 500; margin-left: 8px; }
-    .desc { color: #cfccd4; line-height: 1.6; font-size: 0.95rem; white-space: pre-line; }
+    .trow { display: flex; align-items: flex-start; gap: 16px; }
+    .info h2 { flex: 1; min-width: 0; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.7rem); letter-spacing: 1px; line-height: 0.98; overflow-wrap: anywhere; }
+    .price { flex: none; max-width: 48%; text-align: right; font-size: 1.75rem; line-height: 1.1; font-weight: 700; color: var(--accent2); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 2px; }
+    .price s { display: block; }
+    .qty-left { display: block; color: var(--muted); font-size: 0.78rem; font-weight: 500; margin-top: 3px; }
+    .sub { color: var(--muted); margin-top: -6px; font-size: 0.92rem; overflow-wrap: anywhere; }
+    .desc { color: #cfccd4; line-height: 1.5; font-size: 0.9rem; white-space: pre-line; margin-top: -6px; }
+    .desc[hidden] { display: none; }
+    .pictured { display: flex; align-items: center; gap: 7px; color: #cfccd4; font-size: 0.82rem; font-weight: 600; margin-top: -4px; }
+    .pictured .i { width: 15px; height: 15px; color: var(--accent3); flex: none; }
     .buy { display: flex; flex-direction: column; gap: 10px; }
+    .bgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .bgrid .btn { min-height: 48px; padding: 0 12px; white-space: nowrap; min-width: 0; }
+    .bgrid:has(#offerBtn[hidden]) #askBtn { grid-column: 1 / -1; }
+    .btn .i { width: 17px; height: 17px; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.pay { background: #0d0d0f; color: #fff; border: 1.5px solid rgba(255,255,255,0.85); }
+    .btn.pay:hover { background: #18181d; border-color: #fff; }
+    .btn.pay .wallet { font-weight: 800; letter-spacing: -0.2px; }
+    .btn.soft { background: var(--surface2); border: 1px solid var(--line2); color: var(--text); }
+    .btn.soft:hover { background: #2a2a33; border-color: rgba(255,255,255,0.28); }
     .buy-row { display: flex; gap: 10px; }
     .buy-row .btn { flex: 1; }
-    .btn.pay { background: #fff; color: #000; border: 0; }
-    .btn.pay:hover { background: #ececef; }
-    .btn.pay .wallet { font-weight: 800; letter-spacing: -0.2px; }
-    .pay-note { margin-top: -4px; color: var(--muted); font-size: 0.78rem; text-align: center; }
+    .pay-note { margin-top: -2px; color: var(--muted); font-size: 0.76rem; text-align: center; }
     .pay-note[hidden] { display: none; }
     .buybar { display: none; }
     .offer-form { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line2); border-radius: 14px; }
@@ -200,32 +251,54 @@
     .offer-done[hidden] { display: none; }
     .offer-done a { color: var(--accent2); font-weight: 700; }
     @media (max-width: 420px) { .offer-form .two { grid-template-columns: 1fr; } }
-    .facts { list-style: none; display: flex; flex-direction: column; gap: 9px; padding: 14px 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; font-size: 0.85rem; color: #cfccd4; }
-    .facts li { display: flex; gap: 10px; align-items: flex-start; }
-    .facts .i { width: 16px; height: 16px; margin-top: 2px; color: var(--accent3); }
+    /* Expandable rows: shipping, card alerts */
+    .xrows { display: flex; flex-direction: column; border: 1px solid var(--line2); border-radius: 14px; background: var(--bg); }
+    .xrow + .xrow { border-top: 1px solid var(--line2); }
+    .xrow summary { list-style: none; display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer; font-size: 0.88rem; font-weight: 600; border-radius: 14px; }
+    .xrow summary::-webkit-details-marker { display: none; }
+    .xrow summary .i { width: 17px; height: 17px; color: var(--accent3); flex: none; }
+    .xrow summary .lbl { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .xrow summary .val { flex: none; color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .xrow summary .chev { width: 16px; height: 16px; color: var(--muted); transition: transform 0.15s; }
+    .xrow[open] summary .chev { transform: rotate(180deg); }
+    .xrow .xbody { padding: 0 14px 14px 41px; font-size: 0.85rem; color: #cfccd4; line-height: 1.5; }
+    .xrow .notify { padding: 0; background: none; border: 0; border-radius: 0; }
 
-    /* Full-screen zoom */
-    .zoom { position: fixed; inset: 0; z-index: 80; background: #000; display: none; overflow: auto; overscroll-behavior: contain; }
-    .zoom.show { display: block; }
-    .zoom img { display: block; margin: auto; max-width: 100%; max-height: 100vh; object-fit: contain; cursor: zoom-in; min-height: 100vh; touch-action: pan-y pinch-zoom; }
-    .zoom.big img { max-width: none; max-height: none; width: 220%; min-height: 0; cursor: zoom-out; touch-action: auto; }
-    @media (min-width: 900px) { .zoom.big img { width: 150%; } }
-    .zoom video { display: block; margin: auto; width: 100%; height: 100vh; object-fit: contain; background: #000; }
-    .zoom img[hidden], .zoom video[hidden] { display: none; }
-    .zoom .close { position: fixed; }
-    .zoom .znav { position: fixed; top: 50%; transform: translateY(-50%); z-index: 3; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(13,13,15,0.7); border: 1px solid var(--line2); cursor: pointer; }
-    .zoom .znav.prev { left: 12px; } .zoom .znav.next { right: 12px; }
-    .zoom .znav[hidden], .zoom.big .znav { display: none; }
-    .zoom .zcount { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 3; padding: 5px 12px; border-radius: 999px; background: rgba(13,13,15,0.7); border: 1px solid var(--line2); font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .zoom .zcount:empty { display: none; }
-    @media (max-width: 760px) { .zoom .znav { width: 42px; height: 42px; top: auto; bottom: calc(20px + env(safe-area-inset-bottom)); transform: none; } }
-    .slide video { max-width: 100%; max-height: min(64vh, 640px); border-radius: 6px; background: #000; pointer-events: none; }
-    @media (max-width: 760px) { .slide video { max-height: 52vh; } }
+    /* Full-screen inspection view */
+    .zoom { position: fixed; inset: 0; z-index: 80; background: #000; display: none; flex-direction: column; overscroll-behavior: contain; }
+    .zoom.show { display: flex; }
+    .zoom:focus { outline: none; }
+    .ztop { display: flex; align-items: center; gap: 8px; padding: 12px 12px 8px; padding-top: max(12px, env(safe-area-inset-top)); flex: none; flex-wrap: wrap; }
+    .ztop .spacer { flex: 1; }
+    .ztop .zctl { display: flex; align-items: center; gap: 6px; }
+    .zstage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+    .zstage.zoomed { cursor: grab; }
+    .zstage.dragging { cursor: grabbing; }
+    .zstage img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; max-height: none; -webkit-user-drag: none; user-select: none; will-change: transform; }
+    .zstage.anim img { transition: transform 0.2s ease; }
+    .zstage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .zstage img[hidden], .zstage video[hidden] { display: none; }
+    .zstage .znav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 46px; height: 46px; }
+    .zstage .znav.prev { left: 12px; } .zstage .znav.next { right: 12px; }
+    .zstage .znav[hidden], .zstage.zoomed .znav { display: none; }
+    .zcount { font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); padding: 0 6px; }
+    .zcount:empty { display: none; }
+    .zstage.zoomed .zhint { display: none; }
+    .zhint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 2; font-size: 0.76rem; color: rgba(255,255,255,0.6); background: rgba(13,13,15,0.7); padding: 4px 10px; border-radius: 999px; pointer-events: none; white-space: nowrap; }
+    .zoom .thumbs { padding: 8px 12px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+    @media (max-width: 760px) { .zstage .znav { display: none; } .zhint { display: none; } }
     .slide, .thumb { position: relative; }
     .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(13,13,15,0.72); border: 1px solid var(--line2); pointer-events: none; }
     .play svg { width: 22px; height: 22px; fill: currentColor; stroke: none; margin-left: 3px; }
     .thumb .play { width: 24px; height: 24px; } .thumb .play svg { width: 11px; height: 11px; margin-left: 1px; }
     .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    /* "You might also like": a row of compact previews that scrolls sideways */
+    .sheet .related h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .sheet .related .rgrid { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.2) transparent; padding-bottom: 6px; }
+    .sheet .rcard { flex: none; width: 212px; flex-direction: row; align-items: center; gap: 0; }
+    .sheet .rcard .rshot { flex: none; width: 58px; height: 76px; aspect-ratio: auto; }
+    .sheet .rcard img { padding: 5px; }
+    .sheet .rcard .rbody { min-width: 0; padding: 6px 10px; }
 
     .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); z-index: 90; background: var(--surface2); border: 1px solid rgba(74,222,128,0.35); padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 0.88rem; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -346,12 +419,22 @@
     .rcard .rprice { color: var(--accent2); font-weight: 700; margin-top: 2px; }
 
     @media (max-width: 760px) {
-      .sheet { top: auto; bottom: 0; left: 0; transform: none; width: 100%; max-height: 94vh; max-height: calc(100dvh - 12px); border-radius: 22px 22px 0 0; overflow-y: auto; overscroll-behavior: contain; }
-      .sheet-bar { position: sticky; top: 0; left: auto; right: auto; margin-bottom: -62px; padding: 12px; }
+      /* Phones: the card fills the screen, photos on top, details below, one scroll for the whole page */
+      .sheet { inset: 0; transform: none; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; box-shadow: none; }
       .sheet.show { display: block; animation: slide 0.25s ease; }
       @keyframes slide { from { transform: translateY(100%); } to { transform: none; } }
-      .slide img { max-height: 52vh; }
-      .info { padding: 20px 18px calc(24px + env(safe-area-inset-bottom)); overflow: visible; }
+      .gbar { padding: 10px 140px 4px 12px; padding-top: max(10px, env(safe-area-inset-top)); min-height: 56px; }
+      .gbar .back-btn, .gbar .spacer { display: none; }
+      .tool .lbl { display: none; }
+      .tool { padding: 0 10px; }
+      .sheet > .hctl { position: fixed; top: max(10px, env(safe-area-inset-top)); right: 12px; }
+      .sheet > .hctl .ibtn { background: rgba(32,32,39,0.92); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+      .stage { flex: none; height: min(56vh, 122vw); }
+      .slide { padding: 6px 12px; }
+      .thumbs { padding: 8px 12px 10px; }
+      .info { padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); overflow: visible; border-left: 0; border-top: 1px solid var(--line2); }
+      .ihead { padding-right: 0; min-height: 0; }
+      .price { font-size: 1.55rem; }
       .buybar { display: flex; align-items: center; gap: 8px; position: sticky; bottom: 0; z-index: 5; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
         background: rgba(20,20,24,0.94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-top: 1px solid var(--line2);
         transform: translateY(110%); opacity: 0; visibility: hidden; transition: transform 0.2s ease, opacity 0.2s ease, visibility 0s linear 0.2s; margin-top: -1px; }
@@ -360,6 +443,13 @@
       .buybar .btn { flex: 1; min-height: 42px; padding: 0 10px; font-size: 0.86rem; white-space: nowrap; }
       .buybar #bbAdd { background: linear-gradient(135deg, var(--accent), #e0284b); border: 0; color: #fff; }
       .nav-btn { display: none; }
+      .ztop .zctl .zlevel { display: none; }
+    }
+    @media (max-width: 380px) {
+      .bgrid { grid-template-columns: 1fr; }
+      .bgrid:has(#offerBtn[hidden]) #askBtn { grid-column: auto; }
+      .seg button { padding: 0 9px; }
+      .gbar { padding-right: 132px; gap: 6px; }
     }
     /* Menu drawer + fading tiles (site menu for the whole of dabirddy.com) */
     .menu-btn { flex: none; display: flex; align-items: center; gap: 7px; background: none; border: 1px solid var(--line2); color: var(--text); border-radius: 999px; padding: 6px 12px 6px 10px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
@@ -1552,30 +1642,55 @@ document.addEventListener('DOMContentLoaded', function () {
 <footer id="siteFooter"></footer>
 
 <div class="overlay" id="overlay"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="cName">
-  <div class="sheet-bar">
-    <button class="back-btn" id="backSheet" type="button" aria-label="Back to all cards"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>All cards</button>
-    <button class="close" id="closeSheet" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="cName" tabindex="-1">
+  <div class="hctl" role="group" aria-label="Card actions">
+    <button class="ibtn" id="saveBtn" type="button" aria-pressed="false" aria-label="Save this card" title="Save"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+    <button class="ibtn" id="shareBtn" type="button" aria-label="Share this card" title="Share"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+    <button class="ibtn" id="closeSheet" type="button" aria-label="Close" title="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div class="gallery">
-    <div class="slides" id="slides"></div>
-    <button class="nav-btn prev" id="prev" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <button class="nav-btn next" id="next" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-    <div class="thumbs" id="thumbs"></div>
+  <div class="gallery" id="gallery">
+    <div class="gbar">
+      <button class="back-btn" id="backSheet" type="button" aria-label="Back to all cards"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span class="lbl">All cards</span></button>
+      <span class="spacer"></span>
+      <div class="seg" role="group" aria-label="Side of the card">
+        <button type="button" id="frontBtn" aria-pressed="true">Front</button>
+        <button type="button" id="backBtn" aria-pressed="false">Back</button>
+      </div>
+      <button class="tool" id="inspectBtn" type="button" aria-pressed="false" aria-label="Inspect and zoom"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg><span class="lbl">Inspect</span></button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="slides" id="slides" aria-roledescription="carousel"></div>
+      <button class="nav-btn prev" id="prev" type="button" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="nav-btn next" id="next" type="button" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      <span class="pcount" id="pCount" aria-live="polite"></span>
+      <div class="lens" id="lens" aria-hidden="true"></div>
+      <div class="lensbar" role="group" aria-label="Magnifier">
+        <button class="ibtn" id="lensOut" type="button" aria-label="Less magnification"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+        <span class="zlevel" id="lensLevel">2.5×</span>
+        <button class="ibtn" id="lensIn" type="button" aria-label="More magnification"><svg class="i" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+        <button class="ibtn" id="lensFull" type="button" aria-label="Full-screen inspection"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button class="ibtn" id="lensExit" type="button" aria-label="Exit inspect mode"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="thumbs" id="thumbs" role="group" aria-label="Photos"></div>
   </div>
   <div class="info">
-    <div>
-      <div class="kicker" id="cKind"></div>
+    <div class="ihead"><div class="kicker" id="cKind"></div></div>
+    <div class="trow">
       <h2 id="cName"></h2>
-      <div class="sub" id="cSub"></div>
+      <div class="price" id="cPrice"></div>
     </div>
-    <div class="price" id="cPrice"></div>
+    <div class="sub" id="cSub"></div>
     <div class="desc" id="cDesc"></div>
+    <div class="pictured"><svg class="i" viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Actual card pictured</span></div>
     <div class="buy">
-      <button class="btn primary" id="buyBtn">Add to cart</button>
-      <button class="btn pay" id="buyNowBtn" type="button">Buy now</button>
+      <div class="bgrid" id="bgrid">
+        <button class="btn primary" id="buyBtn" type="button">Add to cart</button>
+        <button class="btn pay" id="buyNowBtn" type="button">Buy now</button>
+        <button class="btn soft" id="offerBtn" type="button" hidden>Make an offer</button>
+        <a class="btn soft" id="askBtn" href="https://ig.me/m/dabirddygaming" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</a>
+      </div>
       <p class="pay-note" id="payNote" hidden></p>
-      <button class="btn" id="offerBtn" hidden>Make an offer</button>
       <form class="offer-form" id="offerForm" hidden novalidate>
         <h3>Make an offer</h3>
         <p class="fine" id="offerHint"></p>
@@ -1593,25 +1708,26 @@ document.addEventListener('DOMContentLoaded', function () {
         </div>
       </form>
       <div class="offer-done" id="offerDone" hidden></div>
-      <div class="buy-row">
-        <button class="btn" id="saveBtn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Save</span></button>
-        <a class="btn" id="askBtn" href="https://ig.me/m/dabirddygaming" target="_blank" rel="noopener">Ask</a>
-        <button class="btn" id="shareBtn">Share</button>
-      </div>
     </div>
-    <ul class="facts">
-      <li><svg class="i" viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>These photos are of this exact card. Judge the condition from them, and tap a photo to zoom in.</span></li>
-      <li><svg class="i" viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M3 7v10h18V7z"/></svg><span id="shipFact">Ships with tracking: a protected envelope ($1.50) for up to 5 cards under $20, a tracked package ($8) for $20 and up, more than 5 cards, or anything sealed.</span></li>
-      <li><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><span id="returnFact">Not what you expected? Return it within 14 days of delivery for a refund. <a href="policies.html#returns">How returns work</a></span></li>
-    </ul>
-    <form class="notify" id="notifyForm" novalidate>
-      <span id="notifyText"></span>
-      <div class="row"><input id="nTerm" maxlength="60" aria-label="Cards to watch for"></div>
-      <div class="row two"><input id="nEmail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address"><button type="submit" class="btn" id="nBtn">Notify me</button></div>
-      <input class="hp" id="nHp" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <span class="msg" id="nMsg" role="status"></span>
-      <a class="more" id="nMore" href="alerts.html">Only graded, sealed or under a price? Customize this alert</a>
-    </form>
+    <div class="xrows">
+      <details class="xrow" id="shipRow">
+        <summary><svg class="i" viewBox="0 0 24 24"><path d="M3 7l9 6 9-6M3 7v10h18V7z"/></svg><span class="lbl">Shipping with tracking</span><span class="val" id="shipRate"></span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="xbody" id="shipFact"></div>
+      </details>
+      <details class="xrow" id="alertRow">
+        <summary><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="lbl" id="alertLbl">Get alerts</span><svg class="i chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="xbody">
+          <form class="notify" id="notifyForm" novalidate>
+            <span id="notifyText"></span>
+            <div class="row"><input id="nTerm" maxlength="60" aria-label="Cards to watch for"></div>
+            <div class="row two"><input id="nEmail" type="email" autocomplete="email" placeholder="you@email.com" aria-label="Email address"><button type="submit" class="btn" id="nBtn">Notify me</button></div>
+            <input class="hp" id="nHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <span class="msg" id="nMsg" role="status"></span>
+            <a class="more" id="nMore" href="alerts.html">Only graded, sealed or under a price? Customize this alert</a>
+          </form>
+        </div>
+      </details>
+    </div>
     <section class="related" id="related" hidden><h3 id="relTitle"></h3><div class="rgrid" id="relGrid"></div></section>
   </div>
   <!-- Phones: price and buy buttons stay on screen once the main ones scroll away -->
@@ -1672,13 +1788,30 @@ document.addEventListener('DOMContentLoaded', function () {
   </div>
 </aside>
 
-<div class="zoom" id="zoom" role="dialog" aria-label="Zoomed photo">
-  <button class="close" id="closeZoom" aria-label="Close zoom"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="zcount" id="zCount" aria-live="polite"></div>
-  <button class="znav prev" id="zPrev" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <button class="znav next" id="zNext" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <img id="zoomImg" alt="">
-  <video id="zoomVid" controls playsinline preload="metadata" hidden></video>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Inspect photos" tabindex="-1">
+  <div class="ztop">
+    <div class="seg" role="group" aria-label="Side of the card">
+      <button type="button" id="zFront" aria-pressed="true">Front</button>
+      <button type="button" id="zBack" aria-pressed="false">Back</button>
+    </div>
+    <span class="zcount" id="zCount" aria-live="polite"></span>
+    <span class="spacer"></span>
+    <div class="zctl" role="group" aria-label="Zoom">
+      <button class="ibtn" id="zOut" type="button" aria-label="Zoom out"><svg class="i" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+      <span class="zlevel" id="zLevel">1×</span>
+      <button class="ibtn" id="zIn" type="button" aria-label="Zoom in"><svg class="i" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></button>
+      <button class="ibtn" id="zReset" type="button" aria-label="Reset zoom"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg></button>
+      <button class="ibtn" id="closeZoom" type="button" aria-label="Exit inspection"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="zstage" id="zStage">
+    <img id="zoomImg" alt="" draggable="false">
+    <video id="zoomVid" controls playsinline preload="metadata" hidden></video>
+    <button class="ibtn znav prev" id="zPrev" type="button" aria-label="Previous photo"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="ibtn znav next" id="zNext" type="button" aria-label="Next photo"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="zhint" id="zHint">Scroll to zoom · drag to move · double-click to zoom in</div>
+  </div>
+  <div class="thumbs" id="zThumbs" role="group" aria-label="Photos"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -2211,32 +2344,44 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     return 'Ships with tracking: a protected envelope (' + money(SHIP.envelope) + ') for up to ' + SHIP.maxCards + ' cards under ' + money(SHIP.cutoff) +
       ', a tracked package (' + money(SHIP.pkg) + ') for ' + money(SHIP.cutoff) + ' and up, more than ' + SHIP.maxCards + ' cards, or anything sealed.';
   }
+  // What this card costs to ship on its own (same rule as the cart and checkout).
+  function shipRate(c) {
+    if (c.shipping === 'free') return 'Free';
+    if (c.shipping === 'package') return money(SHIP.pkg);
+    if (c.shipping === 'envelope') return money(SHIP.envelope);
+    return c.category === 'sealed' || c.price >= SHIP.cutoff ? money(SHIP.pkg) : money(SHIP.envelope);
+  }
+  // Set · #number · variant (and the grade on a slab) under the card name.
+  function sheetSub(c) { return [c.set, c.number ? '#' + c.number : null, c.variant, c.category === 'graded' ? c.condition : null].filter(Boolean).join(' · '); }
+  var sheetFrom = null; // what had focus before the sheet opened, to give it back on close
   function openCard(id, push) {
     var c = cards.filter(function (x) { return x.id === id; })[0];
     if (!c) return;
+    var wasOpen = !!open;
+    if (!wasOpen) sheetFrom = document.activeElement;
+    setInspect(false);
     open = c; photo = 0;
     resetOffer();
     $('cKind').textContent = KIND[c.category] || '';
     $('cName').textContent = c.title;
-    $('cSub').textContent = sub(c);
+    $('cSub').textContent = sheetSub(c);
+    $('cSub').hidden = !$('cSub').textContent;
     $('cPrice').innerHTML = money(c.price) + (c.listPrice ? '<s>' + money(c.listPrice) + '</s>' : '') + (c.quantity > 1 ? '<span class="qty-left">' + c.quantity + ' available</span>' : '');
     $('cDesc').textContent = c.description || '';
-    $('shipFact').textContent = shipText(c);
-    $('returnFact').innerHTML = c.category === 'sealed'
-      ? 'Sealed product is final sale and can’t be returned. If it arrives damaged, we’ll make it right. <a href="policies.html#returns">Our policy</a>'
-      : 'Not what you expected? Return it within 14 days of delivery for a refund. <a href="policies.html#returns">How returns work</a>';
     $('cDesc').hidden = !c.description;
+    $('shipFact').textContent = shipText(c);
+    $('shipRate').textContent = shipRate(c);
+    $('shipRow').open = false;
+    $('alertRow').open = false;
     $('askBtn').href = 'https://ig.me/m/dabirddygaming';
     updateBuyBtn();
+    // Full-size photos load as they come into view; the first one right away.
     $('slides').innerHTML = c.photos.map(function (p, i) {
-      return '<div class="slide" data-i="' + i + '">' + (isVid(p.full)
+      return '<div class="slide" data-i="' + i + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + c.photos.length + '">' + (isVid(p.full)
         ? '<video src="' + esc(p.full) + '#t=0.1" poster="' + esc(p.grid) + '" muted playsinline preload="metadata" aria-label="' + esc(c.title) + ' (video)"></video>' + PLAY
-        : '<img src="' + esc(p.full) + '" alt="' + esc(c.title) + (i ? ' (photo ' + (i + 1) + ')' : '') + '">') + '</div>';
+        : '<img src="' + esc(p.full) + '" alt="' + esc(c.title) + (i ? ' (photo ' + (i + 1) + ')' : '') + '" decoding="async"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' draggable="false">') + '</div>';
     }).join('');
-    $('thumbs').innerHTML = c.photos.length > 1 ? c.photos.map(function (p, i) {
-      return '<button class="thumb' + (i ? '' : ' on') + '" data-i="' + i + '" aria-label="' + (isVid(p.full) ? 'Video ' : 'Photo ') + (i + 1) + '">' +
-        '<img src="' + esc(p.grid) + '" alt="">' + (isVid(p.full) ? PLAY : '') + '</button>';
-    }).join('') : '';
+    $('thumbs').innerHTML = thumbsHtml(c);
     updateNav();
     updateSaveBtn();
     setupNotify(c);
@@ -2250,9 +2395,17 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     document.body.style.overflow = 'hidden';
     document.title = c.title + ' — DaBirddy Cards';
     if (push) history.pushState({ card: id }, '', location.pathname + location.search + '#' + id);
+    if (!wasOpen) try { $('sheet').focus({ preventScroll: true }); } catch (e) {}
+  }
+  function thumbsHtml(c) {
+    return c.photos.length > 1 ? c.photos.map(function (p, i) {
+      return '<button type="button" class="thumb' + (i ? '' : ' on') + '" data-i="' + i + '" aria-label="' + (isVid(p.full) ? 'Video ' : 'Photo ') + (i + 1) + ' of ' + c.photos.length + '"' + (i ? '' : ' aria-current="true"') + '>' +
+        '<img src="' + esc(p.grid) + '" alt="" loading="lazy">' + (isVid(p.full) ? PLAY : '') + '</button>';
+    }).join('') : '';
   }
   function closeCard(fromHistory) {
     if (!open) return;
+    setInspect(false);
     open = null;
     $('overlay').classList.remove('show');
     $('sheet').classList.remove('show');
@@ -2262,6 +2415,8 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       if (history.state && history.state.card) history.back();
       else history.replaceState(null, '', location.pathname + location.search);
     }
+    if (sheetFrom && document.contains(sheetFrom) && !$('drawer').classList.contains('show')) try { sheetFrom.focus({ preventScroll: true }); } catch (e) {}
+    sheetFrom = null;
   }
   // The QR on a top-loader label is dabirddy.com/S/<stock #>; 404.html sends it here as ?s=<stock #>.
   function openScannedStock() {
@@ -2288,22 +2443,38 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   }
   window.addEventListener('popstate', function () { closeZoom(); openFromHash(); });
 
+  var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function goTo(i, instant) {
     if (!open) return;
     photo = Math.max(0, Math.min(open.photos.length - 1, i));
     var s = $('slides');
-    s.scrollTo({ left: photo * s.clientWidth, behavior: instant ? 'auto' : 'smooth' });
+    s.scrollTo({ left: photo * s.clientWidth, behavior: instant || reduceMotion ? 'auto' : 'smooth' });
     updateNav();
+  }
+  // Warm the photos either side of the one showing so stepping through feels instant.
+  function preloadNear(i) {
+    if (!open) return;
+    [i - 1, i + 1].forEach(function (j) { var q = open.photos[j]; if (q && !isVid(q.full)) new Image().src = q.full; });
   }
   function updateNav() {
     var n = open ? open.photos.length : 0;
     $('prev').hidden = n < 2 || photo === 0;
     $('next').hidden = n < 2 || photo === n - 1;
-    Array.prototype.forEach.call($('thumbs').children, function (t, i) { t.classList.toggle('on', i === photo); });
-    showThumb();
+    $('pCount').textContent = n > 1 ? (photo + 1) + ' / ' + n : '';
+    Array.prototype.forEach.call($('thumbs').children, function (t, i) {
+      t.classList.toggle('on', i === photo);
+      if (i === photo) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
+    });
+    // Front is the first photo, back the second.
+    $('frontBtn').setAttribute('aria-pressed', photo === 0 ? 'true' : 'false');
+    $('backBtn').setAttribute('aria-pressed', photo === 1 ? 'true' : 'false');
+    $('backBtn').disabled = n < 2;
+    showThumb($('thumbs'), photo);
+    preloadNear(photo);
+    hideLens();
   }
-  function showThumb() {
-    var box = $('thumbs'), t = box.children[photo];
+  function showThumb(box, at) {
+    var t = box.children[at];
     if (!t || box.scrollWidth <= box.clientWidth) return;
     var left = t.offsetLeft - box.offsetLeft, pad = 16;
     if (left - pad < box.scrollLeft) box.scrollTo({ left: left - pad, behavior: 'smooth' });
@@ -2315,6 +2486,8 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   }, { passive: true });
   $('prev').addEventListener('click', function () { goTo(photo - 1); });
   $('next').addEventListener('click', function () { goTo(photo + 1); });
+  $('frontBtn').addEventListener('click', function () { goTo(0); });
+  $('backBtn').addEventListener('click', function () { goTo(1); });
   $('thumbs').addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) goTo(Number(b.getAttribute('data-i'))); });
   $('closeSheet').addEventListener('click', function () { closeCard(false); });
   $('backSheet').addEventListener('click', function () { closeCard(false); });
@@ -2328,76 +2501,285 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', url); });
   });
 
-  // ── Zoom ──
-  // Full-screen viewer for the open card's photos and videos. Arrows, the
-  // keyboard and a sideways swipe step through them; tap a photo to zoom in.
+  // ── Inspect mode (desktop): a magnifier that follows the pointer over the photo ──
+  // It shows the original photo, just bigger: nothing is redrawn, smoothed or retouched.
+  // On touch screens, Inspect opens the full-screen view, which has pinch and double-tap zoom.
+  var canHover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var LENS_MIN = 1, LENS_MAX = 5, lensMag = 2.5, inspecting = false, lensAt = null;
+  function setInspect(on) {
+    inspecting = !!on;
+    $('gallery').classList.toggle('inspect', inspecting);
+    $('inspectBtn').setAttribute('aria-pressed', inspecting ? 'true' : 'false');
+    if (!inspecting) hideLens();
+  }
+  function hideLens() { $('lens').classList.remove('on'); lensAt = null; }
+  // The most a photo can usefully be magnified: up to 5x, but no further than its own pixels allow.
+  function maxMag(img, shownW) {
+    var nat = img && img.naturalWidth;
+    if (!nat || !shownW) return LENS_MAX;
+    return Math.max(1.5, Math.min(LENS_MAX, (nat / shownW) * 1.5));
+  }
+  function showLevel() {
+    var img = currentImg(), cap = img ? maxMag(img, img.getBoundingClientRect().width) : LENS_MAX;
+    lensMag = Math.max(LENS_MIN, Math.min(cap, lensMag));
+    $('lensLevel').textContent = (Math.round(lensMag * 10) / 10) + '×';
+    $('lensOut').disabled = lensMag <= LENS_MIN + 0.01;
+    $('lensIn').disabled = lensMag >= cap - 0.01;
+  }
+  function currentImg() { var s = $('slides').children[photo]; return s && s.querySelector('img'); }
+  function drawLens(x, y) {
+    var img = currentImg(), lens = $('lens');
+    if (!inspecting || !img || !img.complete || !img.naturalWidth) { hideLens(); return; }
+    var r = img.getBoundingClientRect(), st = $('stage').getBoundingClientRect();
+    if (x < r.left || x > r.right || y < r.top || y > r.bottom) { hideLens(); return; }
+    lensAt = { x: x, y: y };
+    showLevel();
+    var size = lens.offsetWidth || 200, half = size / 2;
+    var bw = r.width * lensMag, bh = r.height * lensMag;
+    var rx = (x - r.left) / r.width, ry = (y - r.top) / r.height;
+    if (lens.dataset.src !== img.currentSrc) { lens.style.backgroundImage = 'url("' + (img.currentSrc || img.src).replace(/"/g, '%22') + '")'; lens.dataset.src = img.currentSrc; }
+    lens.style.backgroundSize = bw + 'px ' + bh + 'px';
+    lens.style.backgroundPosition = (half - rx * bw) + 'px ' + (half - ry * bh) + 'px';
+    lens.style.left = (x - st.left - half) + 'px';
+    lens.style.top = (y - st.top - half) + 'px';
+    lens.classList.add('on');
+  }
+  $('inspectBtn').addEventListener('click', function () {
+    if (!open) return;
+    if (!canHover) { showZoom(photo); return; }
+    setInspect(!inspecting);
+    if (inspecting) { showLevel(); toast('Move over the photo to magnify · scroll to change zoom'); }
+  });
+  $('stage').addEventListener('mousemove', function (e) { if (inspecting) drawLens(e.clientX, e.clientY); });
+  $('stage').addEventListener('mouseleave', hideLens);
+  $('stage').addEventListener('wheel', function (e) {
+    if (!inspecting || !lensAt) return;
+    e.preventDefault();
+    lensMag *= Math.exp(-e.deltaY * 0.0025);
+    drawLens(e.clientX, e.clientY);
+  }, { passive: false });
+  function stepLens(f) { lensMag *= f; showLevel(); if (lensAt) drawLens(lensAt.x, lensAt.y); }
+  $('lensIn').addEventListener('click', function () { stepLens(1.25); });
+  $('lensOut').addEventListener('click', function () { stepLens(0.8); });
+  $('lensFull').addEventListener('click', function () { showZoom(photo); });
+  $('lensExit').addEventListener('click', function () { setInspect(false); $('inspectBtn').focus(); });
+
+  // ── Full-screen inspection ──
+  // Pinch, double-tap, the mouse wheel or the +/- buttons zoom (1x to 5x, as far as the photo's
+  // resolution allows); drag to move around. At 1x a sideways swipe steps through the photos.
   var zoomAt = 0;
+  var zv = { s: 1, x: 0, y: 0, fw: 0, fh: 0, max: 5 };
   function zoomOpen() { return $('zoom').classList.contains('show'); }
+  function zStageBox() { var st = $('zStage'); return { w: st.clientWidth, h: st.clientHeight }; }
+  // Fit the photo inside the stage at 1x.
+  function zFit() {
+    var img = $('zoomImg'), b = zStageBox();
+    if (!img.naturalWidth || !b.w || !b.h) return false;
+    var k = Math.min(b.w / img.naturalWidth, b.h / img.naturalHeight);
+    zv.fw = img.naturalWidth * k; zv.fh = img.naturalHeight * k;
+    img.style.width = zv.fw + 'px'; img.style.height = zv.fh + 'px';
+    // Up to 5x, and no more than 2 screen pixels per photo pixel.
+    zv.max = Math.max(1.5, Math.min(5, 2 / k));
+    return true;
+  }
+  function zClamp() {
+    var b = zStageBox(), w = zv.fw * zv.s, h = zv.fh * zv.s;
+    zv.x = w <= b.w ? (b.w - w) / 2 : Math.min(0, Math.max(b.w - w, zv.x));
+    zv.y = h <= b.h ? (b.h - h) / 2 : Math.min(0, Math.max(b.h - h, zv.y));
+  }
+  function zApply(anim) {
+    zClamp();
+    var st = $('zStage');
+    st.classList.toggle('anim', !!anim && !reduceMotion);
+    $('zoomImg').style.transform = 'translate(' + zv.x + 'px,' + zv.y + 'px) scale(' + zv.s + ')';
+    st.classList.toggle('zoomed', zv.s > 1.01);
+    $('zLevel').textContent = (Math.round(zv.s * 10) / 10) + '×';
+    $('zOut').disabled = zv.s <= 1.01;
+    $('zIn').disabled = zv.s >= zv.max - 0.01;
+    $('zReset').disabled = zv.s <= 1.01;
+  }
+  // Zoom to scale s, keeping the photo point under (px, py) (stage coordinates) in place.
+  function zZoomTo(s, px, py, anim) {
+    s = Math.max(1, Math.min(zv.max, s));
+    var b = zStageBox();
+    if (px == null) { px = b.w / 2; py = b.h / 2; }
+    zv.x = px - (px - zv.x) * (s / zv.s);
+    zv.y = py - (py - zv.y) * (s / zv.s);
+    zv.s = s;
+    zApply(anim);
+  }
+  function zReset(anim) { zv.s = 1; zApply(anim); }
   function showZoom(i) {
     if (!open) return;
     var n = open.photos.length;
+    if (!zoomOpen()) { zoomFrom = document.activeElement; $('zThumbs').innerHTML = thumbsHtml(open); }
     zoomAt = Math.max(0, Math.min(n - 1, i));
     var p = open.photos[zoomAt], z = $('zoom'), img = $('zoomImg'), vid = $('zoomVid'), video = isVid(p.full);
-    z.classList.remove('big');
-    z.scrollTo(0, 0);
     vid.pause();
     img.hidden = video; vid.hidden = !video;
+    $('zHint').hidden = video || !canHover;
     if (video) { if (vid.getAttribute('src') !== p.full) { vid.poster = p.grid; vid.src = p.full; } img.removeAttribute('src'); }
-    else { img.src = p.full; img.alt = open.title + (zoomAt ? ' (photo ' + (zoomAt + 1) + ')' : ''); vid.removeAttribute('src'); vid.load(); }
+    else {
+      zv.s = 1;
+      img.style.transform = '';
+      img.onload = function () { if (zFit()) zReset(false); };
+      if (img.getAttribute('src') !== p.full) { img.style.visibility = 'hidden'; img.src = p.full; }
+      img.alt = open.title + (zoomAt ? ' (photo ' + (zoomAt + 1) + ')' : '');
+      vid.removeAttribute('src'); vid.load();
+    }
     $('zCount').textContent = n > 1 ? (zoomAt + 1) + ' / ' + n : '';
     $('zPrev').hidden = n < 2 || zoomAt === 0;
     $('zNext').hidden = n < 2 || zoomAt === n - 1;
+    $('zFront').setAttribute('aria-pressed', zoomAt === 0 ? 'true' : 'false');
+    $('zBack').setAttribute('aria-pressed', zoomAt === 1 ? 'true' : 'false');
+    $('zBack').disabled = n < 2;
+    Array.prototype.forEach.call($('zThumbs').children, function (t, j) { t.classList.toggle('on', j === zoomAt); if (j === zoomAt) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+    var wasShown = zoomOpen();
     z.classList.add('show');
-    // Warm the neighbours so stepping through feels instant.
+    showThumb($('zThumbs'), zoomAt);
+    if (!video && img.complete && img.naturalWidth && img.getAttribute('src') === p.full) { if (zFit()) zReset(false); img.style.visibility = ''; }
+    if (!wasShown) try { $('zoom').focus({ preventScroll: true }); } catch (e) {}
     [zoomAt - 1, zoomAt + 1].forEach(function (j) { var q = open.photos[j]; if (q && !isVid(q.full)) new Image().src = q.full; });
   }
+  $('zoomImg').addEventListener('load', function () { this.style.visibility = ''; });
+  var zoomFrom = null;
   $('slides').addEventListener('click', function (e) {
     var s = e.target.closest('.slide'); if (!s || !open) return;
     showZoom(Number(s.getAttribute('data-i')));
   });
-  $('zoomImg').addEventListener('click', function (e) {
-    if (swiped) return;
-    var z = $('zoom'), img = this;
-    var rx = e.offsetX / img.clientWidth, ry = e.offsetY / img.clientHeight;
-    z.classList.toggle('big');
-    if (z.classList.contains('big')) z.scrollTo(rx * img.clientWidth - z.clientWidth / 2, ry * img.clientHeight - z.clientHeight / 2);
-  });
   $('zPrev').addEventListener('click', function () { showZoom(zoomAt - 1); });
   $('zNext').addEventListener('click', function () { showZoom(zoomAt + 1); });
+  $('zFront').addEventListener('click', function () { showZoom(0); });
+  $('zBack').addEventListener('click', function () { showZoom(1); });
+  $('zThumbs').addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) showZoom(Number(b.getAttribute('data-i'))); });
+  $('zIn').addEventListener('click', function () { zZoomTo(zv.s * 1.5, null, null, true); });
+  $('zOut').addEventListener('click', function () { zZoomTo(zv.s / 1.5, null, null, true); });
+  $('zReset').addEventListener('click', function () { zReset(true); });
+  window.addEventListener('resize', function () { if (zoomOpen() && !$('zoomImg').hidden && zFit()) zApply(false); if (inspecting) hideLens(); });
+  $('zStage').addEventListener('wheel', function (e) {
+    if ($('zoomImg').hidden) return;
+    e.preventDefault();
+    var r = this.getBoundingClientRect();
+    zZoomTo(zv.s * Math.exp(-e.deltaY * 0.0025), e.clientX - r.left, e.clientY - r.top, false);
+  }, { passive: false });
 
-  // Swipe left/right to step (not while zoomed in, where a drag pans the photo).
-  var touch = null, swiped = false;
-  $('zoom').addEventListener('touchstart', function (e) {
-    swiped = false;
-    touch = e.touches.length === 1 && !this.classList.contains('big') && e.target.tagName !== 'VIDEO' ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
-  }, { passive: true });
-  $('zoom').addEventListener('touchend', function (e) {
-    if (!touch) return;
-    var dx = e.changedTouches[0].clientX - touch.x, dy = e.changedTouches[0].clientY - touch.y;
-    touch = null;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      swiped = true; setTimeout(function () { swiped = false; }, 400);
-      showZoom(zoomAt + (dx < 0 ? 1 : -1));
+  // Pointer gestures: one pointer drags (or swipes at 1x), two pinch.
+  var pts = {}, gest = null, lastTap = 0, lastTapAt = null;
+  function ptList() { return Object.keys(pts).map(function (k) { return pts[k]; }); }
+  function gestStart() {
+    var l = ptList(), r = $('zStage').getBoundingClientRect();
+    if (l.length === 1) gest = { kind: 'one', sx: l[0].x, sy: l[0].y, ox: zv.x, oy: zv.y, moved: false, t: Date.now() };
+    else if (l.length >= 2) {
+      var a = l[0], b = l[1];
+      gest = { kind: 'pinch', d: Math.hypot(b.x - a.x, b.y - a.y) || 1, s: zv.s, mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top, ox: zv.x, oy: zv.y, moved: true };
     }
-  }, { passive: true });
+  }
+  $('zStage').addEventListener('pointerdown', function (e) {
+    if ($('zoomImg').hidden || e.target.closest('button')) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pts[e.pointerId] = { x: e.clientX, y: e.clientY, type: e.pointerType };
+    try { this.setPointerCapture(e.pointerId); } catch (x) {}
+    gestStart();
+  });
+  $('zStage').addEventListener('pointermove', function (e) {
+    if (!pts[e.pointerId] || !gest) return;
+    pts[e.pointerId].x = e.clientX; pts[e.pointerId].y = e.clientY;
+    var l = ptList(), r = this.getBoundingClientRect();
+    if (gest.kind === 'pinch' && l.length >= 2) {
+      var a = l[0], b = l[1], d = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+      var mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
+      var s = Math.max(1, Math.min(zv.max, gest.s * d / gest.d));
+      // Keep the photo point that started under the fingers' midpoint under it as they move.
+      zv.x = mx - (gest.mx - gest.ox) * (s / gest.s);
+      zv.y = my - (gest.my - gest.oy) * (s / gest.s);
+      zv.s = s;
+      zApply(false);
+    } else if (gest.kind === 'one') {
+      var dx = e.clientX - gest.sx, dy = e.clientY - gest.sy;
+      if (Math.abs(dx) + Math.abs(dy) > 6) gest.moved = true;
+      if (zv.s > 1.01) { zv.x = gest.ox + dx; zv.y = gest.oy + dy; this.classList.add('dragging'); zApply(false); }
+    }
+  });
+  function ptEnd(e) {
+    if (!pts[e.pointerId]) return;
+    var st = $('zStage'), r = st.getBoundingClientRect();
+    var g = gest, type = pts[e.pointerId].type;
+    delete pts[e.pointerId];
+    st.classList.remove('dragging');
+    if (ptList().length) { gestStart(); if (gest) gest.moved = true; return; }
+    gest = null;
+    if (!g || g.kind !== 'one' || e.type === 'pointercancel') return;
+    var dx = e.clientX - g.sx, dy = e.clientY - g.sy, px = e.clientX - r.left, py = e.clientY - r.top;
+    if (g.moved) {
+      // At 1x, a sideways swipe steps to the next or previous photo.
+      if (zv.s <= 1.01 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) showZoom(zoomAt + (dx < 0 ? 1 : -1));
+      return;
+    }
+    // Double tap / double click: zoom in there, or back out.
+    var now = Date.now();
+    if (now - lastTap < 320 && lastTapAt && Math.hypot(px - lastTapAt.x, py - lastTapAt.y) < 40) {
+      lastTap = 0;
+      if (zv.s > 1.01) zReset(true); else zZoomTo(Math.min(zv.max, 2.5), px, py, true);
+      return;
+    }
+    lastTap = now; lastTapAt = { x: px, y: py };
+  }
+  $('zStage').addEventListener('pointerup', ptEnd);
+  $('zStage').addEventListener('pointercancel', ptEnd);
+  // Don't let the browser zoom the whole page or start an image drag inside the viewer.
+  $('zStage').addEventListener('dragstart', function (e) { e.preventDefault(); });
+  $('zoom').addEventListener('touchmove', function (e) { if (e.touches.length > 1 || zv.s > 1.01) e.preventDefault(); }, { passive: false });
+  ['gesturestart', 'gesturechange'].forEach(function (t) { $('zoom').addEventListener(t, function (e) { e.preventDefault(); }); });
 
   function closeZoom() {
     if (!zoomOpen()) return;
-    $('zoom').classList.remove('show', 'big');
+    $('zoom').classList.remove('show');
     $('zoomVid').pause();
+    pts = {}; gest = null;
     if (open && zoomAt !== photo) goTo(zoomAt, true); // leave the sheet on the last one viewed
+    if (zoomFrom && document.contains(zoomFrom) && open) try { zoomFrom.focus({ preventScroll: true }); } catch (e) {}
+    zoomFrom = null;
   }
   $('closeZoom').addEventListener('click', closeZoom);
 
+  // Keep keyboard focus inside whichever window is on top (inspection view, then the card).
+  function trapFocus(e, box) {
+    var f = Array.prototype.filter.call(box.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([tabindex="-1"]), textarea, select, summary, [tabindex]:not([tabindex="-1"])'), function (el) {
+      return el.offsetParent !== null || el.getClientRects().length;
+    });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!box.contains(document.activeElement) || document.activeElement === box) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { if (zoomOpen()) closeZoom(); else if ($('drawer').classList.contains('show')) closeCart(); else closeCard(false); }
+    // Escape backs out one step at a time: inspection view, then inspect mode, then the cart or the card.
+    if (e.key === 'Escape') {
+      if (zoomOpen()) closeZoom();
+      else if (inspecting) { setInspect(false); $('inspectBtn').focus(); }
+      else if ($('drawer').classList.contains('show')) closeCart();
+      else closeCard(false);
+      return;
+    }
+    if (e.key === 'Tab') {
+      if (zoomOpen()) trapFocus(e, $('zoom'));
+      else if (open && !$('drawer').classList.contains('show') && !document.body.classList.contains('nav-open')) trapFocus(e, $('sheet'));
+      return;
+    }
     if (!open || e.target.closest('input, textarea, select')) return;
     if (zoomOpen()) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); showZoom(zoomAt - 1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); showZoom(zoomAt + 1); }
-    } else {
-      if (e.key === 'ArrowLeft') goTo(photo - 1);
-      if (e.key === 'ArrowRight') goTo(photo + 1);
+      if (e.key === '+' || e.key === '=') { e.preventDefault(); zZoomTo(zv.s * 1.5, null, null, true); }
+      if (e.key === '-' || e.key === '_') { e.preventDefault(); zZoomTo(zv.s / 1.5, null, null, true); }
+      if (e.key === '0') { e.preventDefault(); zReset(true); }
+    } else if (!$('drawer').classList.contains('show')) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(photo - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(photo + 1); }
+      if (e.key === 'Home' && !e.target.closest('.info')) goTo(0);
+      if (e.key === 'End' && !e.target.closest('.info')) goTo(open.photos.length - 1);
     }
   });
 
@@ -2882,8 +3264,8 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     var on = isSaved(open.id), b = $('saveBtn');
     b.classList.toggle('saved', on);
     b.setAttribute('aria-pressed', on);
-    b.querySelector('svg').classList.toggle('fill', on);
-    b.querySelector('span').textContent = on ? 'Saved' : 'Save';
+    b.setAttribute('aria-label', on ? 'Saved. Remove from saved cards' : 'Save this card');
+    b.title = on ? 'Saved' : 'Save';
   }
   $('saveBtn').addEventListener('click', function () { if (open) toggleSaved(open.id); });
   try { if (saved.length && !sessionStorage.getItem('dabirddy_wish_sent')) { sessionStorage.setItem('dabirddy_wish_sent', '1'); syncWish(); } } catch (e) {}
@@ -2946,7 +3328,8 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   }
   function setupNotify(c) {
     var nm = pokeName(c) || c.title;
-    $('notifyText').innerHTML = 'Want more <b>' + esc(nm) + '</b>? We’ll email you when new ones are listed.';
+    $('notifyText').innerHTML = 'We’ll email you when new <b>' + esc(nm) + '</b> cards are listed.';
+    $('alertLbl').textContent = 'Get alerts for ' + nm;
     $('nTerm').value = nm;
     $('nEmail').value = $('nEmail').value || myEmail();
     $('nMsg').textContent = ''; $('nMsg').className = 'msg';
