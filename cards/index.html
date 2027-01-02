@@ -1732,7 +1732,28 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       high: function (a, b) { return b.price - a.price; },
       name: function (a, b) { return a.title.localeCompare(b.title); }
     }[state.sort] || function () { return 0; };
-    return list.sort(by);
+    list.sort(by);
+    return state.sort === 'new' ? spreadCopies(list) : list;
+  }
+
+  // Newest (the default view): no two copies of the same card side by side. A card that would
+  // sit next to its twin is pushed back one spot: the nearest later different card moves in front of it.
+  function copyKey(c) {
+    return [c.title, c.set, c.number, c.variant].map(function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }).join('|');
+  }
+  function spreadCopies(list) {
+    var keys = list.map(copyKey);
+    for (var i = 1; i < list.length; i++) {
+      if (keys[i] !== keys[i - 1]) continue;
+      for (var j = i + 1; j < list.length; j++) {
+        if (keys[j] !== keys[i - 1]) {
+          var c = list.splice(j, 1)[0], k = keys.splice(j, 1)[0];
+          list.splice(i, 0, c); keys.splice(i, 0, k);
+          break;
+        }
+      }
+    }
+    return list;
   }
 
   function renderChips() {
