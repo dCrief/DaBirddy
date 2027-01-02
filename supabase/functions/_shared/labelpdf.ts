@@ -1,4 +1,4 @@
-import { degrees, PDFDocument } from 'npm:pdf-lib@1.17.1';
+import { degrees, PDFDocument, type PDFFont, type PDFPage, rgb, StandardFonts } from 'npm:pdf-lib@1.17.1';
 import { db } from './cards.ts';
 import { packingSlip, type SlipOrder } from './slip.ts';
 
@@ -151,7 +151,7 @@ export async function labelBytes(path: string | null, url: string | null): Promi
 const ORDER_COLS = 'id, order_number, label_path, label_url, created_at, items, subtotal_cents, shipping_cents, total_cents, coupon_code, buyer_name, ship_to, combine_shipping, combine_with, whatnot_username';
 
 /** One package's label + packing slip as PDF bytes, and the name it's saved under. */
-export async function packagePdf(kind: LabelKind, id: string): Promise<{ ok: true; name: string; bytes: Uint8Array } | { ok: false; error: string }> {
+export async function packagePdf(kind: LabelKind, id: string): Promise<{ ok: true; name: string; bytes: Uint8Array; labelPages: number } | { ok: false; error: string }> {
   let name: string, label: Uint8Array | null, slip: SlipOrder | null;
   if (kind === 'order') {
     const { data: o } = await db.from('shop_orders').select(ORDER_COLS).eq('id', id).maybeSingle();
@@ -177,7 +177,10 @@ export async function packagePdf(kind: LabelKind, id: string): Promise<{ ok: tru
     label = await labelBytes(w.label_path, w.label_url);
     if (!label) return { ok: false, error: 'No Whatnot label yet' };
   }
-  return { ok: true, name, bytes: await labelWithSlip(label, slip) };
+  // How many pages the label takes (the packing slip starts after them).
+  let labelPages = 0;
+  if (label) labelPages = (await PDFDocument.load(label, { ignoreEncryption: true })).getPageCount();
+  return { ok: true, name, bytes: await labelWithSlip(label, slip), labelPages };
 }
 
 /**
@@ -195,6 +198,12 @@ export async function combinedPdf(kind: LabelKind, id: string): Promise<{ ok: tr
   return { ok: true, path, url: s.signedUrl };
 }
 
+/** The cards in a package, as whatever it knows them by: listing ids, stock numbers, eBay item ids. */
+type CardRefs = { ids: string[]; stocks: string[]; ebay: string[] };
+export type CurrentPackage = { kind: LabelKind; id: string; at: string; cards: CardRefs };
+
+const str = (v: unknown) => (typeof v === 'string' && v ? v : null);
+
 /**
  * Every package with a label made that isn't marked shipped in the ledger yet, oldest first:
  * website orders (paid, label bought), Whatnot orders sold outside a show (label made by
@@ -202,19 +211,26 @@ export async function combinedPdf(kind: LabelKind, id: string): Promise<{ ok: tr
  * order have no Shipped button, so they aren't included. Nor are packages taken off To ship with
  * Remove (removed_at, ledger migration 20261221220000).
  */
-export async function currentPackages(): Promise<{ kind: LabelKind; id: string; at: string }[]> {
+export async function currentPackages(): Promise<CurrentPackage[]> {
   const since = new Date(Date.now() - 90 * 86400e3).toISOString();
   const [shop, wn, ebay] = await Promise.all([
-    db.from('shop_orders').select('id, paid_at, created_at').eq('status', 'paid').is('removed_at', null).not('tracking_number', 'is', null),
-    db.from('whatnot_orders').select('order_id, ordered_at, label_path, label_url').eq('in_show', false).is('shipped_at', null).is('removed_at', null)
+    db.from('shop_orders').select('id, paid_at, created_at, items').eq('status', 'paid').is('removed_at', null).not('tracking_number', 'is', null),
+    db.from('whatnot_orders').select('order_id, ordered_at, label_path, label_url, items, listing_ids').eq('in_show', false).is('shipped_at', null).is('removed_at', null)
       .not('status', 'in', '(failed,cancelled,canceled,refunded)'),
-    db.from('ebay_orders').select('order_id, ordered_at, ledger_entry_id, ebay_status').is('shipped_at', null).is('removed_at', null)
+    db.from('ebay_orders').select('order_id, ordered_at, ledger_entry_id, ebay_status, items').is('shipped_at', null).is('removed_at', null)
       .gt('ordered_at', since).not('ledger_entry_id', 'is', null),
   ]);
   for (const r of [shop, wn, ebay]) if (r.error) throw new Error(r.error.message);
-  const out: { kind: LabelKind; id: string; at: string }[] = [];
-  for (const o of shop.data ?? []) out.push({ kind: 'order', id: o.id, at: o.paid_at ?? o.created_at });
-  for (const o of wn.data ?? []) if (o.label_path || o.label_url) out.push({ kind: 'whatnot', id: o.order_id, at: o.ordered_at ?? '' });
+  const out: CurrentPackage[] = [];
+  const items = (v: unknown) => (Array.isArray(v) ? v : []) as Record<string, any>[];
+  for (const o of shop.data ?? []) {
+    out.push({ kind: 'order', id: o.id, at: o.paid_at ?? o.created_at, cards: { ids: items(o.items).map((it) => str(it.listing_id)).filter(Boolean) as string[], stocks: [], ebay: [] } });
+  }
+  for (const o of wn.data ?? []) {
+    if (!o.label_path && !o.label_url) continue;
+    const stocks = items(o.items).map((it) => str(it.purchased_item?.sku) ?? str(it.product_external_id)).filter(Boolean) as string[];
+    out.push({ kind: 'whatnot', id: o.order_id, at: o.ordered_at ?? '', cards: { ids: (o.listing_ids ?? []) as string[], stocks, ebay: [] } });
+  }
   const sales = (ebay.data ?? []).filter((s) => s.ebay_status !== 'CANCELED');
   if (sales.length) {
     const { data: ls, error } = await db.from('shipping_labels').select('id, entry_id, created_at')
@@ -224,36 +240,166 @@ export async function currentPackages(): Promise<{ kind: LabelKind; id: string; 
     for (const l of ls ?? []) newest.set(l.entry_id, l.id); // the newest label for a sale wins
     for (const s of sales) {
       const id = newest.get(s.ledger_entry_id);
-      if (id) out.push({ kind: 'deal', id, at: s.ordered_at });
+      if (!id) continue;
+      const its = items(s.items);
+      out.push({
+        kind: 'deal', id, at: s.ordered_at,
+        cards: { ids: [], stocks: its.map((it) => str(it.sku)).filter(Boolean) as string[], ebay: its.map((it) => str(it.legacyItemId)).filter(Boolean) as string[] },
+      });
     }
   }
   return out.sort((a, b) => a.at.localeCompare(b.at));
 }
 
+type Holder = { id: string; name: string };
+type Held = { holders: Holder[]; byPartner: Map<string, string[]> };
+
 /**
- * All current labels (see currentPackages) in one PDF, each label followed by its packing slip.
- * Saved at combined/all-<time>.pdf; returns a signed link (10 minutes) and what was left out.
+ * Who has each package's cards in hand (shop_listings.holder_id, ledger PR #106; older rows with
+ * none count as the main holder, the partner who has held the most cards). Also returns the
+ * partners, main holder first, which is the order the sections go in.
  */
-export async function allCurrentPdf(): Promise<{ ok: true; url: string; count: number; skipped: string[] } | { ok: false; error: string }> {
+async function holdersOf(list: CurrentPackage[]): Promise<{ partners: Holder[]; held: Map<CurrentPackage, Held> }> {
+  const { data: ps, error } = await db.from('partners').select('id, name');
+  if (error) throw new Error(error.message);
+  const counts = await Promise.all((ps ?? []).map((p) => db.from('shop_listings').select('id', { count: 'exact', head: true }).eq('holder_id', p.id)));
+  const partners = (ps ?? []).map((p, i) => ({ ...p, n: counts[i].count ?? 0 })).sort((a, b) => b.n - a.n).map(({ id, name }) => ({ id, name: name as string }));
+  const main = partners[0]?.id ?? null;
+  const name = new Map(partners.map((p) => [p.id, p.name]));
+
+  const ids = [...new Set(list.flatMap((p) => p.cards.ids))];
+  const stocks = [...new Set(list.flatMap((p) => p.cards.stocks))];
+  const ebay = [...new Set(list.flatMap((p) => p.cards.ebay))];
+  type L = { id: string; inventory_no: string | null; ebay_listing_id: string | null; holder_id: string | null };
+  const rows: L[] = [];
+  const cols = 'id, inventory_no, ebay_listing_id, holder_id';
+  // Short lists (only what's waiting to ship), in chunks so the URL never gets too long.
+  for (const [col, vals] of [['id', ids], ['inventory_no', stocks], ['ebay_listing_id', ebay]] as const) {
+    for (let i = 0; i < vals.length; i += 80) {
+      const { data, error: e } = await db.from('shop_listings').select(cols).in(col, vals.slice(i, i + 80));
+      if (e) throw new Error(e.message);
+      rows.push(...(data as L[]));
+    }
+  }
+  const byId = new Map(rows.map((l) => [l.id, l]));
+  const byStock = new Map(rows.filter((l) => l.inventory_no).map((l) => [l.inventory_no!.toUpperCase(), l]));
+  const byEbay = new Map(rows.filter((l) => l.ebay_listing_id).map((l) => [l.ebay_listing_id!, l]));
+
+  const held = new Map<CurrentPackage, Held>();
+  for (const p of list) {
+    const found = new Map<string, L>();
+    for (const id of p.cards.ids) { const l = byId.get(id); if (l) found.set(l.id, l); }
+    for (const s of p.cards.stocks) { const l = byStock.get(s.toUpperCase()); if (l) found.set(l.id, l); }
+    for (const e of p.cards.ebay) { const l = byEbay.get(e); if (l) found.set(l.id, l); }
+    const byPartner = new Map<string, string[]>();
+    for (const l of found.values()) {
+      const h = l.holder_id ?? main;
+      if (!h) continue;
+      byPartner.set(h, [...(byPartner.get(h) ?? []), l.inventory_no ? `#${l.inventory_no}` : 'a card']);
+    }
+    // A package whose cards couldn't be matched goes with the main holder, like the ledger does.
+    if (!byPartner.size && main) byPartner.set(main, []);
+    held.set(p, { holders: [...byPartner.keys()].map((id) => ({ id, name: name.get(id) ?? 'Someone' })), byPartner });
+  }
+  return { partners, held };
+}
+
+const possessive = (n: string) => (n.endsWith('s') ? `${n}'` : `${n}'s`);
+
+/** A 4x6 page between sections: whose labels follow and how many. */
+export async function dividerPage(out: PDFDocument, title: string, sub: string, fonts: { bold: PDFFont; reg: PDFFont }) {
+  const W = 288, H = 432;
+  const page = out.addPage([W, H]);
+  page.drawRectangle({ x: 0, y: H - 150, width: W, height: 150, color: rgb(0, 0, 0) });
+  let size = 40;
+  while (size > 14 && fonts.bold.widthOfTextAtSize(title, size) > W - 30) size -= 2;
+  page.drawText(title, { x: (W - fonts.bold.widthOfTextAtSize(title, size)) / 2, y: H - 90, size, font: fonts.bold, color: rgb(1, 1, 1) });
+  const lines = sub.split('\n');
+  lines.forEach((l, i) => {
+    let sz = 16;
+    while (sz > 8 && fonts.reg.widthOfTextAtSize(l, sz) > W - 30) sz -= 1;
+    page.drawText(l, { x: (W - fonts.reg.widthOfTextAtSize(l, sz)) / 2, y: H - 190 - i * 24, size: sz, font: fonts.reg, color: rgb(0, 0, 0) });
+  });
+}
+
+/**
+ * A solid "MIXED" band across the top of a packing slip page (over the DaBirddy header, never over
+ * the carrier label), with who has which cards, so a split package isn't shipped half-packed.
+ */
+export function stampMixed(page: PDFPage, lines: string[], fonts: { bold: PDFFont; reg: PDFFont }) {
+  const { width: W, height: H } = page.getSize();
+  const h = 30 + lines.length * 12;
+  page.drawRectangle({ x: 0, y: H - h, width: W, height: h, color: rgb(0, 0, 0) });
+  page.drawText('MIXED', { x: 12, y: H - 26, size: 22, font: fonts.bold, color: rgb(1, 1, 1) });
+  lines.forEach((l, i) => {
+    let sz = 9;
+    while (sz > 6 && fonts.reg.widthOfTextAtSize(l, sz) > W - 24) sz -= 0.5;
+    page.drawText(l, { x: 12, y: H - 40 - i * 12, size: sz, font: fonts.reg, color: rgb(1, 1, 1) });
+  });
+}
+
+/**
+ * All current labels (see currentPackages) in one PDF, each label followed by its packing slip,
+ * split by who has the cards: the main holder's packages, then each other partner's, then the
+ * mixed ones (cards at more than one partner's), each section after a divider page. A mixed
+ * package's slip says MIXED at the top and who has which card.
+ * Saved at combined/all-<time>.pdf; returns a signed link (10 minutes), the sections and what was left out.
+ */
+export async function allCurrentPdf(): Promise<
+  { ok: true; url: string; count: number; skipped: string[]; groups: { name: string; count: number }[] } | { ok: false; error: string }
+> {
   const list = await currentPackages();
   if (!list.length) return { ok: false, error: 'No labels waiting to ship right now.' };
-  const out = await PDFDocument.create();
-  const skipped: string[] = [];
-  let count = 0;
+  const { partners, held } = await holdersOf(list);
+
+  type Section = { key: string; title: string; name: string; items: CurrentPackage[] };
+  const sections: Section[] = partners.map((p) => ({ key: p.id, title: `${possessive(p.name).toUpperCase()} LABELS`, name: possessive(p.name), items: [] }));
+  const mixed: Section = { key: 'mixed', title: 'MIXED', name: 'mixed', items: [] };
   for (const p of list) {
-    try {
-      const r = await packagePdf(p.kind, p.id);
-      if (!r.ok) {
-        skipped.push(r.error);
-        continue;
+    const h = held.get(p)!;
+    if (h.holders.length > 1) mixed.items.push(p);
+    else (sections.find((s) => s.key === h.holders[0]?.id) ?? sections[0] ?? mixed).items.push(p);
+  }
+  const used = [...sections, mixed].filter((s) => s.items.length);
+
+  const out = await PDFDocument.create();
+  const fonts = { bold: await out.embedFont(StandardFonts.HelveticaBold), reg: await out.embedFont(StandardFonts.Helvetica) };
+  const skipped: string[] = [];
+  const groups: { name: string; count: number }[] = [];
+  let count = 0;
+  for (const s of used) {
+    // Build the section first so the divider can say how many made it in.
+    const pkgs: { bytes: Uint8Array; labelPages: number; p: CurrentPackage }[] = [];
+    for (const p of s.items) {
+      try {
+        const r = await packagePdf(p.kind, p.id);
+        if (!r.ok) skipped.push(r.error);
+        else pkgs.push({ bytes: r.bytes, labelPages: r.labelPages, p });
+      } catch (err) {
+        console.error('all labels', p.kind, p.id, err);
+        skipped.push((err as Error).message.slice(0, 120));
       }
-      const src = await PDFDocument.load(r.bytes);
-      for (const page of await out.copyPages(src, src.getPageIndices())) out.addPage(page);
-      count++;
-    } catch (err) {
-      console.error('all labels', p.kind, p.id, err);
-      skipped.push((err as Error).message.slice(0, 120));
     }
+    if (!pkgs.length) continue;
+    const n = pkgs.length;
+    const sub = s === mixed
+      ? `${n} package${n === 1 ? '' : 's'} with cards at\n${partners.map((p) => possessive(p.name)).join(' and ')}.\nGather the cards before packing.`
+      : `${n} package${n === 1 ? '' : 's'}`;
+    if (used.length > 1) await dividerPage(out, s.title, sub, fonts);
+    for (const { bytes, labelPages, p } of pkgs) {
+      const src = await PDFDocument.load(bytes);
+      const pages = await out.copyPages(src, src.getPageIndices());
+      pages.forEach((page, i) => {
+        out.addPage(page);
+        // The slip's first page; if there's somehow no slip, the last page.
+        if (s === mixed && i === Math.min(labelPages, pages.length - 1)) {
+          const h = held.get(p)!;
+          stampMixed(page, h.holders.map((x) => `${x.name} has ${(h.byPartner.get(x.id) ?? []).join(', ') || 'some'}`), fonts);
+        }
+      });
+    }
+    count += n;
+    groups.push({ name: s.name, count: n });
   }
   if (!count) return { ok: false, error: `Couldn't load any of the labels (${skipped[0] ?? 'unknown error'}).` };
   out.setTitle(`${count} shipping label${count === 1 ? '' : 's'}`);
@@ -262,5 +408,5 @@ export async function allCurrentPdf(): Promise<{ ok: true; url: string; count: n
   if (error) return { ok: false, error: `save PDF: ${error.message}` };
   const { data: s } = await db.storage.from('shop-labels').createSignedUrl(path, 600);
   if (!s?.signedUrl) return { ok: false, error: 'Could not sign the PDF link' };
-  return { ok: true, url: s.signedUrl, count, skipped };
+  return { ok: true, url: s.signedUrl, count, skipped, groups };
 }
