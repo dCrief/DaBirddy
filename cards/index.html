@@ -562,6 +562,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="selects">
         <div class="select" id="setWrap" hidden><select id="set" aria-label="Set"></select></div>
         <div class="select"><select id="sort" aria-label="Sort">
+        <option value="top">Popular</option>
         <option value="new">Newest</option>
         <option value="low">Price: low to high</option>
         <option value="high">Price: high to low</option>
@@ -1577,7 +1578,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   var KIND = { single: 'Single', graded: 'Graded card', bundle: 'Bundle', sealed: 'Sealed product', other: 'Collectible' };
   var NEW_DAYS = 7;
   var cards = [];
-  var state = { q: '', cat: 'all', set: 'all', sort: 'new', sale: false, saved: false };
+  var state = { q: '', cat: 'all', set: 'all', sort: 'top', sale: false, saved: false };
   var DB = window.DaBirddy || { track: function () {}, post: function () { return Promise.reject(); }, reviews: function () { return Promise.resolve(null); }, stars: function () { return ''; } };
   var SALE = null, saleTimer = null;
   var open = null;   // card in the sheet
@@ -1609,14 +1610,14 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     state.q = p.get('q') || '';
     state.cat = p.get('cat') || 'all';
     state.set = p.get('set') || 'all';
-    state.sort = p.get('sort') || 'new';
+    state.sort = p.get('sort') || 'top';
   }
   function writeUrl() {
     var p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
     if (state.cat !== 'all') p.set('cat', state.cat);
     if (state.set !== 'all') p.set('set', state.set);
-    if (state.sort !== 'new') p.set('sort', state.sort);
+    if (state.sort !== 'top') p.set('sort', state.sort);
     var qs = p.toString();
     history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
   }
@@ -1712,6 +1713,20 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
   }
   // "Fire Red & Leaf Green" and "FireRed & LeafGreen" are one set in the Set menu.
   function setKey(s) { return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ''); }
+  // Popular: the POPULAR_MAX most-viewed cards (at least POPULAR_MIN viewers) lead, most views first.
+  var POPULAR_MAX = 48, POPULAR_MIN = 2, popRanks = null, popFor = null;
+  function popRank(c) {
+    if (popFor !== cards) {
+      popRanks = {}; popFor = cards;
+      cards.filter(function (x) { return (x.views || 0) >= POPULAR_MIN; })
+        .sort(function (x, y) { return y.views - x.views || newest(x, y); })
+        .slice(0, POPULAR_MAX)
+        .forEach(function (x, i) { popRanks[x.id] = i + 1; });
+    }
+    return popRanks[c.id] || POPULAR_MAX + 1;
+  }
+  // sortAt: a fresh batch David listed is scattered through Newest (shop-products mixFreshBatch).
+  function newest(a, b) { return String(b.sortAt || b.listedAt).localeCompare(String(a.sortAt || a.listedAt)); }
   function filtered() {
     var hits = state.q.trim() ? matches(state.q) : null;
     var rank = {};
@@ -1724,19 +1739,21 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       return !hits || !!rank[c.id];
     });
     // Searching: best match first, unless another order was picked.
-    if (hits && state.sort === 'new') return list.sort(function (a, b) { return rank[a.id] - rank[b.id]; });
+    if (hits && state.sort === 'top') return list.sort(function (a, b) { return rank[a.id] - rank[b.id]; });
     var by = {
-      // sortAt: a fresh batch David listed is scattered through Newest (shop-products mixFreshBatch).
-      new: function (a, b) { return String(b.sortAt || b.listedAt).localeCompare(String(a.sortAt || a.listedAt)); },
+      // Popular (the default): the most-viewed cards first (card.views, unique visitors in the last
+      // 30 days, from shop-products), then everything else in Newest order.
+      top: function (a, b) { return popRank(a) - popRank(b) || newest(a, b); },
+      new: newest,
       low: function (a, b) { return a.price - b.price; },
       high: function (a, b) { return b.price - a.price; },
       name: function (a, b) { return a.title.localeCompare(b.title); }
     }[state.sort] || function () { return 0; };
     list.sort(by);
-    return state.sort === 'new' ? spreadCopies(list) : list;
+    return state.sort === 'new' || state.sort === 'top' ? spreadCopies(list) : list;
   }
 
-  // Newest (the default view): no two copies of the same card side by side. A card that would
+  // Popular (the default view) and Newest: no two copies of the same card side by side. A card that would
   // sit next to its twin is pushed back one spot: the nearest later different card moves in front of it.
   function copyKey(c) {
     return [c.title, c.set, c.number, c.variant].map(function (v) { return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }).join('|');

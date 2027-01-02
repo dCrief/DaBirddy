@@ -37,7 +37,39 @@ type ShopCard = {
   listedAt: string | null;
   /** Where the card sits in the Newest order when that isn't listedAt (see mixFreshBatch). */
   sortAt?: string | null;
+  /** Unique visitors who opened the card in the last VIEW_DAYS (the Popular order); left out when 0. */
+  views?: number;
 };
+
+const VIEW_DAYS = 30;
+const VIEWS_CACHE_MS = 10 * 60 * 1000;
+let views: { at: number; counts: Map<string, number> } | null = null;
+
+/** Unique visitors per listing from shop_events 'card' (card opened) in the last VIEW_DAYS. */
+async function loadViews(): Promise<Map<string, number>> {
+  if (views && Date.now() - views.at < VIEWS_CACHE_MS) return views.counts;
+  const since = new Date(Date.now() - VIEW_DAYS * 864e5).toISOString();
+  // Paged: the API returns at most 1000 rows per request.
+  const data: { listing_id: string; vid: string }[] = [];
+  for (let from = 0; from < 50000; from += 1000) {
+    const { data: page, error } = await db.from('shop_events').select('listing_id, vid')
+      .eq('type', 'card').gt('at', since).not('listing_id', 'is', null)
+      .order('id').range(from, from + 999);
+    if (error) throw error;
+    data.push(...(page ?? []));
+    if (!page || page.length < 1000) break;
+  }
+  const seen = new Set<string>();
+  const counts = new Map<string, number>();
+  for (const e of data) {
+    const k = e.listing_id + ' ' + e.vid;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    counts.set(e.listing_id, (counts.get(e.listing_id) ?? 0) + 1);
+  }
+  views = { at: Date.now(), counts };
+  return counts;
+}
 
 /**
  * David lists big runs of the same sets (Base Set, Jungle, Fossil...) in one go, and he doesn't
@@ -110,6 +142,7 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
     for (const h of holds ?? []) held.set(h.listing_id, (held.get(h.listing_id) ?? 0) + h.qty);
   }
 
+  const viewCounts = await loadViews().catch((e) => { console.error('views', e); return views?.counts ?? new Map<string, number>(); });
   const mixed = await mixFreshBatch(data ?? []).catch((e) => { console.error('mix', e); return new Map<string, string>(); });
 
   const url = (name: string) => db.storage.from('shop-photos').getPublicUrl(name).data.publicUrl;
@@ -133,6 +166,7 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
       photos: (l.photos as string[]).map((p) => ({ grid: url(p.replace(/\.jpg$/, '_m.jpg')), full: url(p) })),
       listedAt: l.published_at,
       ...(mixed.has(l.id) ? { sortAt: mixed.get(l.id) } : {}),
+      ...(viewCounts.get(l.id) ? { views: viewCounts.get(l.id) } : {}),
     })),
   };
 }
