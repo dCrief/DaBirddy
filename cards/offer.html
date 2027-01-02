@@ -120,10 +120,13 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     wirePay(o);
   }
 
-  // An offer on a whole cart: every card is listed, and it can only be paid while all of them are for sale.
+  // An offer on a whole cart: every card is listed. If some sold meanwhile, the rest can still be paid
+  // at the same percent of their listed price (pay_now, what checkout charges).
   function renderCart(o) {
     var n = o.cards.reduce(function (k, c) { return k + c.qty; }, 0);
-    var sold = !o.available && o.status !== 'paid';
+    var sold = o.left_count === 0 && o.status !== 'paid';
+    var some = !sold && !o.available && o.status !== 'paid';
+    var payNow = some && o.pay_now ? o.pay_now : o.pay;
     var pill, lead, actions = '';
     var whole = n + ' cards';
     if (o.status === 'pending') { pill = '<span class="pill wait">Waiting for a reply</span>'; lead = 'You offered <b>' + money(o.offer) + '</b> for all ' + whole + '. We’ll reply by email, usually within a day.'; }
@@ -134,10 +137,13 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     else if (o.status === 'paid') { pill = '<span class="pill good">Paid</span>'; lead = 'Thanks! Your order is in. Check your email for the Stripe receipt.'; }
     else { pill = '<span class="pill">Closed</span>'; lead = 'This offer is closed.'; }
     if (sold && o.status !== 'declined' && o.status !== 'expired') {
-      pill = '<span class="pill bad">A card sold</span>';
-      lead = 'Sorry, ' + (o.cards.filter(function (c) { return !c.available; }).length === 1 ? 'a card' : 'some cards') + ' in this offer sold, so it can’t be checked out. The offer only works while every card is still available. You can make a new offer on the cards that are left.';
+      pill = '<span class="pill bad">Sold</span>';
+      lead = 'Sorry, every card in this offer has sold.';
+    } else if (some && (o.status === 'accepted' || o.status === 'countered')) {
+      var gone = o.cards.filter(function (c) { return !c.available; }).length;
+      lead += ' <b>' + (gone === 1 ? 'One card' : gone + ' cards') + ' sold since your offer</b>, so you’ll pay <b>' + money(payNow) + '</b> for the ' + o.left_count + ' that are left: the same ' + Math.round(o.pay / o.list * 100) + '% of the listed price.';
     }
-    if (!sold && o.pay && (o.status === 'accepted' || o.status === 'countered')) actions = '<button class="btn primary" id="payBtn">Pay ' + money(o.pay) + ' + shipping</button>';
+    if (!sold && payNow && (o.status === 'accepted' || o.status === 'countered')) actions = '<button class="btn primary" id="payBtn">Pay ' + money(payNow) + ' + shipping</button>';
     actions += '<a class="btn" href="./">Shop more cards</a>';
 
     $('main').innerHTML = '<h1>Your cart offer</h1>' + pill +
@@ -147,13 +153,15 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
           '<span class="p">' + money(c.price * c.qty) + '</span></a>';
       }).join('') + '</div>' +
       '<div class="box"><div class="row"><span>Listed price</span><b>' + money(o.list) + '</b></div><div class="row"><span>Your offer</span><b>' + money(o.offer) + '</b></div>' +
-      (o.counter && o.status === 'countered' ? '<div class="row total"><span>Our counter</span><span>' + money(o.counter) + '</span></div>' : '') + '</div>' +
+      (o.counter && o.status === 'countered' ? '<div class="row total"><span>Our counter</span><span>' + money(o.counter) + '</span></div>' : '') +
+      (some && payNow && (o.status === 'accepted' || o.status === 'countered') ? '<div class="row"><span>Cards left (listed ' + money(o.list_now) + ')</span><b>' + o.left_count + '</b></div><div class="row total"><span>You pay now</span><span>' + money(payNow) + '</span></div>' : '') + '</div>' +
       '<p class="lead">' + lead + '</p><p class="err" id="err"></p><div class="actions">' + actions + '</div>' +
-      '<p class="muted" style="margin-top:16px">The offer covers all ' + whole + ' together, so it can only be paid while every card is still for sale. Bookmark this page to check on your offer. Questions? <a href="https://ig.me/m/dabirddygaming" target="_blank" rel="noopener">Message us</a>.</p>';
-    wirePay(o);
+      '<p class="muted" style="margin-top:16px">The offer covers all ' + whole + ' together. If any sell before you pay, you pay for the rest at the same discount. Bookmark this page to check on your offer. Questions? <a href="https://ig.me/m/dabirddygaming" target="_blank" rel="noopener">Message us</a>.</p>';
+    wirePay(o, payNow);
   }
 
-  function wirePay(o) {
+  function wirePay(o, amount) {
+    amount = amount || o.pay;
     var pay = $('payBtn');
     if (pay) pay.addEventListener('click', function () {
       pay.disabled = true; pay.textContent = 'Starting checkout…';
@@ -163,9 +171,9 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
         .then(function (x) {
           if (x.ok && x.d.url) { try { localStorage.setItem('dabirddy_cards_last_order', x.d.order); } catch (e) {} location.href = x.d.url; return; }
           $('err').textContent = x.d.error || 'Checkout didn’t start. Please try again.';
-          pay.disabled = false; pay.textContent = 'Pay ' + money(o.pay) + ' + shipping';
+          pay.disabled = false; pay.textContent = 'Pay ' + money(amount) + ' + shipping';
         })
-        .catch(function () { $('err').textContent = 'Checkout didn’t start. Check your connection and try again.'; pay.disabled = false; pay.textContent = 'Pay ' + money(o.pay) + ' + shipping'; });
+        .catch(function () { $('err').textContent = 'Checkout didn’t start. Check your connection and try again.'; pay.disabled = false; pay.textContent = 'Pay ' + money(amount) + ' + shipping'; });
     });
   }
 })();
