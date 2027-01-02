@@ -1727,7 +1727,8 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
     // Searching: best match first, unless another order was picked.
     if (hits && state.sort === 'new') return list.sort(function (a, b) { return rank[a.id] - rank[b.id]; });
     var by = {
-      new: function (a, b) { return String(b.listedAt).localeCompare(String(a.listedAt)); },
+      // sortAt: a fresh batch David listed is scattered through Newest (shop-products mixFreshBatch).
+      new: function (a, b) { return String(b.sortAt || b.listedAt).localeCompare(String(a.sortAt || a.listedAt)); },
       low: function (a, b) { return a.price - b.price; },
       high: function (a, b) { return b.price - a.price; },
       name: function (a, b) { return a.title.localeCompare(b.title); }

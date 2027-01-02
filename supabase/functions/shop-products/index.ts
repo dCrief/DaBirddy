@@ -8,7 +8,8 @@
  *
  * Deploy with --no-verify-jwt (the shop pages are anonymous). Reads listings
  * with the service role, which edge functions get automatically; only the
- * fields below ever leave this function (never cost or who listed it).
+ * fields below ever leave this function (never cost or who listed it;
+ * created_by is read only to mix David's fresh batch into Newest).
  */
 
 import { corsHeaders, json, loadCatalog, type ShopProduct } from '../_shared/shop.ts';
@@ -34,7 +35,41 @@ type ShopCard = {
   description: string | null;
   photos: { grid: string; full: string }[];
   listedAt: string | null;
+  /** Where the card sits in the Newest order when that isn't listedAt (see mixFreshBatch). */
+  sortAt?: string | null;
 };
+
+/**
+ * David lists big runs of the same sets (Base Set, Jungle, Fossil...) in one go, and he doesn't
+ * want a wall of them at the top of Newest. Cards he published in the last MIX_HOURS get a
+ * sortAt borrowed from a pseudo-random older card, so Newest scatters them through the whole
+ * list. The spot comes from a hash of the card id: it stays put between page loads instead of
+ * jumping around. listedAt (the New badge, everything else) keeps the real date. Once a card is
+ * older than MIX_HOURS it goes back to its real place.
+ */
+const MIX_HOURS = 24;
+const MIX_LISTER = 'David'; // partners.name
+
+function hash01(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0) / 4294967296;
+}
+
+async function mixFreshBatch(rows: { id: string; created_by: string | null; published_at: string | null }[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  const { data: who } = await db.from('partners').select('id').eq('name', MIX_LISTER);
+  const lister = new Set((who ?? []).map((p) => p.id));
+  if (!lister.size) return out;
+  const cutoff = Date.now() - MIX_HOURS * 3600e3;
+  const isFresh = (r: { created_by: string | null; published_at: string | null }) =>
+    !!r.created_by && lister.has(r.created_by) && !!r.published_at && new Date(r.published_at).getTime() > cutoff;
+  const fresh = rows.filter(isFresh);
+  const rest = rows.filter((r) => r.published_at && !isFresh(r));  // newest first, like rows
+  if (!fresh.length || !rest.length) return out;
+  for (const r of fresh) out.set(r.id, rest[Math.floor(hash01(r.id) * rest.length)].published_at!);
+  return out;
+}
 
 let merch: { at: number; products: ShopProduct[] } | null = null;
 type Shipping = { envelope: number; package: number; envelopeUnder: number; offers: boolean; offerMinPercent: number; maxCards: number };
@@ -51,7 +86,7 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
 
   const { data, error } = await db
     .from('shop_listings')
-    .select('id, inventory_no, title, set_name, card_number, variant, category, shipping, price, quantity, description, photos, published_at')
+    .select('id, inventory_no, title, set_name, card_number, variant, category, shipping, price, quantity, description, photos, published_at, created_by')
     .eq('status', 'live')
     .gt('quantity', 0)
     .order('published_at', { ascending: false })
@@ -71,6 +106,8 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
     if (he) throw he;
     for (const h of holds ?? []) held.set(h.listing_id, (held.get(h.listing_id) ?? 0) + h.qty);
   }
+
+  const mixed = await mixFreshBatch(data ?? []).catch((e) => { console.error('mix', e); return new Map<string, string>(); });
 
   const url = (name: string) => db.storage.from('shop-photos').getPublicUrl(name).data.publicUrl;
   return {
@@ -92,6 +129,7 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
       description: l.description,
       photos: (l.photos as string[]).map((p) => ({ grid: url(p.replace(/\.jpg$/, '_m.jpg')), full: url(p) })),
       listedAt: l.published_at,
+      ...(mixed.has(l.id) ? { sortAt: mixed.get(l.id) } : {}),
     })),
   };
 }
