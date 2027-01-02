@@ -64,7 +64,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/daa97234-8844-4408-abae-04591b4e40e4.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:59:51.914655+00:00"
+    "listedAt": "2027-01-02T00:59:51.914655+00:00",
+    "sortAt": "2026-12-30T03:20:16.288144+00:00"
    }
   },
   "00171dd9-6a40-4bc5-9c5e-cf1ffab46de6": {
@@ -240,7 +241,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/844c9cb9-3dd5-48a5-8565-de1ca4ed819a.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:29:31.392314+00:00"
+    "listedAt": "2027-01-02T01:29:31.392314+00:00",
+    "sortAt": "2026-12-30T00:25:19.253476+00:00"
    }
   },
   "006a5594-15ba-4afe-a8ac-94e8355708cf": {
@@ -1286,7 +1288,8 @@
      }
     ],
     "listedAt": "2026-12-12T03:06:43.037683+00:00"
-   }
+   },
+   "missingSince": "2027-01-02T02:55:41.148Z"
   },
   "05cd57c5-d155-4c94-a17e-c5a832853cca": {
    "firstSeen": "2026-12-18",
@@ -1397,7 +1400,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ef558f96-1148-4b81-b1bf-07f96750feba.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:12:08.735054+00:00"
+    "listedAt": "2027-01-02T01:12:08.735054+00:00",
+    "sortAt": "2026-12-05T00:15:41.948055+00:00"
    }
   },
   "0650a774-a6cb-4d90-8056-0208ad2e06b9": {
@@ -1459,7 +1463,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/003f4560-bf07-4687-9765-09646877b800.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:17:43.02813+00:00"
+    "listedAt": "2027-01-01T03:17:43.02813+00:00",
+    "sortAt": "2026-12-28T00:25:57.807533+00:00"
    }
   },
   "0689fd88-267b-4d9e-8a07-6e51dee983c4": {
@@ -1525,7 +1530,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1f70b504-1e4e-4089-aa40-4bb82bed4cef.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:35:08.972094+00:00"
+    "listedAt": "2027-01-01T15:35:08.972094+00:00",
+    "sortAt": "2026-12-31T07:11:26.300234+00:00"
    }
   },
   "06abf044-da56-4610-b5ef-c282b3e4f569": {
@@ -1806,7 +1812,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/69644bde-b611-4ce5-ae0f-373443c05e4b.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:35:43.297262+00:00"
+    "listedAt": "2027-01-02T00:35:43.297262+00:00",
+    "sortAt": "2026-12-28T01:31:28.388437+00:00"
    }
   },
   "08c38d48-8825-46cb-bd7c-f4e8112178ec": {
@@ -1864,7 +1871,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d6d1eaef-2dc4-4cec-b708-61db12f58840.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:04:39.746736+00:00"
+    "listedAt": "2027-01-01T16:04:39.746736+00:00",
+    "sortAt": "2026-11-25T02:09:18.125203+00:00"
    }
   },
   "08c507fa-ddd2-44b9-bf65-a6f71391e8de": {
@@ -1977,7 +1985,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c2436fe1-4814-4a90-879e-249d884aed3a.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:13:08.377686+00:00"
+    "listedAt": "2027-01-02T01:13:08.377686+00:00",
+    "sortAt": "2026-12-31T08:48:25.163475+00:00"
    }
   },
   "09466d61-d771-4d3a-987d-cfa8c7d10c88": {
@@ -2287,7 +2296,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0c47c349-72a3-4736-a0c8-d93129d4ea0c.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:39:27.505037+00:00"
+    "listedAt": "2027-01-01T15:39:27.505037+00:00",
+    "sortAt": "2026-12-31T06:26:26.797048+00:00"
    }
   },
   "0a6423c9-a8cf-4767-9740-85d9fb7db5f9": {
@@ -3130,7 +3140,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b7d0ef84-0a6c-4fe9-a287-40d2d875916b.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:52:44.286076+00:00"
+    "listedAt": "2027-01-01T18:52:44.286076+00:00",
+    "sortAt": "2026-12-16T06:24:01.172893+00:00"
    }
   },
   "0e12bf79-8697-44e7-9ad2-911b566116e9": {
@@ -3196,7 +3207,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f88ec02-7b10-4724-961c-48e150de5517.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:47:08.036811+00:00"
+    "listedAt": "2027-01-02T00:47:08.036811+00:00",
+    "sortAt": "2026-12-16T06:32:39.431719+00:00"
    }
   },
   "0e3900c6-d3ad-4a1b-962d-cc8479510de4": {
@@ -3931,7 +3943,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b9265932-51f3-414c-a40c-779e72961fad.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:50:48.233212+00:00"
+    "listedAt": "2027-01-02T00:50:48.233212+00:00",
+    "sortAt": "2026-12-30T00:45:25.155485+00:00"
    }
   },
   "1107cbb0-dc4d-47a9-8389-2c5765fb38bc": {
@@ -4942,7 +4955,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d07577a0-6b74-4cee-8666-89d21c682bca.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:36:36.999345+00:00"
+    "listedAt": "2027-01-01T16:36:36.999345+00:00",
+    "sortAt": "2026-12-16T06:32:39.431719+00:00"
    }
   },
   "16052c9f-59ca-4dfe-943c-e17a0eb18937": {
@@ -5199,7 +5213,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a4a7da37-e865-4f9b-a74f-6efad78496f6.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:28:43.425798+00:00"
+    "listedAt": "2027-01-02T01:28:43.425798+00:00",
+    "sortAt": "2026-12-12T04:05:28.755587+00:00"
    }
   },
   "16c5e956-88df-4e29-9185-c5df5d730750": {
@@ -5378,7 +5393,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0c577dee-2b3f-49d2-97c7-3dde83cd8f30.jpg"
      }
     ],
-    "listedAt": "2027-01-01T13:47:40.356445+00:00"
+    "listedAt": "2027-01-01T13:47:40.356445+00:00",
+    "sortAt": "2026-12-30T00:36:55.624303+00:00"
    }
   },
   "18055f0b-0029-4660-80e8-c3a3f41b92e2": {
@@ -5436,7 +5452,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7dba9d27-b430-41e5-ba6e-b73d85167d41.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:33:20.3568+00:00"
+    "listedAt": "2027-01-02T01:33:20.3568+00:00",
+    "sortAt": "2026-12-28T01:21:32.321654+00:00"
    }
   },
   "180722c6-04ff-4c0a-83eb-8ac8f259859d": {
@@ -5494,7 +5511,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/069099cc-3b56-4937-b328-ec665abfd1c1.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:51:53.327596+00:00"
+    "listedAt": "2027-01-01T18:51:53.327596+00:00",
+    "sortAt": "2026-12-16T06:00:43.719297+00:00"
    }
   },
   "18475959-8c60-4b26-a420-41316c2752ff": {
@@ -6344,7 +6362,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/44cf9ef9-7274-4df9-9f8d-f1fd96cf5d19.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:26:10.153939+00:00"
+    "listedAt": "2027-01-02T01:26:10.153939+00:00",
+    "sortAt": "2026-12-15T01:15:43.669995+00:00"
    }
   },
   "1a8a31c5-ded6-471a-84ef-88bdc50b19ef": {
@@ -6767,7 +6786,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9300f200-f986-4d85-8a4f-1ac99bde33a6.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:18:07.903509+00:00"
+    "listedAt": "2027-01-02T01:18:07.903509+00:00",
+    "sortAt": "2026-11-01T13:49:17.365495+00:00"
    }
   },
   "1c8a747e-9a75-4b09-9e15-c16ddeb71610": {
@@ -7262,7 +7282,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/11ef8fc5-e8c7-4cf3-8f55-a5a901690350.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:58:14.529323+00:00"
+    "listedAt": "2027-01-01T18:58:14.529323+00:00",
+    "sortAt": "2026-12-16T06:00:43.719297+00:00"
    }
   },
   "1e6e8d04-2a99-4c39-bb94-8effc0a8e205": {
@@ -7465,7 +7486,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4dd4c479-b091-41d6-88f0-e4ebfee2449b.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:53:21.037243+00:00"
+    "listedAt": "2027-01-02T00:53:21.037243+00:00",
+    "sortAt": "2027-01-02T00:13:59.266767+00:00"
    }
   },
   "1f58d240-9506-4654-8794-327957accb86": {
@@ -7669,7 +7691,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/20e82b99-d63c-458d-9d8c-1361aab6e538.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:31:57.394831+00:00"
+    "listedAt": "2027-01-02T01:31:57.394831+00:00",
+    "sortAt": "2026-12-21T06:04:16.033998+00:00"
    }
   },
   "203d48bf-d78c-4d59-9be6-c97f7cd53a44": {
@@ -7773,7 +7796,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/46ab563f-1cce-494c-a70d-f40e6f567eb4.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:36:49.186254+00:00"
+    "listedAt": "2027-01-01T15:36:49.186254+00:00",
+    "sortAt": "2026-12-03T03:23:29.579172+00:00"
    }
   },
   "20c6809f-e89e-4f68-b517-1fca75dd0449": {
@@ -8254,7 +8278,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/70b25dd3-d586-41cd-91a8-9206c0ce029e.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:40:27.011972+00:00"
+    "listedAt": "2027-01-02T00:40:27.011972+00:00",
+    "sortAt": "2026-12-31T20:43:50.633459+00:00"
    }
   },
   "22f56792-f529-4be3-9eb5-f4fd4f34c2f2": {
@@ -8316,7 +8341,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d46e414f-9c54-42a5-ba77-e0f6eeddbc8e.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:29:17.799197+00:00"
+    "listedAt": "2027-01-01T03:29:17.799197+00:00",
+    "sortAt": "2026-12-30T00:34:34.894567+00:00"
    }
   },
   "2342484e-f436-4f7b-bf9a-68ea97038545": {
@@ -8526,7 +8552,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ecc3d72f-db2a-4974-8762-52449f137704.jpg"
      }
     ],
-    "listedAt": "2027-01-01T19:02:42.546514+00:00"
+    "listedAt": "2027-01-01T19:02:42.546514+00:00",
+    "sortAt": "2026-11-01T16:31:31.338321+00:00"
    }
   },
   "2382880f-70fa-4777-b574-3ec5f3f2d872": {
@@ -10157,7 +10184,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2491838c-e838-46c1-b9f4-94653873dcf1.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:56:15.684296+00:00"
+    "listedAt": "2027-01-02T00:56:15.684296+00:00",
+    "sortAt": "2026-12-30T03:18:20.49287+00:00"
    }
   },
   "287b0dce-2d35-4714-8624-8f6742ca76ab": {
@@ -11354,7 +11382,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2adbc8f9-2d0a-4056-8f92-0dc346b7e149.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:41:01.605968+00:00"
+    "listedAt": "2027-01-01T16:41:01.605968+00:00",
+    "sortAt": "2026-12-04T16:46:42.060363+00:00"
    }
   },
   "2c7bd6a2-f0f9-400e-9e96-8259e90d4ffc": {
@@ -11494,7 +11523,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/abde155d-80d9-4f9f-b31a-16bc7c17dda0.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:18:38.107965+00:00"
+    "listedAt": "2027-01-01T16:18:38.107965+00:00",
+    "sortAt": "2026-12-12T01:58:53.983087+00:00"
    }
   },
   "2cff7dc3-7c82-47ad-95c4-644cf433df73": {
@@ -12364,7 +12394,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9ed6fb25-9c6c-457c-abb7-29ffc153f8a2.jpg"
      }
     ],
-    "listedAt": "2027-01-01T13:50:25.644703+00:00"
+    "listedAt": "2027-01-01T13:50:25.644703+00:00",
+    "sortAt": "2027-01-01T01:55:50.969044+00:00"
    }
   },
   "30549c44-fd3c-4b13-bcb5-723fadc6d56f": {
@@ -12516,7 +12547,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3163333e-6d2a-4a0d-9bdb-a1b75c885338.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:54:40.077362+00:00"
+    "listedAt": "2027-01-01T18:54:40.077362+00:00",
+    "sortAt": "2026-12-31T07:38:30.067222+00:00"
    }
   },
   "31d27341-3e8f-47bd-9584-628032dde0c9": {
@@ -12841,7 +12873,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2e2a5e40-43dd-4c0c-a2cc-06704698bc1b.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:13:00.683568+00:00"
+    "listedAt": "2027-01-01T14:13:00.683568+00:00",
+    "sortAt": "2026-12-31T09:12:24.159476+00:00"
    }
   },
   "335c5267-c415-488f-9f8f-5449906ea99c": {
@@ -13952,7 +13985,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cd31d050-33c5-4853-abc5-f19d88c4062d.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:16:28.305264+00:00"
+    "listedAt": "2027-01-01T03:16:28.305264+00:00",
+    "sortAt": "2026-12-12T02:06:31.151308+00:00"
    }
   },
   "380e1139-f224-4f83-b7d8-4fee85ffc1d7": {
@@ -14060,7 +14094,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/20c529e3-0f8b-4a39-95df-4fa61497d304.jpg"
      }
     ],
-    "listedAt": "2027-01-01T19:00:41.860697+00:00"
+    "listedAt": "2027-01-01T19:00:41.860697+00:00",
+    "sortAt": "2026-11-29T04:13:30.747294+00:00"
    }
   },
   "38db8c07-0512-43c1-9cdf-401f35e3e5d0": {
@@ -14118,7 +14153,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/84044e6b-a8ae-422f-ae31-b21b88aff993.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:27:01.014397+00:00"
+    "listedAt": "2027-01-01T16:27:01.014397+00:00",
+    "sortAt": "2026-12-28T00:20:11.190696+00:00"
    }
   },
   "39804fc0-4901-49e8-8f1d-0318c5e55a68": {
@@ -14531,7 +14567,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bd010852-7fd2-47c9-ab1e-d1fdc47adf51.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:46:35.025075+00:00"
+    "listedAt": "2027-01-01T16:46:35.025075+00:00",
+    "sortAt": "2027-01-01T02:03:01.792153+00:00"
    }
   },
   "3b4a0ce5-fbe5-4427-9f9b-63e83bb46149": {
@@ -14880,7 +14917,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5eb875b8-0c84-4906-aeb8-3741b76b306e.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:14:14.346749+00:00"
+    "listedAt": "2027-01-02T01:14:14.346749+00:00",
+    "sortAt": "2026-12-30T01:15:44.928626+00:00"
    }
   },
   "3d1ba8c0-834d-426d-855d-671c99da52de": {
@@ -15058,7 +15096,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/af56443d-1dcb-4b72-bd4a-0046b48c0950.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:33:04.633082+00:00"
+    "listedAt": "2027-01-01T15:33:04.633082+00:00",
+    "sortAt": "2026-12-30T16:34:33.983304+00:00"
    }
   },
   "3db2abf1-a72d-4127-9f66-2e1c9f133fda": {
@@ -15245,7 +15284,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/42cc95f7-9165-4be1-b699-0c5b8f238f7b.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:55:52.206856+00:00"
+    "listedAt": "2027-01-01T15:55:52.206856+00:00",
+    "sortAt": "2026-12-30T15:17:02.556784+00:00"
    }
   },
   "3e037d10-3119-446b-b4d0-d04da6ed37fa": {
@@ -15940,7 +15980,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c2b681f4-0961-4080-be99-f100c5588cb1.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:32:01.821351+00:00"
+    "listedAt": "2027-01-02T00:32:01.821351+00:00",
+    "sortAt": "2026-12-31T06:56:41.311073+00:00"
    }
   },
   "40fa0bc8-3446-4342-a79c-9ea5955e2904": {
@@ -16056,7 +16097,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d74a4c78-1e62-4c6a-825a-04712a09cb71.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:44:45.962297+00:00"
+    "listedAt": "2027-01-01T16:44:45.962297+00:00",
+    "sortAt": "2026-12-30T03:43:53.721444+00:00"
    }
   },
   "414aecaa-94a9-4fdd-9d16-4c8f5ada7912": {
@@ -16102,7 +16144,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/83db5f86-3ed3-431b-989c-45c23af47a4d.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:43:42.464752+00:00"
+    "listedAt": "2027-01-01T15:43:42.464752+00:00",
+    "sortAt": "2026-12-28T00:47:57.217038+00:00"
    }
   },
   "41c1b257-66b0-43e2-be0a-0ca09178b5a7": {
@@ -16302,7 +16345,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/62af7f3b-dc4e-4e14-ba25-a8ac4bc2fb50.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:53:37.698732+00:00"
+    "listedAt": "2027-01-01T18:53:37.698732+00:00",
+    "sortAt": "2026-12-04T22:40:55.2978+00:00"
    }
   },
   "42e19f7e-abda-4479-84ec-19935d4ba810": {
@@ -16723,7 +16767,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d0174479-318c-4e6d-8800-4ed1aae70c23.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:16:48.597764+00:00"
+    "listedAt": "2027-01-01T14:16:48.597764+00:00",
+    "sortAt": "2026-12-04T02:04:16.323576+00:00"
    }
   },
   "4484f95b-4984-4966-9cad-857026a2feaf": {
@@ -16903,7 +16948,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/47dbfa12-7a15-4708-b10d-622df6b87a68.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:54:09.927958+00:00"
+    "listedAt": "2027-01-01T15:54:09.927958+00:00",
+    "sortAt": "2026-12-31T07:14:57.575165+00:00"
    }
   },
   "45e727e0-0873-4ab9-9349-41ff5c8997dd": {
@@ -16957,7 +17003,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a5f0321e-c825-45f9-84b0-b894fe8f4501.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:13:56.088483+00:00"
+    "listedAt": "2027-01-01T03:13:56.088483+00:00",
+    "sortAt": "2026-12-28T00:15:58.900281+00:00"
    }
   },
   "4641fe4c-f3b8-4501-a0a6-5259bb2ffc71": {
@@ -17011,7 +17058,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4f6ba0f9-3725-4510-bdb1-1037ad92c153.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:59:50.331331+00:00"
+    "listedAt": "2027-01-01T18:59:50.331331+00:00",
+    "sortAt": "2026-12-30T16:56:42.209178+00:00"
    }
   },
   "46436df0-3164-4e45-8943-5b62bec75d5e": {
@@ -17127,7 +17175,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/16a2b479-4450-404f-ab1e-97e28557751b.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:42:48.394141+00:00"
+    "listedAt": "2027-01-01T15:42:48.394141+00:00",
+    "sortAt": "2026-12-30T00:35:46.283671+00:00"
    }
   },
   "465d62f3-c09c-493a-a024-9a331e5f0017": {
@@ -17473,7 +17522,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0e7cc7f6-6ade-4b0f-80e2-a2abe1b448c1.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:57:28.702247+00:00"
+    "listedAt": "2027-01-02T00:57:28.702247+00:00",
+    "sortAt": "2026-11-22T16:20:48.132481+00:00"
    }
   },
   "47b5862c-9cf0-430c-8d74-81ea9817b444": {
@@ -17527,7 +17577,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/88cfdf49-a471-4809-a2b9-1f4ef26b6468.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:02:16.908021+00:00"
+    "listedAt": "2027-01-01T14:02:16.908021+00:00",
+    "sortAt": "2027-01-01T23:07:43.881564+00:00"
    }
   },
   "47e8be7b-cfd9-4f3a-849f-4a411d8a09e5": {
@@ -17569,7 +17620,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0dca17d1-b229-47e1-8e32-9271bba923a3.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:21:27.235302+00:00"
+    "listedAt": "2027-01-01T16:21:27.235302+00:00",
+    "sortAt": "2026-11-04T21:30:34.091445+00:00"
    }
   },
   "47f94658-20b6-4a3a-8ef6-b833c3464764": {
@@ -18732,7 +18784,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d2dbc330-684a-4a38-a9e5-eaff65d237f9.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:06:57.94878+00:00"
+    "listedAt": "2027-01-01T16:06:57.94878+00:00",
+    "sortAt": "2026-12-31T06:10:37.201329+00:00"
    }
   },
   "4d10d12d-3d45-402a-ac4e-69b66d8d66d0": {
@@ -18845,7 +18898,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d6bfe2dd-5a18-41e0-8809-19c30d891a4c.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:01:16.237778+00:00"
+    "listedAt": "2027-01-01T14:01:16.237778+00:00",
+    "sortAt": "2027-01-01T21:47:28.468263+00:00"
    }
   },
   "4da0e50e-cd15-400d-8969-8c2be0007fbc": {
@@ -19278,7 +19332,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/f89ac120-e42a-4f4c-aa71-8ae0935bb1ad.jpg"
      }
     ],
-    "listedAt": "2027-01-01T13:53:53.322398+00:00"
+    "listedAt": "2027-01-01T13:53:53.322398+00:00",
+    "sortAt": "2026-12-05T16:39:02.413791+00:00"
    }
   },
   "4f2e430c-2cc5-4e00-8d18-2cda0c63956c": {
@@ -19336,7 +19391,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d797ab2a-e3d0-4e72-9d76-560d2f6ef5b5.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:25:18.448677+00:00"
+    "listedAt": "2027-01-01T16:25:18.448677+00:00",
+    "sortAt": "2026-12-30T03:14:15.699521+00:00"
    }
   },
   "501c1f33-2dc7-46ad-899c-f66bb8018e27": {
@@ -19394,7 +19450,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5b1cb2c1-207c-48a1-9751-726f827118b8.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:33:35.416674+00:00"
+    "listedAt": "2027-01-02T00:33:35.416674+00:00",
+    "sortAt": "2026-12-31T08:23:04.477612+00:00"
    }
   },
   "502a7eef-490a-4c19-9715-2b6e6e96b841": {
@@ -19845,7 +19902,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/36d31c14-519b-4a12-9632-e617a5ddcd83.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:35:53.595726+00:00"
+    "listedAt": "2027-01-01T03:35:53.595726+00:00",
+    "sortAt": "2026-12-02T12:20:56.656342+00:00"
    }
   },
   "51cf02c9-7c8e-4b06-a62a-a8b4bc875b2b": {
@@ -20019,7 +20077,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/49947453-0a34-421a-a97f-f670fc6224ff.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:36:02.178876+00:00"
+    "listedAt": "2027-01-01T15:36:02.178876+00:00",
+    "sortAt": "2026-12-02T22:42:19.682553+00:00"
    }
   },
   "52e16b42-4ec9-467c-9312-6c1d45edc678": {
@@ -20069,7 +20128,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8223e86d-91c0-4a6f-8df7-0a1153b59d4e.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:22:08.304059+00:00"
+    "listedAt": "2027-01-01T16:22:08.304059+00:00",
+    "sortAt": "2027-01-01T23:58:43.833042+00:00"
    }
   },
   "52fc35d2-696c-4241-bbe2-c938154083c7": {
@@ -20259,7 +20319,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4c9489dc-5f26-41b9-b906-d9b879e3cda7.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:56:39.389579+00:00"
+    "listedAt": "2027-01-01T15:56:39.389579+00:00",
+    "sortAt": "2026-12-16T06:35:33.985553+00:00"
    }
   },
   "5443f074-f7ff-4913-a5cb-0aff2858bff9": {
@@ -20933,7 +20994,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7d2e6655-d83b-46cb-b118-56385232c285.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:49:40.401316+00:00"
+    "listedAt": "2027-01-02T00:49:40.401316+00:00",
+    "sortAt": "2026-12-16T05:36:00.527505+00:00"
    }
   },
   "57ada233-5f74-4bbf-b3e5-fabe900ca44d": {
@@ -20995,7 +21057,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/281b8784-7e02-42a1-beda-d642957e551b.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:09:11.34278+00:00"
+    "listedAt": "2027-01-01T03:09:11.34278+00:00",
+    "sortAt": "2026-11-07T17:03:48.114678+00:00"
    }
   },
   "57fd2fe5-bcaa-44d5-a2d5-9966931001ac": {
@@ -21109,7 +21172,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/2d520607-0920-4a39-8568-f079a0d4c853.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:42:57.269013+00:00"
+    "listedAt": "2027-01-01T03:42:57.269013+00:00",
+    "sortAt": "2026-12-16T05:58:50.352327+00:00"
    }
   },
   "59648094-c089-4ae9-ab00-c7053aab7a04": {
@@ -21601,7 +21665,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/76fbb3dd-ad29-494b-ac3c-b814f951e902.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:01:35.212327+00:00"
+    "listedAt": "2027-01-01T03:01:35.212327+00:00",
+    "sortAt": "2026-12-31T21:20:32.210531+00:00"
    }
   },
   "5cb52fa4-1a48-4bc2-a554-f99b25be8859": {
@@ -21899,7 +21964,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/df0b451b-ecd8-4945-a112-b29eec02fd01.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:22:19.766261+00:00"
+    "listedAt": "2027-01-02T01:22:19.766261+00:00",
+    "sortAt": "2026-12-30T00:36:55.624303+00:00"
    }
   },
   "5e57cdd2-e4de-4b0d-8f75-069577308fc4": {
@@ -22315,7 +22381,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1ef3405a-1f11-437b-b596-51c7618c8f39.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:36:51.919433+00:00"
+    "listedAt": "2027-01-01T03:36:51.919433+00:00",
+    "sortAt": "2026-12-04T14:41:49.500565+00:00"
    }
   },
   "601c4cc8-dbc8-49eb-a16c-e2181d907bac": {
@@ -22602,7 +22669,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ef458b62-aca3-430b-b503-5b056565291e.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:53:21.351224+00:00"
+    "listedAt": "2027-01-01T15:53:21.351224+00:00",
+    "sortAt": "2027-01-01T02:19:13.186097+00:00"
    }
   },
   "613c0064-c643-454e-8209-70e5e108c1fb": {
@@ -22652,7 +22720,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/abf8fb9a-fc2b-47e5-915a-07794ee0c100.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:44:56.918555+00:00"
+    "listedAt": "2027-01-02T00:44:56.918555+00:00",
+    "sortAt": "2027-01-01T01:13:03.557103+00:00"
    }
   },
   "618a3615-ebb6-424f-9a47-ebf987f926c3": {
@@ -22930,7 +22999,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d35eed82-0def-417e-8528-055746ec205d.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:06:29.764176+00:00"
+    "listedAt": "2027-01-01T03:06:29.764176+00:00",
+    "sortAt": "2026-12-05T16:36:58.229561+00:00"
    }
   },
   "628bcb05-8d14-4494-a0f9-d9057a5938e6": {
@@ -23077,7 +23147,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4170c3c2-9dcd-4b6b-bd03-5f5685ae84ff.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:48:41.448172+00:00"
+    "listedAt": "2027-01-02T00:48:41.448172+00:00",
+    "sortAt": "2026-12-05T17:31:37.104197+00:00"
    }
   },
   "6347eddd-390e-483a-8b6b-1338140e8006": {
@@ -23139,7 +23210,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/729f3b28-ef98-4c6d-8367-a85332b7da76.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:32:18.045853+00:00"
+    "listedAt": "2027-01-01T03:32:18.045853+00:00",
+    "sortAt": "2026-11-19T12:56:55.071446+00:00"
    }
   },
   "634b292b-40ab-457b-9cb0-24dc729543bf": {
@@ -23201,7 +23273,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c63f2d80-5f70-491d-8ad8-d902100098f9.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:50:51.10955+00:00"
+    "listedAt": "2027-01-01T15:50:51.10955+00:00",
+    "sortAt": "2026-12-12T02:47:20.443139+00:00"
    },
    "moved": [
     {
@@ -23634,7 +23707,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1f6f1e09-501a-484a-884d-0be3b353239d.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:31:29.503008+00:00"
+    "listedAt": "2027-01-01T16:31:29.503008+00:00",
+    "sortAt": "2027-01-01T01:15:59.760016+00:00"
    }
   },
   "654e99af-bd10-41a0-b01e-461cc68503b7": {
@@ -23780,7 +23854,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/39e49c60-5739-4886-9e79-d3ead213bf55.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:23:52.858112+00:00"
+    "listedAt": "2027-01-01T16:23:52.858112+00:00",
+    "sortAt": "2026-12-04T22:33:04.552324+00:00"
    }
   },
   "6668fcef-8d85-45d9-b29b-27fc3911c796": {
@@ -24110,7 +24185,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82da4681-33d4-41c2-ba73-876433ba7ff8.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:25:19.885387+00:00"
+    "listedAt": "2027-01-01T14:25:19.885387+00:00",
+    "sortAt": "2026-12-30T00:58:31.625918+00:00"
    }
   },
   "67368835-865f-4509-9ddb-b6ff23103720": {
@@ -24583,7 +24659,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/04f8e905-3dd1-41de-8048-2d751dcd4995.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:27:55.400522+00:00"
+    "listedAt": "2027-01-01T16:27:55.400522+00:00",
+    "sortAt": "2026-12-15T01:56:04.328432+00:00"
    }
   },
   "69abafb7-c3a7-4bbf-a934-62142f1368ec": {
@@ -24773,7 +24850,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d4763698-fe23-4e18-8616-b35821ac17a7.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:19:45.141572+00:00"
+    "listedAt": "2027-01-01T03:19:45.141572+00:00",
+    "sortAt": "2026-12-05T01:43:46.655175+00:00"
    }
   },
   "69d609c8-bcd4-4c4f-ac45-44c8e476661c": {
@@ -25687,7 +25765,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/10ec8053-4dad-45f0-84b1-d963e4f68a51.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:58:32.738855+00:00"
+    "listedAt": "2027-01-01T15:58:32.738855+00:00",
+    "sortAt": "2026-12-15T01:08:06.361776+00:00"
    }
   },
   "6edfc22d-07e4-4f84-9793-b96c5f2893b8": {
@@ -26208,7 +26287,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1797d91a-791a-4f65-a617-55c0e090119b.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:45:32.869367+00:00"
+    "listedAt": "2027-01-01T16:45:32.869367+00:00",
+    "sortAt": "2026-12-04T20:24:50.824062+00:00"
    }
   },
   "707e1abd-8c88-4f56-9e8a-ebe5166069ab": {
@@ -26509,7 +26589,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d38d4f4a-14f1-42f3-81bc-9df60462c0aa.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:50:18.394359+00:00"
+    "listedAt": "2027-01-01T18:50:18.394359+00:00",
+    "sortAt": "2026-12-04T22:33:04.552324+00:00"
    }
   },
   "7258c963-394b-4c4a-83a0-b835dbc368f7": {
@@ -26776,7 +26857,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/fd7fad81-5e64-43fc-8867-0746ad856993.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:48:05.380982+00:00"
+    "listedAt": "2027-01-01T16:48:05.380982+00:00",
+    "sortAt": "2026-12-05T00:15:41.948055+00:00"
    }
   },
   "735df027-d41d-44ce-ad07-6a01f864bde6": {
@@ -26934,7 +27016,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/758f4e6c-e1b7-4225-9259-5b65d8817611.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:28:42.531768+00:00"
+    "listedAt": "2027-01-01T16:28:42.531768+00:00",
+    "sortAt": "2026-12-15T01:37:39.085669+00:00"
    }
   },
   "74088df8-8bfe-464d-af1f-f06c51c2765f": {
@@ -26992,7 +27075,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9b03db2e-52c8-4c95-9d88-703453b4af2e.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:02:31.78756+00:00"
+    "listedAt": "2027-01-01T16:02:31.78756+00:00",
+    "sortAt": "2027-01-01T21:44:36.786202+00:00"
    }
   },
   "7429afbe-b5d6-4c10-b7cb-9a22b8d3cd56": {
@@ -27376,7 +27460,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/887f62da-3100-45d6-8caa-ce58ba7ee452.jpg"
      }
     ],
-    "listedAt": "2027-01-01T19:04:00.425363+00:00"
+    "listedAt": "2027-01-01T19:04:00.425363+00:00",
+    "sortAt": "2027-01-01T01:21:08.401551+00:00"
    }
   },
   "75a7cf53-47ad-456d-b1de-1382c4bd5459": {
@@ -28318,7 +28403,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0b884a94-86f7-406e-9e92-d302f7f79947.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:24:33.144554+00:00"
+    "listedAt": "2027-01-01T16:24:33.144554+00:00",
+    "sortAt": "2026-11-19T23:27:54.819759+00:00"
    }
   },
   "79ac35fc-3c4e-4744-9c75-c41d7196c8c8": {
@@ -28859,7 +28945,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cb48aedc-c391-4329-a4ae-c7dc4ac42f9c.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:00:07.290838+00:00"
+    "listedAt": "2027-01-01T14:00:07.290838+00:00",
+    "sortAt": "2026-12-05T00:38:03.764788+00:00"
    }
   },
   "7edbea28-73e0-46af-bfd7-fb23fa47df40": {
@@ -29026,7 +29113,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3cd98839-f844-4af4-b242-41c3e027a39d.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:42:58.651034+00:00"
+    "listedAt": "2027-01-01T16:42:58.651034+00:00",
+    "sortAt": "2026-12-28T01:03:16.050372+00:00"
    }
   },
   "7f8a2cc8-7075-4b23-89de-740ff300212e": {
@@ -29138,7 +29226,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/382d3376-6adf-410d-a415-d7ae3e17786f.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:43:59.114897+00:00"
+    "listedAt": "2027-01-02T00:43:59.114897+00:00",
+    "sortAt": "2026-12-29T23:56:55.636241+00:00"
    }
   },
   "800d774b-6934-4f37-838a-cb5edaa2eb30": {
@@ -29368,7 +29457,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4bd12fc8-e6cf-4ebb-975c-e3da84c87de1.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:16:21.193667+00:00"
+    "listedAt": "2027-01-02T01:16:21.193667+00:00",
+    "sortAt": "2026-12-12T02:18:00.030881+00:00"
    }
   },
   "8083b7fc-944a-4c24-a81b-3701d8365b11": {
@@ -29866,7 +29956,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/24fcdd46-157b-452f-9742-e23881966f0f.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:18:50.622517+00:00"
+    "listedAt": "2027-01-02T01:18:50.622517+00:00",
+    "sortAt": "2026-12-31T08:47:02.552552+00:00"
    }
   },
   "8329d7d7-52a5-4102-babb-a7c990b499a2": {
@@ -30487,7 +30578,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/82e4abd1-97d7-4bc5-aed5-27b37aff4a97.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:30:34.726637+00:00"
+    "listedAt": "2027-01-01T16:30:34.726637+00:00",
+    "sortAt": "2026-12-02T12:33:35.156421+00:00"
    }
   },
   "861121fc-8e34-4ca6-9161-8817e42d6479": {
@@ -30541,7 +30633,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/19fc4355-0d52-4439-9c60-d9991c39c8cb.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:12:31.846546+00:00"
+    "listedAt": "2027-01-01T03:12:31.846546+00:00",
+    "sortAt": "2026-11-29T04:11:52.618406+00:00"
    }
   },
   "86980841-5efc-4269-af83-31108289810d": {
@@ -30711,7 +30804,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/333d2799-ec9b-4e82-85c5-43f3436d6920.jpg"
      }
     ],
-    "listedAt": "2027-01-01T13:52:17.610129+00:00"
+    "listedAt": "2027-01-01T13:52:17.610129+00:00",
+    "sortAt": "2026-12-28T01:07:24.825163+00:00"
    }
   },
   "871a33c5-689c-4607-9fb4-86bfec205390": {
@@ -30919,7 +31013,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/94bfb076-e95e-4215-829a-b6992b7ec881.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:26:56.401627+00:00"
+    "listedAt": "2027-01-02T01:26:56.401627+00:00",
+    "sortAt": "2026-12-15T02:25:28.911022+00:00"
    }
   },
   "87607c50-6a51-467c-9db2-3e2b2758a727": {
@@ -31206,7 +31301,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/70e90838-e6db-4182-994a-db863b7725f5.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:51:45.431743+00:00"
+    "listedAt": "2027-01-01T15:51:45.431743+00:00",
+    "sortAt": "2026-12-31T07:48:52.815576+00:00"
    }
   },
   "8869c4a2-ba12-431b-914b-0faab1310dc4": {
@@ -31814,7 +31910,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1b339850-dee9-4665-91d5-173de5dd956e.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:17:08.052379+00:00"
+    "listedAt": "2027-01-01T16:17:08.052379+00:00",
+    "sortAt": "2026-12-31T07:08:50.955786+00:00"
    }
   },
   "8a70dbaf-374d-440f-950f-37830dabc5d3": {
@@ -32342,7 +32439,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e895a26d-2ce2-4749-8535-3e4ad2f1acfd.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:40:19.662821+00:00"
+    "listedAt": "2027-01-01T15:40:19.662821+00:00",
+    "sortAt": "2027-01-01T02:36:45.203885+00:00"
    }
   },
   "8d2194cd-e4fe-468b-aa3d-a2ba30f72c07": {
@@ -32847,7 +32945,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/dc02bf00-21c8-4504-a29d-e2ca20ee8740.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:50:04.045876+00:00"
+    "listedAt": "2027-01-01T15:50:04.045876+00:00",
+    "sortAt": "2026-11-29T04:16:19.117516+00:00"
    },
    "moved": [
     {
@@ -33162,7 +33261,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/6b1a474e-bfe0-4492-8f0f-185b75922ed9.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:57:28.385803+00:00"
+    "listedAt": "2027-01-01T18:57:28.385803+00:00",
+    "sortAt": "2026-12-15T01:06:34.410561+00:00"
    }
   },
   "90f54aae-f129-491c-a495-411ca1018c07": {
@@ -33279,7 +33379,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/01be9012-286e-452f-86bd-dbeb8e8faa1b.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:17:47.204531+00:00"
+    "listedAt": "2027-01-01T16:17:47.204531+00:00",
+    "sortAt": "2026-11-29T01:20:50.420973+00:00"
    }
   },
   "912b3595-bbcb-4590-9266-7a0fe3bfe016": {
@@ -34070,7 +34171,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/5dbc5547-a068-4321-aa85-b7a309d4d723.jpg"
      }
     ],
-    "listedAt": "2027-01-01T19:03:26.997374+00:00"
+    "listedAt": "2027-01-01T19:03:26.997374+00:00",
+    "sortAt": "2026-12-05T16:50:55.169923+00:00"
    }
   },
   "96891683-597f-44dd-af62-617f99621342": {
@@ -34685,7 +34787,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7630c79c-5252-41f2-88a7-9e926ffb062d.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:06:23.892242+00:00"
+    "listedAt": "2027-01-01T16:06:23.892242+00:00",
+    "sortAt": "2026-12-28T01:19:48.58681+00:00"
    }
   },
   "9985a8ec-74dc-438c-bd65-cefbbfc78657": {
@@ -34798,7 +34901,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/bd5761c6-80d1-494e-be6c-971377892c93.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:23:18.782367+00:00"
+    "listedAt": "2027-01-02T01:23:18.782367+00:00",
+    "sortAt": "2026-12-04T20:00:21.656056+00:00"
    }
   },
   "9a6aa52a-3bc9-4759-b65e-cd7387fdbe72": {
@@ -35733,7 +35837,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/208fbdd2-5364-4809-adf3-e6f2da9c85e7.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:27:48.877278+00:00"
+    "listedAt": "2027-01-02T01:27:48.877278+00:00",
+    "sortAt": "2027-01-02T00:04:19.31065+00:00"
    }
   },
   "9ec5d058-7a1d-42d8-aaeb-bed807bd9207": {
@@ -35987,7 +36092,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d34e02d7-46f1-4751-9614-4e4fbc613e6a.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:25:58.635434+00:00"
+    "listedAt": "2027-01-01T16:25:58.635434+00:00",
+    "sortAt": "2026-12-12T02:20:54.737608+00:00"
    }
   },
   "a082b3a1-bedf-48b5-9e12-36190253258a": {
@@ -36329,7 +36435,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/618f773a-f897-4b9f-abb8-0fe9e3d4a903.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:32:19.439059+00:00"
+    "listedAt": "2027-01-01T15:32:19.439059+00:00",
+    "sortAt": "2026-12-05T01:40:16.571074+00:00"
    }
   },
   "a1ee5ef6-316a-4c23-8bfe-1cbc861b50e3": {
@@ -36587,7 +36694,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8a848068-b8de-476c-ab53-9fcc4d27ec4d.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:52:40.590433+00:00"
+    "listedAt": "2027-01-01T15:52:40.590433+00:00",
+    "sortAt": "2026-12-31T08:23:04.477612+00:00"
    }
   },
   "a31daedd-0b1b-448c-aa9b-0a742b2e5a8d": {
@@ -36699,7 +36807,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/58907b0b-7436-4da2-b3c9-dbcb8587d1ac.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:07:30.275569+00:00"
+    "listedAt": "2027-01-01T03:07:30.275569+00:00",
+    "sortAt": "2027-01-01T02:00:31.34816+00:00"
    }
   },
   "a3abad89-6da0-4676-b898-ae2175f5e475": {
@@ -37015,7 +37124,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b596c87f-1b3f-473a-a65d-a20ba2bd9354.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:42:15.923077+00:00"
+    "listedAt": "2027-01-01T16:42:15.923077+00:00",
+    "sortAt": "2026-11-25T19:43:55.326043+00:00"
    }
   },
   "a486522f-c463-4b66-af15-0e4135bca393": {
@@ -37131,7 +37241,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/73541406-4507-4602-8237-bef4dbc5a3de.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:04:17.545097+00:00"
+    "listedAt": "2027-01-01T14:04:17.545097+00:00",
+    "sortAt": "2026-12-05T01:05:20.947845+00:00"
    }
   },
   "a54011ee-97e0-4fe9-b14f-21c0f1bf1125": {
@@ -37745,7 +37856,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/243fdba2-f926-4347-bd85-9966aa50d431.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:30:33.610009+00:00"
+    "listedAt": "2027-01-02T01:30:33.610009+00:00",
+    "sortAt": "2026-11-19T23:38:16.635283+00:00"
    }
   },
   "a7dd46ce-1549-42b6-ab0d-2b315ae18b8c": {
@@ -37877,7 +37989,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a58931ed-eaf4-4bf1-99c4-3de7441ecfa1.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:20:11.870536+00:00"
+    "listedAt": "2027-01-02T01:20:11.870536+00:00",
+    "sortAt": "2027-01-01T02:43:23.708667+00:00"
    }
   },
   "a8503d04-5163-40d6-ba03-d1ecedd84f2c": {
@@ -38230,7 +38343,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/11181a84-24bb-4f82-9204-2bf6a0a44c41.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:36:51.693964+00:00"
+    "listedAt": "2027-01-02T00:36:51.693964+00:00",
+    "sortAt": "2026-12-28T01:04:56.760245+00:00"
    }
   },
   "abf394ac-d6a0-4fa9-b696-57106582f51c": {
@@ -38560,7 +38674,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/de755cd0-f8fa-4a0a-bf7f-fa4ea7ca6d49.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:25:12.95205+00:00"
+    "listedAt": "2027-01-02T01:25:12.95205+00:00",
+    "sortAt": "2026-11-19T23:34:16.805741+00:00"
    }
   },
   "ae4ffa28-5eeb-4f77-8fd0-99ba770614bf": {
@@ -38928,7 +39043,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c072a51c-96d0-489d-83be-a843ba8d1a32.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:34:14.28636+00:00"
+    "listedAt": "2027-01-01T15:34:14.28636+00:00",
+    "sortAt": "2026-12-12T01:25:04.685084+00:00"
    }
   },
   "af66bcdf-63e8-45a1-9fda-e1f268cf9f83": {
@@ -39044,7 +39160,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e51da691-e646-4260-86cf-587b771d2d17.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:29:41.621501+00:00"
+    "listedAt": "2027-01-01T16:29:41.621501+00:00",
+    "sortAt": "2026-12-04T15:01:01.76503+00:00"
    }
   },
   "b019d00e-0d4d-4296-bbd4-ade454b8f0d9": {
@@ -39513,7 +39630,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3998d13c-81ef-4385-a978-24587f256ee4.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:46:12.157046+00:00"
+    "listedAt": "2027-01-02T00:46:12.157046+00:00",
+    "sortAt": "2026-12-30T01:07:50.868289+00:00"
    }
   },
   "b10bf512-0e25-43af-be7b-53e3e29a6216": {
@@ -40540,7 +40658,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0f2a011e-5a53-464a-9b3d-5ae04e21b22c.jpg"
      }
     ],
-    "listedAt": "2027-01-01T13:56:17.784714+00:00"
+    "listedAt": "2027-01-01T13:56:17.784714+00:00",
+    "sortAt": "2026-12-04T15:03:48.465445+00:00"
    }
   },
   "b5bc1458-d363-4522-88f7-f79cee782f74": {
@@ -40648,7 +40767,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/48a06701-6298-4efa-84b3-5cb21b756280.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:14:31.962508+00:00"
+    "listedAt": "2027-01-01T14:14:31.962508+00:00",
+    "sortAt": "2026-12-30T15:25:16.038511+00:00"
    }
   },
   "b631e64f-4f24-49c3-a43c-f858b82be978": {
@@ -40880,7 +41000,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/958823fd-6fee-42c9-ba7e-935e63370872.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:41:32.760722+00:00"
+    "listedAt": "2027-01-01T16:41:32.760722+00:00",
+    "sortAt": "2026-11-29T01:09:51.041248+00:00"
    }
   },
   "b6f2e0da-f195-4ccf-a92d-72c6004d96d7": {
@@ -41048,7 +41169,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/347797cc-0eb2-4f64-bb9a-07ca108aabc5.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:30:49.594677+00:00"
+    "listedAt": "2027-01-01T15:30:49.594677+00:00",
+    "sortAt": "2026-12-04T22:20:47.740976+00:00"
    }
   },
   "b763b648-eec6-47a9-863e-26c1bfb29427": {
@@ -41422,7 +41544,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8831149f-c273-4a7b-bfef-558bfb8db780.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:21:25.461494+00:00"
+    "listedAt": "2027-01-02T01:21:25.461494+00:00",
+    "sortAt": "2026-12-30T00:45:25.155485+00:00"
    }
   },
   "b8b255b6-59b6-4fbc-8c9a-6173fc807a2e": {
@@ -41973,7 +42096,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/48426301-d413-4feb-9190-209ad9bac2ff.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:55:00.883206+00:00"
+    "listedAt": "2027-01-01T15:55:00.883206+00:00",
+    "sortAt": "2026-12-31T21:20:32.210531+00:00"
    }
   },
   "bc0b7817-224e-463b-b9b5-e608f340ff28": {
@@ -43114,7 +43238,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b9c9aa4a-7318-4fb4-afac-03ad0b384ce4.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:19:16.706715+00:00"
+    "listedAt": "2027-01-01T14:19:16.706715+00:00",
+    "sortAt": "2026-12-16T06:37:24.465921+00:00"
    }
   },
   "be4cbdee-46c2-4403-8025-280d8c111fae": {
@@ -44211,7 +44336,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/22361d09-f23d-4b78-a4cc-2c212765c22b.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:00:13.124016+00:00"
+    "listedAt": "2027-01-01T16:00:13.124016+00:00",
+    "sortAt": "2027-01-01T23:27:30.603307+00:00"
    }
   },
   "c1d4c283-1844-4baa-96c5-049e01ce36df": {
@@ -44451,7 +44577,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7cd75cbf-5169-41df-ae9f-ebb534d89edf.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:03:15.047983+00:00"
+    "listedAt": "2027-01-01T14:03:15.047983+00:00",
+    "sortAt": "2026-12-05T00:46:32.39327+00:00"
    }
   },
   "c26e8e16-2a6f-4e69-b93d-3823e9c4c6e4": {
@@ -44709,7 +44836,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/4887b55a-5629-4ed4-af29-d559130aa400.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:31:39.136381+00:00"
+    "listedAt": "2027-01-01T15:31:39.136381+00:00",
+    "sortAt": "2027-01-01T23:09:55.407043+00:00"
    }
   },
   "c4dc3fc8-bf7e-4ac1-b0e7-235db64184d5": {
@@ -44853,7 +44981,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1e5b7853-455b-4816-bb40-d6b60450206d.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:15:26.866489+00:00"
+    "listedAt": "2027-01-01T03:15:26.866489+00:00",
+    "sortAt": "2026-12-04T01:33:46.433918+00:00"
    }
   },
   "c69ae529-b683-4de2-9405-50f692c45a80": {
@@ -45523,7 +45652,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/cc27577c-a9f7-49aa-8a11-c05565614b54.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:03:41.945879+00:00"
+    "listedAt": "2027-01-01T03:03:41.945879+00:00",
+    "sortAt": "2026-11-12T03:49:30.196316+00:00"
    }
   },
   "c9bb77cb-cbd7-4afb-b689-d7cb5f814a0b": {
@@ -45840,7 +45970,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/8bfb6735-bd2d-467d-9c05-fe1d3fef6b5f.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:41:46.849509+00:00"
+    "listedAt": "2027-01-01T15:41:46.849509+00:00",
+    "sortAt": "2026-11-01T14:07:28.032256+00:00"
    }
   },
   "cc075a2e-eced-430d-b8c1-2c586837753a": {
@@ -45952,7 +46083,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/577aadf7-a80e-4906-8abe-d1755c584e36.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:20:52.474363+00:00"
+    "listedAt": "2027-01-01T16:20:52.474363+00:00",
+    "sortAt": "2026-11-20T00:04:09.474821+00:00"
    }
   },
   "cc6dafac-ec09-491c-9d31-b5e929fe4226": {
@@ -46079,7 +46211,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/74164686-95fb-4719-a363-dee6e236d9a3.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:58:45.594997+00:00"
+    "listedAt": "2027-01-02T00:58:45.594997+00:00",
+    "sortAt": "2026-12-12T03:28:27.243603+00:00"
    }
   },
   "cd2c6706-f553-4e08-8ed0-3b8d2344d522": {
@@ -46659,7 +46792,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/89e75f51-ab97-42ae-abbd-3e46fd2b395f.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:33:37.373713+00:00"
+    "listedAt": "2027-01-01T03:33:37.373713+00:00",
+    "sortAt": "2026-12-02T12:19:15.219557+00:00"
    }
   },
   "d00f266a-b32c-4c3a-a990-4da977bc351b": {
@@ -47138,7 +47272,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c4e123d0-5369-42fc-bb50-f917170baf34.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:59:23.469528+00:00"
+    "listedAt": "2027-01-01T15:59:23.469528+00:00",
+    "sortAt": "2026-12-31T06:54:05.435865+00:00"
    }
   },
   "d197742f-ebf1-4f88-9b01-2284606b577c": {
@@ -47312,7 +47447,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b997e399-c18e-4486-8660-61f890242012.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:41:41.898008+00:00"
+    "listedAt": "2027-01-02T00:41:41.898008+00:00",
+    "sortAt": "2027-01-01T02:31:27.816258+00:00"
    }
   },
   "d26e1f13-97f1-43ce-a02b-8575c0485e80": {
@@ -47374,7 +47510,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/1f14819e-c489-4121-84da-44f65d806758.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:17:08.614781+00:00"
+    "listedAt": "2027-01-02T01:17:08.614781+00:00",
+    "sortAt": "2027-01-01T01:57:17.263177+00:00"
    }
   },
   "d2a2a4c4-f83b-485f-b69d-be45ebcd2d19": {
@@ -47760,7 +47897,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3c011b39-84b8-4cb5-8732-67e5a7a8a8e5.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:41:14.436047+00:00"
+    "listedAt": "2027-01-01T15:41:14.436047+00:00",
+    "sortAt": "2026-12-04T22:13:13.588818+00:00"
    }
   },
   "d40f6e52-90be-44e7-b333-dbc8e15e343c": {
@@ -48043,7 +48181,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/512b6fc2-e51f-4b9b-b711-61118d796e75.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:15:21.731889+00:00"
+    "listedAt": "2027-01-02T01:15:21.731889+00:00",
+    "sortAt": "2026-11-25T01:29:35.234347+00:00"
    }
   },
   "d58296ce-2a2e-4759-85c2-7c70c608712b": {
@@ -48193,7 +48332,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/df2acc00-6d6a-4f66-be3a-a4a04de2d1d8.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:22:44.230808+00:00"
+    "listedAt": "2027-01-01T16:22:44.230808+00:00",
+    "sortAt": "2026-12-31T08:47:02.552552+00:00"
    }
   },
   "d5f79ed0-826a-469e-8160-5b9922e106a4": {
@@ -48488,7 +48628,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/056e76d7-1dbb-4ec1-b954-b0e7b221802f.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:05:16.396961+00:00"
+    "listedAt": "2027-01-01T14:05:16.396961+00:00",
+    "sortAt": "2026-12-30T03:53:21.653653+00:00"
    }
   },
   "d7af629d-c7cb-4494-81aa-d35eb94f2f49": {
@@ -48645,7 +48786,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7d55a803-e253-4452-b438-37bf4c4d485f.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:38:08.682451+00:00"
+    "listedAt": "2027-01-02T00:38:08.682451+00:00",
+    "sortAt": "2026-12-31T07:36:25.198314+00:00"
    }
   },
   "d7f1774b-f717-4852-a4a0-425a7f277145": {
@@ -48808,7 +48950,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/14b65a39-e31a-4c37-b8a7-4d3bd91b96e5.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:34:21.910759+00:00"
+    "listedAt": "2027-01-01T16:34:21.910759+00:00",
+    "sortAt": "2026-10-30T16:37:29.684933+00:00"
    }
   },
   "d8c1233b-741b-4c5b-86e8-a5afb4851a51": {
@@ -49006,7 +49149,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0e6c14eb-16e3-4b79-822e-9620eae05e37.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:24:15.916284+00:00"
+    "listedAt": "2027-01-02T01:24:15.916284+00:00",
+    "sortAt": "2026-12-16T04:06:26.223285+00:00"
    }
   },
   "d903f63f-727c-4d73-8254-091f347fae11": {
@@ -49072,7 +49216,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ad84d3e3-361e-461f-b8a1-ad99dd03e6ee.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:42:56.289236+00:00"
+    "listedAt": "2027-01-02T00:42:56.289236+00:00",
+    "sortAt": "2026-11-04T21:49:04.114017+00:00"
    }
   },
   "d93dc99c-a95a-4bc8-b3a2-fc4f083dbc68": {
@@ -49608,7 +49753,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/76fa8317-02d4-488b-bb4a-ac76d06103b6.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:10:08.29483+00:00"
+    "listedAt": "2027-01-02T01:10:08.29483+00:00",
+    "sortAt": "2026-12-30T00:13:02.368116+00:00"
    }
   },
   "db0fca1f-d8c2-4059-bd48-438332f06de6": {
@@ -50235,7 +50381,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e6c414c9-4fa9-43bc-b1ee-ac2a14c7532e.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:38:14.959305+00:00"
+    "listedAt": "2027-01-01T03:38:14.959305+00:00",
+    "sortAt": "2026-12-30T01:26:08.11839+00:00"
    }
   },
   "dc8c1a6d-5b5c-443f-9960-3b406982966b": {
@@ -50507,7 +50654,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0d7b17d7-cd29-463b-a383-24a5f219b05a.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:35:38.189472+00:00"
+    "listedAt": "2027-01-01T16:35:38.189472+00:00",
+    "sortAt": "2026-12-15T01:46:36.043631+00:00"
    }
   },
   "de716fab-3e3f-4e7c-8767-1b8de4703d44": {
@@ -51430,7 +51578,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/417735c7-00d7-4ace-9a07-7c9768ebeba3.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:47:50.987154+00:00"
+    "listedAt": "2027-01-02T00:47:50.987154+00:00",
+    "sortAt": "2026-12-28T01:09:22.14433+00:00"
    }
   },
   "e31bb2d8-1ed7-4f66-a7f3-e3a47a1d4ae6": {
@@ -51670,7 +51819,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/7f0f9fd5-2cba-49d0-89f2-2212378445e2.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:32:31.023998+00:00"
+    "listedAt": "2027-01-01T16:32:31.023998+00:00",
+    "sortAt": "2026-12-30T00:59:41.860174+00:00"
    }
   },
   "e4d5bf84-ee12-4b62-9954-c20fc088acec": {
@@ -52100,7 +52250,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/3ae09f92-0b78-4754-8732-a65205e3df94.jpg"
      }
     ],
-    "listedAt": "2027-01-01T14:43:21.410472+00:00"
+    "listedAt": "2027-01-01T14:43:21.410472+00:00",
+    "sortAt": "2026-12-02T22:52:37.401424+00:00"
    }
   },
   "e75e7c12-bd5a-4a90-bfc4-b6e52e50c6cb": {
@@ -52344,7 +52495,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c996279b-5d6c-4975-964b-83acde736fa8.jpg"
      }
     ],
-    "listedAt": "2027-01-01T15:37:59.174529+00:00"
+    "listedAt": "2027-01-01T15:37:59.174529+00:00",
+    "sortAt": "2026-12-31T21:08:42.368446+00:00"
    },
    "moved": [
     {
@@ -52572,7 +52724,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/0c098756-fe23-4411-8d75-891ca0b99162.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:41:13.22383+00:00"
+    "listedAt": "2027-01-01T03:41:13.22383+00:00",
+    "sortAt": "2026-12-02T23:06:06.030899+00:00"
    }
   },
   "e84bac7d-d779-466e-a5c9-26fb5843f670": {
@@ -52634,7 +52787,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/a777b9e1-69a5-43cc-a0ce-b265e9b733c9.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:27:26.39004+00:00"
+    "listedAt": "2027-01-01T03:27:26.39004+00:00",
+    "sortAt": "2027-01-01T02:43:23.708667+00:00"
    }
   },
   "e84c708b-fb97-4f5f-acde-b56e2fc304d7": {
@@ -52903,7 +53057,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/328f9897-7544-45f3-9514-3fa2e7882549.jpg"
      }
     ],
-    "listedAt": "2027-01-01T19:04:56.312576+00:00"
+    "listedAt": "2027-01-01T19:04:56.312576+00:00",
+    "sortAt": "2026-12-05T01:38:33.765596+00:00"
    }
   },
   "e9ba1ab9-4bcc-4911-b974-c661dc80f9a1": {
@@ -52995,7 +53150,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b04dc35d-f3e5-4d33-a737-22887e3308e7.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:55:30.20942+00:00"
+    "listedAt": "2027-01-01T18:55:30.20942+00:00",
+    "sortAt": "2026-12-05T17:31:37.104197+00:00"
    }
   },
   "ea10c6ad-f23a-40b2-b2ae-c255260504d1": {
@@ -53259,7 +53415,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/95c6160c-41dd-4051-afb0-c69d09d30d42.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:39:21.979433+00:00"
+    "listedAt": "2027-01-01T03:39:21.979433+00:00",
+    "sortAt": "2026-12-16T06:34:13.233284+00:00"
    }
   },
   "eabecef9-5244-4026-9209-1b5b47a67969": {
@@ -53325,7 +53482,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/9cf65ed0-4adf-4877-a5ad-a2ca5eaae5f1.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:39:12.088967+00:00"
+    "listedAt": "2027-01-02T00:39:12.088967+00:00",
+    "sortAt": "2026-12-05T01:32:32.116508+00:00"
    }
   },
   "eb7cc35a-a509-4a8c-9aff-2a1a0cdd121b": {
@@ -53387,7 +53545,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/aac79b8c-12f0-44bd-bc30-9c65a0b0cf45.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:56:22.585712+00:00"
+    "listedAt": "2027-01-01T18:56:22.585712+00:00",
+    "sortAt": "2026-12-31T07:14:57.575165+00:00"
    }
   },
   "eb8eee5a-4998-43ef-860e-21531b6baee0": {
@@ -53445,7 +53604,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/b39554e5-5c62-4597-8c09-675d854cb9c4.jpg"
      }
     ],
-    "listedAt": "2027-01-01T19:06:20.344448+00:00"
+    "listedAt": "2027-01-01T19:06:20.344448+00:00",
+    "sortAt": "2026-12-31T05:00:56.520213+00:00"
    }
   },
   "ebb53840-1635-451b-8ea2-3ef110ca00aa": {
@@ -54082,7 +54242,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/80e92178-9522-43f3-bd07-06b891145148.jpg"
      }
     ],
-    "listedAt": "2027-01-02T00:34:36.415346+00:00"
+    "listedAt": "2027-01-02T00:34:36.415346+00:00",
+    "sortAt": "2026-12-04T16:57:28.07856+00:00"
    }
   },
   "f0c8eeef-797f-43db-a28d-de2a6c34c8a4": {
@@ -54412,7 +54573,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/c770f15e-727b-4774-ab4c-6b77a65faa86.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:16:14.691046+00:00"
+    "listedAt": "2027-01-01T16:16:14.691046+00:00",
+    "sortAt": "2026-10-30T16:37:29.684933+00:00"
    }
   },
   "f293449f-8954-47b9-adec-235d05253c75": {
@@ -54769,7 +54931,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ab54b419-2b36-4478-ac95-c98d15787596.jpg"
      }
     ],
-    "listedAt": "2027-01-02T01:11:14.474039+00:00"
+    "listedAt": "2027-01-02T01:11:14.474039+00:00",
+    "sortAt": "2026-12-31T05:00:56.520213+00:00"
    }
   },
   "f39549ae-4eca-4b6e-be52-c3f74734a4a3": {
@@ -54987,7 +55150,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/50ed0d57-d2af-4d1a-bb49-823f5e8a2730.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:40:13.598113+00:00"
+    "listedAt": "2027-01-01T03:40:13.598113+00:00",
+    "sortAt": "2026-12-28T01:13:16.04565+00:00"
    }
   },
   "f40a95c4-f9ee-4d02-874b-798e7e2eab93": {
@@ -56023,7 +56187,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/96d85cee-b46a-4811-8bbb-1f887029a01c.jpg"
      }
     ],
-    "listedAt": "2027-01-01T18:51:10.068939+00:00"
+    "listedAt": "2027-01-01T18:51:10.068939+00:00",
+    "sortAt": "2026-12-30T00:45:25.155485+00:00"
    }
   },
   "f7f50e7e-ea9a-423b-8a0c-e14bfffa4fb3": {
@@ -56243,7 +56408,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/493f1cd2-5d67-4f13-8f57-a3d224caa3f2.jpg"
      }
     ],
-    "listedAt": "2027-01-01T13:46:06.74593+00:00"
+    "listedAt": "2027-01-01T13:46:06.74593+00:00",
+    "sortAt": "2026-12-04T22:13:13.588818+00:00"
    }
   },
   "f83bf505-57a9-4ef2-b53e-4e6ea5956bd6": {
@@ -56660,7 +56826,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/ef3cade2-d48f-4b54-bf26-24fe93e0c64c.jpg"
      }
     ],
-    "listedAt": "2027-01-01T19:05:33.952025+00:00"
+    "listedAt": "2027-01-01T19:05:33.952025+00:00",
+    "sortAt": "2026-12-12T02:06:31.151308+00:00"
    }
   },
   "f9c1bba8-3fb4-4cf9-aedd-b41e0edbee0e": {
@@ -56788,7 +56955,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/afe2dc9d-ff4e-4a5a-abbf-e26a0843a8ca.jpg"
      }
     ],
-    "listedAt": "2027-01-01T19:01:45.852704+00:00"
+    "listedAt": "2027-01-01T19:01:45.852704+00:00",
+    "sortAt": "2026-12-31T09:02:39.102285+00:00"
    }
   },
   "fa26bdf3-0537-47cc-ace0-908e88fd95e6": {
@@ -57314,7 +57482,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/69c6cca2-e2a8-4001-a1f0-3578f9c4c7b7.jpg"
      }
     ],
-    "listedAt": "2027-01-01T16:43:53.827264+00:00"
+    "listedAt": "2027-01-01T16:43:53.827264+00:00",
+    "sortAt": "2027-01-01T01:58:55.487017+00:00"
    }
   },
   "fc2d1f70-52ec-46f5-9e1d-6e86b9d83447": {
@@ -57596,7 +57765,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/d4c9a3a0-9eb9-42d7-add1-39d7b6cdbd0f.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:10:20.587772+00:00"
+    "listedAt": "2027-01-01T03:10:20.587772+00:00",
+    "sortAt": "2026-12-05T17:18:58.227303+00:00"
    }
   },
   "fcfa2786-59e8-4956-9217-2e515725a011": {
@@ -57770,7 +57940,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/83e67170-3471-4be8-a00d-72d975eb6c29.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:42:06.712807+00:00"
+    "listedAt": "2027-01-01T03:42:06.712807+00:00",
+    "sortAt": "2026-12-28T01:23:07.981755+00:00"
    }
   },
   "fdd3f93f-f083-404a-ae07-cc78d0d91c7d": {
@@ -57941,7 +58112,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/194c5e43-1fed-4a8d-8935-27cc3273804a.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:04:59.744718+00:00"
+    "listedAt": "2027-01-01T03:04:59.744718+00:00",
+    "sortAt": "2026-12-30T15:25:16.038511+00:00"
    }
   },
   "fe81f537-baa1-42cb-bdd9-8f2c116a41e4": {
@@ -58697,7 +58869,8 @@
       "full": "https://fbxrizapfpjyvhxwyweb.supabase.co/storage/v1/object/public/shop-photos/e87bac8a-7277-4ae0-81fd-985e6ad5b17c.jpg"
      }
     ],
-    "listedAt": "2027-01-01T03:34:40.202286+00:00"
+    "listedAt": "2027-01-01T03:34:40.202286+00:00",
+    "sortAt": "2026-12-04T22:13:13.588818+00:00"
    }
   },
   "ff9f8c32-e871-4ffc-bd9d-98d82a63054b": {
