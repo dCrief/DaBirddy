@@ -275,7 +275,7 @@ export async function cartOfferReply(o: OfferForMail, cards: (MailCard & { qty: 
     const lead = o.status === 'accepted'
       ? `We accepted your <b>${usd(o.amount_cents)}</b> offer on all ${n} cards. Pay by <b>${esc(until)}</b> and they’re yours.`
       : `Thanks for your <b>${usd(o.amount_cents)}</b> offer on ${n} cards. We can do <b>${usd(agreed)}</b> for all of them. If that works for you, pay by <b>${esc(until)}</b>.`;
-    html = page(o.status === 'accepted' ? `Good news, ${name}! Your offer was accepted.` : `We can do ${usd(pay)}, ${name}`,
+    html = page(o.status === 'accepted' ? `Good news, ${name}! Your offer was accepted.` : `We can do ${usd(agreed)}, ${name}`,
       para(lead) + soldNote + noteHtml + rows + allNote + (available ? button(link, `Pay ${usd(pay)}`) : para('<b>Sorry, every card in this offer has sold since.</b>')) + footer);
     text = `Hi ${name}, ${o.status === 'accepted' ? `we accepted your ${usd(o.amount_cents)} offer on ${n} cards.` : `thanks for your ${usd(o.amount_cents)} offer on ${n} cards. We can do ${usd(agreed)} for all of them.`}${noteText}\n\n${cardText(cards)}\n\nPay ${usd(pay)} by ${until}: ${link}\nIf any cards sell before you pay, you pay for the rest at the same discount.\n\nQuestions? Just reply to this email.\nDaBirddy`;
   } else {
