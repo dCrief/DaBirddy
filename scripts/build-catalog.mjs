@@ -399,7 +399,7 @@ ${pages
   // The shop page: plain links to every card (replaced by the shop's JavaScript) + ItemList JSON-LD.
   const indexFile = path.join(ROOT, 'cards/index.html')
   let index = fs.readFileSync(indexFile, 'utf8')
-  const newestFirst = [...pages].sort((a, b) => String(b.c.listedAt).localeCompare(String(a.c.listedAt)))
+  const newestFirst = [...pages].sort((a, b) => String(b.c.sortAt || b.c.listedAt).localeCompare(String(a.c.sortAt || a.c.listedAt)))
   const grid = `<!--catalog:start-->
   <div class="grid">
 ${newestFirst
