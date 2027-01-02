@@ -398,24 +398,118 @@
     .rot-dots button::after { content: ''; width: 6px; height: 6px; border-radius: 3px; background: var(--line2); transition: background .3s, width .3s; }
     .rot-dots button.on::after { background: var(--text); width: 16px; }
     .hero { padding-top: 14px; }
-    /* Featured cards carousel (top of the page): fades through FEAT_COUNT cards on its own. */
-    .feat { margin-bottom: 10px; }
-    .feat-box { position: relative; height: 190px; }
-    .feat-slide { position: absolute; inset: 0; display: flex; align-items: center; gap: 16px; width: 100%; text-align: left; cursor: pointer; background: linear-gradient(120deg, var(--surface2), var(--surface)); border: 1px solid var(--line2); border-radius: var(--radius); padding: 12px 18px 12px 12px; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; overflow: hidden; }
-    .feat-slide.on { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
-    .feat-slide::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(var(--accent), var(--accent2)); }
-    .feat-slide img { height: 100%; aspect-ratio: 5 / 7; object-fit: cover; border-radius: 10px; background: var(--bg); flex: none; box-shadow: 0 6px 20px rgba(0,0,0,0.45); }
-    .feat-tx { flex: 1; min-width: 0; line-height: 1.3; }
-    .feat-k { font-size: 0.68rem; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent2); font-weight: 700; }
-    .feat-n { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.5rem, 5vw, 2.1rem); letter-spacing: 1px; line-height: 1; margin: 4px 0 3px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-    .feat-s { color: var(--muted); font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .feat-p { margin-top: 8px; font-weight: 700; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .feat-p s { color: var(--muted); font-weight: 500; font-size: 0.9rem; }
-    .feat-off { background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; letter-spacing: .3px; }
-    .feat-go { display: inline-block; margin-top: 10px; font-size: 0.82rem; font-weight: 600; color: var(--text); border: 1px solid var(--line2); border-radius: 999px; padding: 5px 12px; }
-    .feat-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line2); background: rgba(13,13,15,0.7); color: var(--text); font-size: 1.1rem; cursor: pointer; display: grid; place-items: center; }
-    .feat-arrow.prev { left: -6px; } .feat-arrow.next { right: -6px; }
-    @media (max-width: 560px) { .feat-box { height: 160px; } .feat-arrow { display: none; } .feat-slide { padding-right: 12px; gap: 12px; } }
+    /* Featured cards: the Collector's Shelf (top of the page). Real in-stock cards stand on acrylic
+       stands on a dark wood shelf; the one in front is lit, its neighbours stand back at an angle.
+       Cards move along the shelf every FEAT_MS. Card pictures are cut out of the listing photo
+       by card-cutout.js (only cropped and straightened; the photo is shown as is when it can't be). */
+    .feat { --ch: 210px; --cw: calc(var(--ch) * 0.716); position: relative; margin-bottom: 10px; border-radius: var(--radius); overflow: hidden; isolation: isolate;
+      background: radial-gradient(120% 90% at 50% -10%, #2a211a 0%, #141013 55%, #0b0a0c 100%); border: 1px solid rgba(255, 214, 160, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 14px 40px rgba(0,0,0,0.45); }
+    .sh-stage { position: relative; height: calc(var(--ch) + 92px); perspective: 1100px; perspective-origin: 50% 40%; touch-action: pan-y; }
+    /* Warm spotlights from above: one on the front card, softer ones on the sides. */
+    .sh-lights { --spot: calc(50% - 140px); position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(34% 70% at var(--spot) 0%, rgba(255, 196, 120, 0.30), rgba(255, 180, 100, 0.08) 55%, transparent 75%),
+                  radial-gradient(22% 55% at 12% 0%, rgba(255, 190, 120, 0.10), transparent 70%),
+                  radial-gradient(22% 55% at 88% 0%, rgba(255, 190, 120, 0.10), transparent 70%); }
+    .sh-lights::after { content: ''; position: absolute; left: var(--spot); top: 0; width: 46%; height: 100%; transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(255, 210, 150, 0.10), transparent 70%); clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); filter: blur(6px); }
+    /* The shelf: a dark wood board with a lit front edge. */
+    .sh-board { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; z-index: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 200, 140, 0.10), transparent 30%),
+        repeating-linear-gradient(92deg, rgba(0,0,0,0.0) 0 7px, rgba(0,0,0,0.16) 7px 8px, rgba(255,255,255,0.015) 8px 15px, rgba(0,0,0,0.10) 15px 17px),
+        linear-gradient(180deg, #3a271b 0%, #2a1b12 45%, #1a110c 100%); }
+    .sh-board::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255, 214, 160, 0.45) 30%, rgba(255, 214, 160, 0.55) 50%, rgba(255, 214, 160, 0.45) 70%, transparent); }
+    .sh-board::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 16px; background: linear-gradient(180deg, #120b08, #080506); border-top: 1px solid rgba(255, 214, 160, 0.10); }
+    /* One card on its stand. --x/--z/--ry/--s are set per position below. */
+    .sh-card { position: absolute; left: 50%; bottom: 44px; width: var(--cw); height: var(--ch); margin-left: calc(var(--cw) / -2); padding: 0; border: 0; background: none; cursor: pointer; z-index: 1;
+      transform-style: preserve-3d; transform-origin: 50% 100%; transform: translateX(var(--x, 0)) translateZ(var(--z, 0)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
+      opacity: var(--o, 1); filter: brightness(var(--b, 1)) saturate(var(--sat, 1));
+      transition: transform .9s cubic-bezier(.6, .02, .2, 1), opacity .9s ease, filter .9s ease; -webkit-tap-highlight-color: transparent; }
+    .sh-card.no-anim { transition: none; }
+    .sh-card[data-pos="0"] { z-index: 5; }
+    .sh-card[data-pos="-1"], .sh-card[data-pos="1"] { z-index: 4; }
+    .sh-card[data-pos="-2"], .sh-card[data-pos="2"] { z-index: 3; }
+    .sh-card[data-pos="-3"], .sh-card[data-pos="3"] { z-index: 2; pointer-events: none; }
+    .sh-lift { position: absolute; left: 0; right: 0; bottom: 10px; height: calc(100% - 10px); display: flex; align-items: flex-end; justify-content: center; }
+    .sh-img { display: block; height: 100%; width: auto; max-width: 118%; border-radius: 4.5% / 3.2%; background: #1b1b20;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset, 0 18px 26px -10px rgba(0,0,0,0.75), 0 4px 10px rgba(0,0,0,0.5);
+      -webkit-box-reflect: below 11px linear-gradient(transparent 80%, rgba(255,255,255,0.13)); }
+    .sh-img.raw { width: 100%; height: 100%; object-fit: cover; }
+    .sh-img.slab { border-radius: 3% / 2%; }
+    /* Light sweeping across the front card's surface. */
+    .sh-glare { position: absolute; inset: 0 0 10px; pointer-events: none; border-radius: 4.5% / 3.2%; opacity: 0; transition: opacity .9s ease;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 240, 220, 0.10) 45%, transparent 60%); }
+    .sh-card[data-pos="0"] .sh-glare { opacity: 1; }
+    /* The clear acrylic stand: a lip holding the bottom of the card and a base plate. */
+    .sh-stand { position: absolute; left: -8%; right: -8%; bottom: 0; height: 22px; pointer-events: none; }
+    .sh-stand::before { content: ''; position: absolute; left: 6%; right: 6%; bottom: 10px; height: 22px; border-radius: 3px 3px 1px 1px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.05) 60%, rgba(255,255,255,0.10));
+      border: 1px solid rgba(255,255,255,0.22); border-bottom: 0; box-shadow: inset 0 1px 0 rgba(255,255,255,0.35); backdrop-filter: blur(1px); }
+    .sh-stand::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 11px; border-radius: 2px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08)); border: 1px solid rgba(255,255,255,0.20);
+      box-shadow: 0 10px 14px -4px rgba(0,0,0,0.7), 0 0 18px rgba(255, 196, 120, var(--glow, 0)); }
+    /* Positions on the shelf (desktop): the front card left of centre, the card's details beside it. */
+    .sh-card[data-pos="0"]  { --x: -140px; --z: 0px;    --ry: 0deg;   --s: 1;    --o: 1;   --b: 1; --sat: 1.03; --glow: .35; }
+    .sh-card[data-pos="-1"] { --x: -360px; --z: -90px;  --ry: 24deg;  --s: .8;   --o: 1;   --b: .62; --sat: .9; }
+    .sh-card[data-pos="1"]  { --x: 330px;  --z: -90px;  --ry: -24deg; --s: .8;   --o: 1;   --b: .62; --sat: .9; }
+    .sh-card[data-pos="-2"] { --x: -520px; --z: -200px; --ry: 32deg;  --s: .66;  --o: .7;  --b: .42; --sat: .8; }
+    .sh-card[data-pos="2"]  { --x: 490px;  --z: -200px; --ry: -32deg; --s: .66;  --o: .7;  --b: .42; --sat: .8; }
+    .sh-card[data-pos="-3"] { --x: -640px; --z: -300px; --ry: 36deg;  --s: .55;  --o: 0;   --b: .3; }
+    .sh-card[data-pos="3"]  { --x: 610px;  --z: -300px; --ry: -36deg; --s: .55;  --o: 0;   --b: .3; }
+    .sh-card:focus-visible { outline: none; }
+    .sh-card:focus-visible .sh-img { outline: 2px solid var(--accent2); outline-offset: 4px; }
+    /* The front card's details. */
+    .sh-info { position: absolute; z-index: 6; left: calc(50% - 140px + var(--cw) / 2 + 26px); top: 50%; transform: translateY(calc(-50% - 22px)); width: 220px; line-height: 1.3; transition: opacity .3s ease, transform .3s ease; }
+    .sh-info.swap { opacity: 0; transform: translateY(calc(-50% - 14px)); }
+    .sh-k { display: flex; align-items: center; gap: 8px; font-size: 0.66rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent2); font-weight: 700; }
+    .sh-k::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255, 209, 102, 0.5), transparent); }
+    .sh-n { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 1px; line-height: 0.95; margin: 6px 0 4px; color: #fff; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; text-shadow: 0 2px 14px rgba(0,0,0,0.6); }
+    .sh-meta { color: #cfc7bd; font-size: 0.84rem; }
+    .sh-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .sh-tags span { font-size: 0.7rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #e9e2d8; white-space: nowrap; }
+    .sh-p { margin-top: 10px; font-weight: 700; font-size: 1.6rem; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sh-p s { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
+    .sh-off { background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .sh-go { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 8px 16px; border-radius: 999px; font-size: 0.86rem; font-weight: 700; text-decoration: none; color: #1a1208;
+      background: linear-gradient(180deg, #ffe3a6, #f5c46b); box-shadow: 0 6px 18px rgba(245, 196, 107, 0.25), inset 0 1px 0 rgba(255,255,255,0.6); }
+    .sh-go:hover { filter: brightness(1.06); }
+    .sh-arrow { position: absolute; top: calc(50% - 22px); transform: translateY(-50%); z-index: 7; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(12,10,12,0.65); color: #fff; font-size: 1.3rem; cursor: pointer; display: grid; place-items: center; backdrop-filter: blur(6px); }
+    .sh-arrow:hover { background: rgba(40,32,28,0.85); }
+    .sh-arrow.prev { left: 12px; } .sh-arrow.next { right: 12px; }
+    .feat .rot-dots { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 7; margin: 0; }
+    .feat .rot-dots button::after { background: rgba(255,255,255,0.22); }
+    .feat .rot-dots button.on::after { background: #f5c46b; }
+    /* Narrower screens: the front card in the middle, the neighbours peeking in at the sides, details below. */
+    @media (max-width: 900px) {
+      .sh-card[data-pos="0"] { --x: -120px; }
+      .sh-card[data-pos="-1"] { --x: -300px; } .sh-card[data-pos="1"] { --x: 280px; }
+      .sh-card[data-pos="-2"] { --x: -430px; --o: .4; } .sh-card[data-pos="2"] { --x: 400px; --o: .4; }
+      .sh-lights { --spot: calc(50% - 120px); }
+      .sh-info { left: calc(50% - 120px + var(--cw) / 2 + 20px); width: 190px; }
+      .sh-n { font-size: 1.9rem; }
+    }
+    @media (max-width: 640px) {
+      .feat { --ch: 188px; }
+      .sh-stage { height: calc(var(--ch) + 66px); perspective: 800px; }
+      .sh-board { height: 50px; }
+      .sh-card { bottom: 30px; }
+      .sh-card[data-pos="0"]  { --x: 0px; }
+      .sh-card[data-pos="-1"] { --x: -168px; --z: -70px; --ry: 26deg; --s: .8; --b: .55; }
+      .sh-card[data-pos="1"]  { --x: 168px;  --z: -70px; --ry: -26deg; --s: .8; --b: .55; }
+      .sh-card[data-pos="-2"] { --x: -270px; --o: 0; } .sh-card[data-pos="2"] { --x: 270px; --o: 0; }
+      .sh-card[data-pos="-3"] { --x: -320px; } .sh-card[data-pos="3"] { --x: 320px; }
+      .sh-lights { --spot: 50%; }
+      .sh-info { position: relative; left: auto; top: auto; transform: none; width: auto; padding: 4px 16px 30px; text-align: center; }
+      .sh-info.swap { transform: translateY(6px); }
+      .sh-k { justify-content: center; } .sh-k::before { content: ''; flex: 1; height: 1px; background: linear-gradient(270deg, rgba(255, 209, 102, 0.5), transparent); }
+      .sh-n { font-size: 1.7rem; -webkit-line-clamp: 1; }
+      .sh-tags, .sh-p { justify-content: center; }
+      .sh-p { font-size: 1.35rem; margin-top: 6px; }
+      .sh-go { margin-top: 8px; }
+      .sh-arrow { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .sh-card, .sh-info, .sh-glare { transition: none !important; } }
     .perks-foot { max-width: 1180px; margin: 28px auto 0; padding: 18px 16px 0; border-top: 1px solid var(--line); }
     .perks-foot .perks { margin-top: 0; justify-content: center; }
     .perks-foot .spec { text-align: center; margin-top: 12px; font-size: 0.82rem; color: var(--muted); }
@@ -563,8 +657,9 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <section class="hero">
-  <div class="feat" id="feat" hidden aria-roledescription="carousel" aria-label="Featured cards">
-    <div class="feat-box" id="featBox" aria-live="off"></div>
+  <div class="feat" id="feat" hidden role="region" aria-roledescription="carousel" aria-label="Featured cards">
+    <div class="sh-stage" id="featBox"></div>
+    <div class="sh-info" id="featInfo" aria-live="polite"></div>
     <div class="rot-dots" id="featDots"></div>
   </div>
   <div class="rot" id="rot" hidden><div class="rot-box" id="rotBox"></div><div class="rot-dots" id="rotDots"></div></div>
@@ -1591,6 +1686,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <script src="site.js"></script>
 <script src="search.js"></script>
+<script src="card-cutout.js"></script>
 <script>
 // Base URL of the Supabase edge functions.
 var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
@@ -1727,52 +1823,113 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
       });
   }
 
-  // ── Featured cards carousel (top of the page) ──
+  // ── Featured cards: the Collector's Shelf (top of the page) ──
   // While a flash sale on chosen cards is running (set in the ledger), its cards are the featured
   // ones. Otherwise, and to fill any spots left, the most-opened cards of the last 30 days
-  // (shop-products views) are shown. Only in-stock cards are in the feed, so sold cards drop out.
-  var FEAT_COUNT = 5, FEAT_MS = 4500, featTimer = null;
+  // (shop-products views) are shown. Only in-stock cards are in the feed, so sold cards drop out;
+  // the feed is re-checked every few minutes while the page is open. FEAT_COUNT cards stand on
+  // the shelf (about five in view, the rest waiting just out of sight so the loop is seamless).
+  var FEAT_COUNT = 7, FEAT_MS = 6000, FEAT_RECHECK_MS = 3 * 60 * 1000, featTimer = null, featRecheck = null, featGone = {};
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function pickFeatured() {
-    var withPhoto = cards.filter(function (c) { return c.photos && c.photos[0]; });
+    var withPhoto = cards.filter(function (c) { return c.photos && c.photos[0] && !isVid(c.photos[0].full) && !featGone[c.id]; });
     var byViews = function (a, b) { return (b.views || 0) - (a.views || 0) || b.price - a.price; };
     var pick = SALE && !SALE.all ? withPhoto.filter(function (c) { return c.listPrice; }).sort(byViews).slice(0, FEAT_COUNT) : [];
     withPhoto.slice().sort(byViews).forEach(function (c) { if (pick.length < FEAT_COUNT && pick.indexOf(c) < 0) pick.push(c); });
     return pick;
   }
+  function featInfoHtml(c) {
+    var meta = [c.set, c.number ? '#' + c.number : null].filter(Boolean).join(' · ');
+    var tags = [c.variant, c.condition].filter(Boolean);
+    return '<div class="sh-k">' + (c.listPrice ? '⚡ Featured deal' : '★ Featured card') + '</div>' +
+      '<div class="sh-n">' + esc(c.title) + '</div>' +
+      (meta ? '<div class="sh-meta">' + esc(meta) + '</div>' : '') +
+      (tags.length ? '<div class="sh-tags">' + tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="sh-p">' + money(c.price) + (c.listPrice ? '<s>' + money(c.listPrice) + '</s><span class="sh-off">' + SALE_PCT(c) + '% off</span>' : '') + '</div>' +
+      '<a class="sh-go" href="#' + esc(c.id) + '" data-feat="' + esc(c.id) + '">View card <span aria-hidden="true">›</span></a>';
+  }
   function renderFeatured() {
-    var list = pickFeatured(), box = $('featBox'), dots = $('featDots'), at = 0, paused = false;
-    clearInterval(featTimer);
-    if (!list.length) { $('feat').hidden = true; return; }
-    box.innerHTML = list.map(function (c, i) {
-      return '<button type="button" class="feat-slide' + (i ? '' : ' on') + '" data-feat="' + esc(c.id) + '"' + (i ? ' tabindex="-1"' : '') + ' aria-label="' + esc(c.title) + ', ' + (i + 1) + ' of ' + list.length + '">' +
-        '<img src="' + esc(c.photos[0].grid) + '" alt="" decoding="async"' + (i ? ' loading="lazy"' : '') + '>' +
-        '<span class="feat-tx"><span class="feat-k">' + (c.listPrice ? '⚡ Featured deal' : '★ Featured card') + '</span>' +
-        '<span class="feat-n">' + esc(c.title) + '</span>' +
-        (sub(c) ? '<span class="feat-s" style="display:block">' + esc(sub(c)) + '</span>' : '') +
-        '<span class="feat-p">' + money(c.price) + (c.listPrice ? '<s>' + money(c.listPrice) + '</s><span class="feat-off">' + SALE_PCT(c) + '% off</span>' : '') + '</span>' +
-        '<span class="feat-go">View card ›</span></span></button>';
-    }).join('') + (list.length > 1 ? '<button type="button" class="feat-arrow prev" aria-label="Previous featured card">‹</button><button type="button" class="feat-arrow next" aria-label="Next featured card">›</button>' : '');
-    dots.innerHTML = list.length > 1 ? list.map(function (c, i) { return '<button type="button" aria-label="Featured card ' + (i + 1) + '"' + (i ? '' : ' class="on"') + '></button>'; }).join('') : '';
-    var slides = box.querySelectorAll('.feat-slide');
-    function go(n) {
-      at = (n + list.length) % list.length;
-      for (var i = 0; i < slides.length; i++) {
-        slides[i].classList.toggle('on', i === at); slides[i].tabIndex = i === at ? 0 : -1;
+    var list = pickFeatured(), box = $('featBox'), info = $('featInfo'), dots = $('featDots'), f = $('feat');
+    var n = list.length, at = 0, paused = false, swapT = null;
+    clearInterval(featTimer); clearInterval(featRecheck);
+    if (!n) { f.hidden = true; return; }
+    box.innerHTML = '<div class="sh-lights" aria-hidden="true"></div><div class="sh-board" aria-hidden="true"></div>' +
+      list.map(function (c, i) {
+        return '<button type="button" class="sh-card" data-i="' + i + '" data-feat="' + esc(c.id) + '" aria-label="' + esc(c.title) + ', ' + (i + 1) + ' of ' + n + '">' +
+          '<span class="sh-lift"><img class="sh-img raw" src="' + esc(c.photos[0].grid) + '" alt="" decoding="async" draggable="false"></span>' +
+          '<span class="sh-glare" aria-hidden="true"></span><span class="sh-stand" aria-hidden="true"></span></button>';
+      }).join('') +
+      (n > 1 ? '<button type="button" class="sh-arrow prev" aria-label="Previous featured card">‹</button><button type="button" class="sh-arrow next" aria-label="Next featured card">›</button>' : '');
+    dots.innerHTML = n > 1 ? list.map(function (c, i) { return '<button type="button" aria-label="Featured card ' + (i + 1) + '"></button>'; }).join('') : '';
+    var els = box.querySelectorAll('.sh-card');
+    // Each listing photo becomes a cut-out of just the card, front card first (cached per browser).
+    var order = list.map(function (c, i) { return i; }).sort(function (a, b) { return Math.min(a, n - a) - Math.min(b, n - b); });
+    (function next(k) {
+      if (k >= order.length || !window.CardCutout) return;
+      var i = order[k], c = list[i];
+      window.CardCutout.get(c.photos[0].grid).then(function (d) {
+        if (d && els[i]) {
+          var img = els[i].querySelector('.sh-img');
+          img.onload = function () { img.classList.remove('raw'); if (img.naturalWidth / img.naturalHeight < 0.66) img.classList.add('slab'); };
+          img.src = d;
+        }
+        next(k + 1);
+      });
+    })(0);
+    function pos(i) { var d = ((i - at) % n + n) % n; if (d > n / 2) d -= n; return Math.max(-3, Math.min(3, d)); }
+    function layout(first) {
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i], p = pos(i), was = el.getAttribute('data-pos');
+        // A card wrapping round from one end of the shelf to the other jumps there unseen.
+        if (first || (was !== null && Math.abs(p - Number(was)) > 2)) { el.classList.add('no-anim'); el.setAttribute('data-pos', p); void el.offsetWidth; el.classList.remove('no-anim'); }
+        else el.setAttribute('data-pos', p);
+        el.tabIndex = p === 0 ? 0 : -1;
+        el.setAttribute('aria-current', p === 0 ? 'true' : 'false');
         if (dots.children[i]) dots.children[i].classList.toggle('on', i === at);
       }
     }
+    function showInfo(instant) {
+      clearTimeout(swapT);
+      if (instant || reduceMotion) { info.innerHTML = featInfoHtml(list[at]); info.classList.remove('swap'); return; }
+      info.classList.add('swap');
+      swapT = setTimeout(function () { info.innerHTML = featInfoHtml(list[at]); info.classList.remove('swap'); }, 600);
+    }
+    function go(i) { if (n < 2) return; at = ((i % n) + n) % n; layout(false); showInfo(false); }
     box.onclick = function (e) {
-      if (e.target.closest('.feat-arrow')) { go(at + (e.target.closest('.prev') ? -1 : 1)); return; }
-      var s = e.target.closest('[data-feat]'); if (s) openCard(s.getAttribute('data-feat'), true);
+      if (e.target.closest('.sh-arrow')) { go(at + (e.target.closest('.prev') ? -1 : 1)); return; }
+      var card = e.target.closest('.sh-card'); if (!card) return;
+      var i = Number(card.getAttribute('data-i'));
+      if (i === at) openCard(list[i].id, true); else go(i);
     };
+    info.onclick = function (e) { var a = e.target.closest('[data-feat]'); if (a) { e.preventDefault(); openCard(a.getAttribute('data-feat'), true); } };
     dots.onclick = function (e) { var i = Array.prototype.indexOf.call(dots.children, e.target.closest('button')); if (i >= 0) go(i); };
-    var f = $('feat'), x0 = null;
+    f.onkeydown = function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { if (e.target.closest('input, select, textarea')) return; e.preventDefault(); go(at + (e.key === 'ArrowLeft' ? -1 : 1)); var el = els[at]; if (el && f.contains(document.activeElement)) el.focus({ preventScroll: true }); }
+    };
     f.onmouseenter = function () { paused = true; }; f.onmouseleave = function () { paused = false; };
     f.onfocusin = function () { paused = true; }; f.onfocusout = function () { paused = false; };
-    box.ontouchstart = function (e) { x0 = e.touches[0].clientX; };
-    box.ontouchend = function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(at + (dx < 0 ? 1 : -1)); };
+    var x0 = null, y0 = null;
+    box.ontouchstart = function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; paused = true; };
+    box.ontouchend = function (e) {
+      paused = false; if (x0 == null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { go(at + (dx < 0 ? 1 : -1)); e.preventDefault(); }
+    };
     f.hidden = false;
-    if (list.length > 1) featTimer = setInterval(function () { if (!paused && !document.hidden && !document.body.classList.contains('nav-open') && !open) go(at + 1); }, FEAT_MS);
+    layout(true); showInfo(true);
+    if (n > 1 && !reduceMotion) featTimer = setInterval(function () { if (!paused && !document.hidden && !document.body.classList.contains('nav-open') && !open) go(at + 1); }, FEAT_MS);
+    // Sold or taken down since the page opened: off the shelf.
+    featRecheck = setInterval(function () {
+      if (document.hidden) return;
+      fetch(SHOP_API + '/shop-products').then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+        if (!data || data.cardsPaused || data.cardsError || !data.cards) return;
+        var live = {}; data.cards.forEach(function (c) { live[c.id] = c; });
+        var gone = list.some(function (c) { return !live[c.id]; });
+        if (!gone) return;
+        list.forEach(function (c) { if (!live[c.id]) featGone[c.id] = true; });
+        renderFeatured();
+      }).catch(function () {});
+    }, FEAT_RECHECK_MS);
   }
 
   // Search (cards/search.js): typo-tolerant, with collector aliases, best match first.
@@ -2436,7 +2593,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
         if (x.d.unavailable) {
           cart = cart.filter(function (l) { return x.d.unavailable.indexOf(l.id) === -1; });
           cards = cards.filter(function (c) { return x.d.unavailable.indexOf(c.id) === -1; });
-          render();
+          render(); renderFeatured();
         }
         cartNotice = x.d.error || 'Checkout didn’t start. Please try again.';
         saveCart();
@@ -2592,7 +2749,7 @@ var SHOP_API = 'https://fbxrizapfpjyvhxwyweb.supabase.co/functions/v1';
             cart = cart.filter(function (l) { return x.d.unavailable.indexOf(l.id) === -1; });
             cards = cards.filter(function (c) { return x.d.unavailable.indexOf(c.id) === -1; });
             cartNotice = x.d.error; $('cartOfferForm').hidden = true; $('cartFoot').classList.remove('offering');
-            saveCart(); render(); return;
+            saveCart(); render(); renderFeatured(); return;
           }
           $('coErr').textContent = x.d.error || 'Couldn’t send your offer. Please try again.'; return;
         }

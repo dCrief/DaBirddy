@@ -28,6 +28,8 @@ type ShopCard = {
   number: string | null;
   variant: string | null;  // Reverse Holo, 1st Edition, ...
   category: string;
+  /** Raw singles: Near Mint / Lightly Played / Moderately Played / Heavily Played; graded: "PSA 9". */
+  condition?: string;
   shipping: string;     // auto | envelope | package | free (set per listing in the ledger)
   price: number;        // cents (the sale price during a flash sale)
   listPrice?: number;   // cents, only while the card is on sale
@@ -40,6 +42,12 @@ type ShopCard = {
   /** Unique visitors who opened the card in the last VIEW_DAYS (the Popular order); left out when 0. */
   views?: number;
 };
+
+const CONDITION: Record<string, string> = { nm: 'Near Mint', ex: 'Lightly Played', vg: 'Moderately Played', poor: 'Heavily Played' };
+function conditionOf(l: { category: string; ebay_condition: string | null; grader: string | null; grade: string | null }): string | null {
+  if (l.category === 'graded') return l.grader && l.grade ? `${l.grader} ${l.grade}` : null;
+  return l.category === 'single' && l.ebay_condition ? CONDITION[l.ebay_condition] ?? null : null;
+}
 
 const VIEW_DAYS = 30;
 const VIEWS_CACHE_MS = 10 * 60 * 1000;
@@ -121,7 +129,7 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
 
   const { data, error } = await db
     .from('shop_listings')
-    .select('id, inventory_no, title, set_name, card_number, variant, category, shipping, price, quantity, description, photos, published_at, created_by')
+    .select('id, inventory_no, title, set_name, card_number, variant, category, ebay_condition, grader, grade, shipping, price, quantity, description, photos, published_at, created_by')
     .eq('status', 'live')
     .gt('quantity', 0)
     .order('published_at', { ascending: false })
@@ -158,6 +166,7 @@ async function loadCards(): Promise<{ cards: ShopCard[]; paused: boolean; shippi
       number: l.card_number,
       variant: l.variant,
       category: l.category,
+      ...(conditionOf(l) ? { condition: conditionOf(l)! } : {}),
       shipping: l.shipping ?? 'auto',
       price: salePrice(sale, l.id, Math.round(Number(l.price) * 100)),
       ...(onSale(sale, l.id) ? { listPrice: Math.round(Number(l.price) * 100) } : {}),
